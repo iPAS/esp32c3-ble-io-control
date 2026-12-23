@@ -10,6 +10,7 @@
  */
 #pragma once
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #include "esp_err.h"
@@ -22,9 +23,13 @@ extern "C" {
 /* Requires NVS initialised and oc_ctrl_task started. */
 esp_err_t ble_nus_start(const char *device_name);
 
-/* oc_reply_cb_t: notify `reply` if `session` is still the live one and
- * the central subscribed to TX. */
-void ble_nus_send_reply(oc_reply_t reply, uint32_t session);
+/*
+ * oc_reply_cb_t: notify `reply` if `session` is still the live one and
+ * the central subscribed to TX.  Non-essential replies (queries, errors)
+ * are skipped when NimBLE buffers run low; an essential reply that cannot
+ * be sent is replaced by the then-current state once a buffer frees up.
+ */
+void ble_nus_send_reply(oc_reply_t reply, uint32_t session, bool essential);
 
 #ifdef __cplusplus
 }

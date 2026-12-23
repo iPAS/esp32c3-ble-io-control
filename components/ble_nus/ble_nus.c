@@ -49,6 +49,13 @@ static uint32_t s_session;       /* 0 = none */
 static uint32_t s_session_seq;
 static bool s_subscribed;
 
+/* Set when an essential (state-change) notification could not be sent;
+ * the current state is re-sent after the next completed notification. */
+static volatile bool s_resend_state;
+
+/* Keep this many msys mbufs for state-change notifications. */
+#define NOTIFY_RESERVE 4
+
 static uint16_t s_tx_handle;
 static uint8_t s_own_addr_type;
 
@@ -56,21 +63,33 @@ static void advertise(void);
 
 /* ---- Notifications ---------------------------------------------------- */
 
-static void notify_text(uint16_t conn, const char *text)
+/* Returns true if the notification was queued. */
+static bool notify_text(uint16_t conn, const char *text, bool essential)
 {
     size_t len = strlen(text);
     if (len == 0) {
-        return;
+        return true;
+    }
+    if (!essential && os_msys_num_free() < NOTIFY_RESERVE) {
+        ESP_LOGD(TAG, "skip non-essential notify (low buffers)");
+        return false;
     }
     struct os_mbuf *om = ble_hs_mbuf_from_flat(text, (uint16_t)len);
     if (!om) {
-        ESP_LOGW(TAG, "notify: no mbuf");
-        return;
+        ESP_LOGD(TAG, "notify: no mbuf");
+        return false;
     }
     int rc = ble_gatts_notify_custom(conn, s_tx_handle, om); /* consumes om */
     if (rc != 0) {
-        ESP_LOGW(TAG, "notify failed rc=%d", rc);
+        ESP_LOGD(TAG, "notify failed rc=%d", rc);
+        return false;
     }
+    return true;
+}
+
+static const char *current_state_text(void)
+{
+    return oc_proto_reply_text(oc_ctrl_state_reply(oc_ctrl_current_state()));
 }
 
 static bool live_conn(uint32_t session, uint16_t *conn)
@@ -83,7 +102,7 @@ static bool live_conn(uint32_t session, uint16_t *conn)
     return ok;
 }
 
-void ble_nus_send_reply(oc_reply_t reply, uint32_t session)
+void ble_nus_send_reply(oc_reply_t reply, uint32_t session, bool essential)
 {
     uint16_t conn;
     const char *text = oc_proto_reply_text(reply);
@@ -92,7 +111,29 @@ void ble_nus_send_reply(oc_reply_t reply, uint32_t session)
                  text, (unsigned)session);
         return;
     }
-    notify_text(conn, text);
+    if (!notify_text(conn, text, essential) && essential) {
+        ESP_LOGW(TAG, "state notify deferred (buffers busy)");
+        s_resend_state = true;
+    }
+}
+
+/* After a notification completes a buffer is free again. */
+static void resend_state_if_pending(void)
+{
+    uint16_t conn;
+    portENTER_CRITICAL(&s_lock);
+    bool ok = s_session != 0 && s_subscribed;
+    conn = s_conn;
+    portEXIT_CRITICAL(&s_lock);
+    if (!s_resend_state || !ok) {
+        return;
+    }
+    s_resend_state = false;
+    if (!notify_text(conn, current_state_text(), true)) {
+        s_resend_state = true;
+    } else {
+        ESP_LOGI(TAG, "deferred state notify sent");
+    }
 }
 
 /* ---- GATT ---------------------------------------------------------- */
@@ -133,7 +174,7 @@ static int rx_write(uint16_t conn, struct os_mbuf *om)
     if (pr != OC_PARSE_OK) {
         ESP_LOGW(TAG, "rejected write (parse=%d)", pr);
         if (subscribed) {
-            notify_text(conn, oc_proto_reply_text(OC_REPLY_ERR_UNKNOWN));
+            notify_text(conn, oc_proto_reply_text(OC_REPLY_ERR_UNKNOWN), false);
         }
         /* Only write requests carry this back; write-no-rsp drops it. */
         return pr == OC_PARSE_INVALID ? BLE_ATT_ERR_VALUE_NOT_ALLOWED
@@ -143,7 +184,7 @@ static int rx_write(uint16_t conn, struct os_mbuf *om)
     if (!oc_ctrl_submit(cmd, session)) {
         ESP_LOGW(TAG, "command queue full");
         if (subscribed) {
-            notify_text(conn, oc_proto_reply_text(OC_REPLY_ERR_BUSY));
+            notify_text(conn, oc_proto_reply_text(OC_REPLY_ERR_BUSY), false);
         }
         return BLE_ATT_ERR_INSUFFICIENT_RES;
     }
@@ -160,8 +201,7 @@ static int nus_access(uint16_t conn, uint16_t attr, struct ble_gatt_access_ctxt 
         return rx_write(conn, ctxt->om);
 
     case BLE_GATT_ACCESS_OP_READ_CHR: {
-        const char *text =
-            oc_proto_reply_text(oc_ctrl_state_reply(oc_ctrl_current_state()));
+        const char *text = current_state_text();
         return os_mbuf_append(ctxt->om, text, (uint16_t)strlen(text)) == 0
                    ? 0
                    : BLE_ATT_ERR_INSUFFICIENT_RES;
@@ -206,6 +246,7 @@ static void link_up(uint16_t conn)
     s_conn = conn;
     s_session = session = s_session_seq;
     s_subscribed = false;
+    s_resend_state = false;
     portEXIT_CRITICAL(&s_lock);
 
     oc_ctrl_set_link(session);
@@ -267,6 +308,10 @@ static int gap_event(struct ble_gap_event *ev, void *arg)
             ESP_LOGI(TAG, "TX notify %s",
                      ev->subscribe.cur_notify ? "enabled" : "disabled");
         }
+        return 0;
+
+    case BLE_GAP_EVENT_NOTIFY_TX:
+        resend_state_if_pending();
         return 0;
 
     case BLE_GAP_EVENT_MTU:

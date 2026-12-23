@@ -68,7 +68,8 @@ static int hw_write_led(void *ctx, bool on)
 static void after_step(oc_reply_t r, uint32_t session, uint32_t gen_before)
 {
     atomic_store(&s_state, (int)s_ctrl.state);
-    if (s_ctrl.generation != gen_before) {
+    bool transition = s_ctrl.generation != gen_before;
+    if (transition) {
         ESP_LOGI(TAG, "state -> %s (gen %u)", state_name(s_ctrl.state),
                  (unsigned)s_ctrl.generation);
         if (board_io_output_readback() >= 0) {
@@ -76,7 +77,7 @@ static void after_step(oc_reply_t r, uint32_t session, uint32_t gen_before)
         }
     }
     if (r != OC_REPLY_NONE && s_reply_cb) {
-        s_reply_cb(r, session);
+        s_reply_cb(r, session, transition);
     }
 }
 
@@ -86,12 +87,12 @@ static void handle_link(void)
     if (link == s_ctrl.session) {
         return;
     }
-    uint32_t gen = s_ctrl.generation;
     if (s_ctrl.session != 0 || s_ctrl.state != OC_STATE_OFF) {
         ESP_LOGI(TAG, "session %u ended: release", (unsigned)s_ctrl.session);
+        uint32_t gen = s_ctrl.generation;
+        oc_ctrl_disconnect(&s_ctrl); /* cancel pulse, release, D4 dark */
+        after_step(OC_REPLY_NONE, 0, gen);
     }
-    oc_ctrl_disconnect(&s_ctrl); /* cancel pulse, release, D4 dark */
-    after_step(OC_REPLY_NONE, 0, gen);
     if (link != 0) {
         oc_ctrl_connect(&s_ctrl, link);
         ESP_LOGI(TAG, "session %u started in OFF", (unsigned)link);

@@ -20,8 +20,13 @@
 extern "C" {
 #endif
 
-/* Called from the owner task with each reply for `session`. */
-typedef void (*oc_reply_cb_t)(oc_reply_t reply, uint32_t session);
+/*
+ * Called from the owner task with each reply for `session`.
+ * `essential` is true when the reply reports a state transition (it must
+ * reach the central eventually); false for status queries.
+ */
+typedef void (*oc_reply_cb_t)(oc_reply_t reply, uint32_t session,
+                              bool essential);
 
 typedef struct {
     uint32_t pulse_ms;
