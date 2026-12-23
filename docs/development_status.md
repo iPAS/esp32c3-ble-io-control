@@ -100,6 +100,9 @@ Free heap after start: 219 348 B.
 | Android: PULSE | PASS | `evidence/android_session2.log`: 6 pulses, 301–302 ms device-side |
 | Android: disconnect while OFF releases and re-advertises | PASS | 02:46:52 `session 1 ended: release`, advertising |
 | Android: disconnect during ON | PASS | 02:50:16 clean app disconnect: ON → OFF within 1 ms, re-advertised (firmware log; IO04 not measured) |
+| Real device: `P` momentary press turns target device on | PASS | user report 2026-12-24 (IO04 wired to device) |
+| `3` burst timing (BLE from Mac, firmware edges) | PASS | `evidence/ble_burst3_results.txt`: 301/300/300/300/300 ms, 52/52 |
+| `3` from the app on the real device | NOT TESTED | |
 | Android: D4/D5 seen by user | NOT TESTED | user reported "worked"; LED identity not recorded |
 | Encrypted build pairing with the app | NOT TESTED | build only |
 | External-transistor mode on hardware | NOT TESTED | build only; needs the circuit |

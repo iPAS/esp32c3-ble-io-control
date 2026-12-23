@@ -6,7 +6,8 @@ commands over the Nordic UART Service.
 The board sinks or releases **IO04**.
 
 - **ON** (`1`) sinks IO04 continuously, **OFF** (`0`) releases it.
-- **PULSE** (`P`) sinks for 300 ms, **STATUS** (`?`) reports the state.
+- **PULSE** (`P`) sinks for 300 ms, like a momentary button press.
+- **PULSE ×3** (`3`) gives three presses, **STATUS** (`?`) reports the state.
 - **D4** (GPIO12) shows the commanded state, **D5** (GPIO13) the BLE link.
 - Disconnect always releases the output; reconnect starts in OFF.
 

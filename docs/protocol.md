@@ -26,7 +26,13 @@ One ASCII command per complete write, optionally followed by CR, LF or CRLF.
 | ON | `1` | `31` | Sink continuously | `OUT=ON` |
 | OFF | `0` | `30` | Release | `OUT=OFF` |
 | PULSE | `P` | `50` | Sink 300 ms | `OUT=PULSE`, then `OUT=OFF` |
+| PULSE ×3 | `3` | `33` | 3 presses: 300 ms sink, 300 ms release, … | `OUT=PULSE`, then `OUT=OFF` after the last |
 | STATUS | `?` | `3F` | No change | Current state |
+
+Press and gap lengths are `OC_PULSE_MS` and `OC_PULSE_GAP_MS`.
+During a `3` burst, STATUS and TX read report `OUT=PULSE`, including in
+the gaps.
+`0`, `1`, `P`, another `3` or a disconnect cancels the burst at once.
 
 All replies end in CRLF.
 Reading TX returns the current commanded state (`OUT=ON`, `OUT=OFF` or
@@ -40,7 +46,7 @@ A prefix is never executed.
 | Input | Notification | ATT error (write request only) |
 |---|---|---|
 | Empty, or longer than 3 bytes (`1\r\n0`, overflow) | `ERR=UNKNOWN` | `0x0D` Invalid Attribute Value Length |
-| Unknown byte, NUL, binary, `10`, `01`, `p`, `1\n\r` | `ERR=UNKNOWN` | `0x13` Value Not Allowed |
+| Unknown byte, NUL, binary, `10`, `01`, `p`, `2`, `3P`, `1\n\r` | `ERR=UNKNOWN` | `0x13` Value Not Allowed |
 | Queue full | `ERR=BUSY` | `0x11` Insufficient Resources |
 | GPIO fault | `ERR=IO` (output released) | none (reported asynchronously) |
 

@@ -161,3 +161,7 @@
 02:50:16 I (484973) ble_nus: disconnected reason=0x213
 02:50:16 I (484976) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
 02:50:16 I (484983) ble_nus: advertising as "C3-OC-Control"
+02:51:11 I (540395) app: heap free=219388 min=219348
+02:52:12 I (600395) app: heap free=219388 min=219348
+02:53:12 I (660395) app: heap free=219388 min=219348
+02:54:11 I (720395) app: heap free=219388 min=219348

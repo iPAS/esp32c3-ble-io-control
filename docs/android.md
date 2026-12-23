@@ -27,6 +27,7 @@ CR, LF or CRLF.
 | ON | `1` | `OUT=ON` | lit |
 | OFF | `0` | `OUT=OFF` | dark |
 | PULSE | `P` | `OUT=PULSE`, then `OUT=OFF` | lit for ~300 ms |
+| PULSE ×3 | `3` | `OUT=PULSE`, then `OUT=OFF` (~1.5 s) | blinks 3 times |
 | STATUS | `?` | current state | unchanged |
 
 If a button gets `ERR=UNKNOWN`, look at the serial monitor.
