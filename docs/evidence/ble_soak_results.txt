@@ -1,0 +1,1082 @@
+--- cycle 1/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 333 ms
+PASS  device-side pulse width ~300 ms  300 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 300 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~326 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 1 ended: release | state -> OFF (gen 27) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 28) | state -> OFF (gen 29) | disconnected reason=0x213
+--- cycle 2/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 334 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~323 ms
+PASS  flood: pulse still expires, firmware responsive  32 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 3 ended: release | state -> OFF (gen 55) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 56) | state -> OFF (gen 57) | disconnected reason=0x213
+--- cycle 3/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 347 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~350 ms
+PASS  flood: pulse still expires, firmware responsive  28 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 5 ended: release | state -> OFF (gen 83) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 84) | state -> OFF (gen 85) | disconnected reason=0x213
+--- cycle 4/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 364 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~324 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 7 ended: release | state -> OFF (gen 111) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 112) | state -> OFF (gen 113) | disconnected reason=0x213
+--- cycle 5/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 364 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~340 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 9 ended: release | state -> OFF (gen 139) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> OFF (gen 141) | disconnected reason=0x213
+--- cycle 6/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 348 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~324 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 11 ended: release | state -> OFF (gen 167) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 168) | state -> OFF (gen 169) | disconnected reason=0x213
+--- cycle 7/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 364 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~338 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 13 ended: release | state -> OFF (gen 195) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 196) | state -> OFF (gen 197) | disconnected reason=0x213
+--- cycle 8/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 364 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~338 ms
+PASS  flood: pulse still expires, firmware responsive  44 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 15 ended: release | state -> OFF (gen 223) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 224) | state -> OFF (gen 225) | disconnected reason=0x213
+--- cycle 9/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 333 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~339 ms
+PASS  flood: pulse still expires, firmware responsive  55 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 17 ended: release | state -> OFF (gen 251) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 252) | state -> OFF (gen 253) | disconnected reason=0x213
+--- cycle 10/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 347 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~339 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 19 ended: release | state -> OFF (gen 279) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 280) | state -> OFF (gen 281) | disconnected reason=0x213
+--- cycle 11/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 334 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~323 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 21 ended: release | state -> OFF (gen 307) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 308) | state -> OFF (gen 309) | disconnected reason=0x213
+--- cycle 12/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 348 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~338 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 23 ended: release | state -> OFF (gen 335) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> OFF (gen 337) | disconnected reason=0x213
+--- cycle 13/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 333 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~338 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 25 ended: release | state -> OFF (gen 363) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 364) | state -> OFF (gen 365) | disconnected reason=0x213
+--- cycle 14/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 362 ms
+PASS  device-side pulse width ~300 ms  300 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~325 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 27 ended: release | state -> OFF (gen 391) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 392) | state -> OFF (gen 393) | disconnected reason=0x213
+--- cycle 15/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 348 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~353 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 29 ended: release | state -> OFF (gen 419) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 420) | state -> OFF (gen 421) | disconnected reason=0x213
+--- cycle 16/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 334 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~356 ms
+PASS  flood: pulse still expires, firmware responsive  39 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 31 ended: release | state -> OFF (gen 447) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 448) | state -> OFF (gen 449) | disconnected reason=0x213
+--- cycle 17/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 334 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~324 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 33 ended: release | state -> OFF (gen 475) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 476) | state -> OFF (gen 477) | disconnected reason=0x213
+--- cycle 18/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 332 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~339 ms
+PASS  flood: pulse still expires, firmware responsive  44 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 35 ended: release | state -> OFF (gen 503) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 504) | state -> OFF (gen 505) | disconnected reason=0x213
+--- cycle 19/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 349 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~338 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 37 ended: release | state -> OFF (gen 531) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 532) | state -> OFF (gen 533) | disconnected reason=0x213
+--- cycle 20/20
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control BB0D32EF-CF7C-1747-F153-86BBCB854E87
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject NUL: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject raw 0x01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject X: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 10: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject 01: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject lowercase p: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject LFCR: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (13, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=Failed to write characteristic 15: Error Domain=CBInternalErrorDomain Code=13 "Peer failed to respond to ATT value indication" UserInfo={NSLocalizedDescription=Peer failed to respond to ATT value indication}
+PASS  reject binary: ATT error returned  Failed to write characteristic 15: Error Domain=CBInternalEr
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(13, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 350 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~340 ms
+PASS  flood: pulse still expires, firmware responsive  20 notes, 0 BUSY
+PASS  disconnect during ON releases output  session 39 ended: release | state -> OFF (gen 559) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE (gen 560) | state -> OFF (gen 561) | disconnected reason=0x213
+
+1020/1020 passed

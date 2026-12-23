@@ -2,18 +2,36 @@
 
 ## Proposed
 
-- [ ] Hardware acceptance tests (BLE via Android CircuitMagic, scope)
-- [ ] Documentation: README, AGENTS.md, docs/*, development_status.md
-- [ ] Build matrix: native, external, LED-only
-- [ ] Firmware: board I/O, BLE NUS service, output controller, app_main
-- [ ] Host tests for parser and controller (mock clock and queue)
-- [ ] Project scaffold, scripts/, sdkconfig.defaults, Kconfig
+- [ ] Phone test with CircuitMagic BLE Controller 1.2.1 (Remote + Console)
+- [ ] Electrical bench: 10 kΩ pull-up, meter/scope on IO04, LED identity
+- [ ] LED self-test build on hardware
+- [ ] Scope power-up, reset, flashing and disconnect glitches on IO04
+- [ ] Field security: authorization, enrollment window, bond removal
+- [ ] Root-cause the CH343 >=1 KB write corruption (direct port, cable,
+    WCH driver)
 
 ## Doing
 
-- [~] Install ESP-IDF v6.1.1 inside project (`sdk/`) (2026-12-23)
 
 ## Done
 
+- [x] 20-cycle BLE soak (1020/1020, heap flat) and
+    development_status.md (2026-12-24)
+- [x] Docs: README, AGENTS.md, setup, wiring, architecture, protocol,
+    android, testing, troubleshooting (2026-12-24)
+- [x] VS Code: espressif.esp-idf-extension 2.3.0 installed, generated
+    settings, tasks (2026-12-24)
+- [x] Fix dropped state notifications under notify flood (2026-12-24)
+- [x] BLE acceptance from macOS: 51/51, three runs (2026-12-24)
+- [x] Flashed native build via ROM loader with 256-byte blocks;
+    boot log captured (2026-12-24)
+- [x] Full 4 MB flash backup before flashing (2026-12-24)
+- [-] Flash with `idf.py flash` (2026-12-24): host USB path corrupts
+    >=1 KB packets; erased bootloader region was restored
+- [x] Build matrix: native, external, LED-only, self-test, encrypted;
+    pin-conflict negatives (2026-12-23)
+- [x] Firmware: board_io, oc_ctrl task, ble_nus, app_main (2026-12-23)
+- [x] Host tests for parser and controller (2026-12-23)
+- [x] Install ESP-IDF v6.1.1 inside project (`sdk/`) (2026-12-23)
 - [x] Host inspection: macOS 26.3 arm64, CH343 1a86:55d3 at
     /dev/cu.usbmodemXXXXXXXXXX1 (2026-12-23)

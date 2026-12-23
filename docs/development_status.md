@@ -1,0 +1,129 @@
+# Development status
+
+Last updated 2026-12-24.
+
+## Environment
+
+| Item | Value |
+|---|---|
+| Project path | `/Users/you/Downloads/emu-fire` |
+| Host | macOS 26.3 (25D125), arm64 (the hand-off assumed Ubuntu 24.04) |
+| ESP-IDF | v6.1.1, commit `051e4c4eb20346e043cdd47bc388fde75ff8af63`, in `sdk/esp-idf` |
+| Tools | `sdk/.espressif`; gcc esp-15.2.0_20251204; Python 3.12.14; CMake 4.4.3; Ninja 1.13.2; esptool 5.7.0 |
+| Activate | `source scripts/env.sh` |
+| VS Code | espressif.esp-idf-extension 2.3.0; settings from `scripts/vscode_setup.sh` |
+| BLE test host | bleak 3.1.0 in `venv/`, macOS CoreBluetooth |
+
+## Board identification
+
+| Item | Value |
+|---|---|
+| USB bridge | WCH CH343, `1a86:55d3` "USB Single Serial", serial XXXXXXXXXX |
+| Port | `/dev/cu.usbmodemXXXXXXXXXX1` (only serial device connected) |
+| Chip | ESP32-C3 (QFN32) revision v0.4, 40 MHz crystal |
+| MAC | Wi-Fi `02:00:00:00:00:20`, BLE `02:00:00:00:00:22` |
+| Flash | manufacturer 0x5e, device 0x4016, 4 MB |
+| Previous firmware | Rust esp-idf-svc app on IDF v5.1.2, factory partition 4032 KB |
+| Backup | `backups/flash_020000000020_20261224-013933.bin`, 4 MB, SHA-256 `33e8b1ecb5c69e67fa238efae39cfe5dd602e5b873927bdb75c7f3024222f37e`; first 64 KB re-read and matched |
+
+eFuses were not changed and the whole flash was never erased.
+One failed `idf.py flash` erased 0x0–0x5FFF before aborting.
+The bootloader was rewritten successfully (troubleshooting.md).
+
+## Effective configuration (native build)
+
+```ini
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESPTOOLPY_FLASHSIZE="4MB"
+CONFIG_FREERTOS_HZ=1000
+CONFIG_BT_NIMBLE_ENABLED=y
+CONFIG_BT_NIMBLE_MAX_CONNECTIONS=1
+CONFIG_OC_OUTPUT_NATIVE_OD=y
+CONFIG_OC_OUTPUT_GPIO=4
+CONFIG_OC_OUTPUT_READBACK=y
+CONFIG_OC_LED_STATE_GPIO=12
+CONFIG_OC_LED_LINK_GPIO=13
+CONFIG_OC_DEVICE_NAME="C3-OC-Control"
+CONFIG_OC_PULSE_MS=300
+CONFIG_OC_MAX_ON_MS=0
+CONFIG_OC_CMD_QUEUE_LEN=8
+CONFIG_OC_SECURITY_OPEN=y
+# local sdkconfig only (this Mac): CONFIG_ESPTOOLPY_NO_STUB=y
+```
+
+The boot log confirms `SPI Mode: DIO` and `SPI Flash Size: 4MB`
+(`docs/evidence/boot_log_native.txt`).
+
+## Build sizes (commit 6e232b7)
+
+| Variant | .bin bytes | Warnings |
+|---|---|---|
+| native | 496 848 | 0 |
+| external | 496 512 | 0 |
+| ledonly | 496 640 | 0 |
+| encrypted (+max-ON, debug logs) | 497 984 | 0 |
+| selftest | 159 424 | 0 |
+
+Native: Flash code 340 026 B, flash data 71 896 B, DRAM 90 249 B (28.1 %).
+The app partition is 1 MB, about 53 % free.
+Free heap after start: 219 348 B.
+
+## Checks
+
+| Check | Result | Evidence |
+|---|---|---|
+| Host parser tests (4 commands × 4 line endings) | PASS | `ctest`: 81 checks |
+| Invalid input (empty, NUL, 0x01, X, 10, 01, overflow…) | PASS | host + BLE |
+| Mock clock and queue: restart, cancel, stale, disconnect under load | PASS | `ctest`: 88 checks, ASan/UBSan |
+| Build matrix: native, external, LED-only (+ self-test, encrypted), DIO | PASS | `build_matrix.sh` |
+| Pin conflict / reserved pin rejected at compile time | PASS | `build_matrix.sh` |
+| Flash and boot (DIO, 4 MB) | PASS | `evidence/boot_log_native.txt` |
+| Advertising `C3-OC-Control` + NUS UUID byte order | PASS | BLE discovery from macOS |
+| RX/TX properties, TX read | PASS | BLE test |
+| ON / OFF / STATUS, all line endings, both write types | PASS | BLE test |
+| PULSE width (firmware timestamps) | PASS | 300–301 ms over 20 cycles |
+| PULSE host-observed PULSE→OFF notify latency | PASS | 332 / 348 / 364 ms min / median / max |
+| P then ON stays ON | PASS | BLE test |
+| P then OFF releases immediately | PASS | BLE test |
+| P then P releases 300 ms after 2nd P | PASS | 301 ms device-side |
+| Query during pulse reports PULSE, no extension | PASS | BLE test |
+| 60-write flood: pulse expires, state reply delivered | PASS | after fix 36e73d8 (failed before it) |
+| Disconnect during ON / PULSE releases (firmware) | PASS | serial: `ended: release`, `state -> OFF` |
+| Reconnect starts OFF | PASS | TX read after reconnect |
+| Soak: 20 cycles, 1020 checks, ~5 min | PASS | `evidence/ble_soak_*`; heap 219 348 → 219 332 B, min 219 036 B |
+| GPIO readback LOW while sinking | PASS | `readback level=0 (commanded PULSE)` |
+| Optional LED self-test on hardware | NOT TESTED | build only |
+| D4/D5 physical LED behaviour | NOT TESTED | needs a person watching |
+| IO04 voltage released / sinking (10 kΩ pull-up) | NOT TESTED | needs a meter |
+| Scope: power-up, reset, flashing, disconnect glitches | NOT TESTED | needs a scope |
+| Android CircuitMagic Remote / Console | NOT TESTED | needs the phone |
+| Encrypted build pairing with the app | NOT TESTED | build only |
+| External-transistor mode on hardware | NOT TESTED | build only; needs the circuit |
+
+Release-level readback during OFF reads 0 because IO04 has no pull-up
+fitted yet (floating input).
+It is not evidence of the electrical state.
+
+## Remaining actions
+
+1. Bench wiring (wiring.md): 10 kΩ from 3.3 V to IO04, meter or scope to
+   GND.
+   Run the manual table in testing.md, then update the NOT TESTED rows.
+2. Flash the self-test build and confirm LED identity (D4 right of USB-C,
+   D5 left).
+3. Phone test with CircuitMagic 1.2.1 (android.md).
+4. Before field use: authorization and enrollment (protocol.md), and
+   choose `OC_MAX_ON_MS`.
+5. Optional: find why ≥1 KB serial writes fail (direct port, cable, WCH
+   driver).
+
+## Resume commands
+
+```bash
+cd /Users/you/Downloads/emu-fire
+source scripts/env.sh                      # sets PORT if one board is attached
+ctest --test-dir test/host/build --output-on-failure
+./scripts/build.sh && ./scripts/flash.sh -p "$PORT"
+./scripts/monitor.sh -p "$PORT"            # Ctrl+] to exit
+venv/bin/python test/ble/ble_acceptance.py --port "$PORT"
+```
