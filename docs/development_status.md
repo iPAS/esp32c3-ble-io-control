@@ -99,7 +99,7 @@ Free heap after start: 219 348 B.
 | Android CircuitMagic Terminal: connect, subscribe, `1`/`0`/`?` | PASS | `evidence/android_session2.log`: single bytes 31/30/3F, no line ending (after fix 4ca7837) |
 | Android: PULSE | PASS | `evidence/android_session2.log`: 6 pulses, 301–302 ms device-side |
 | Android: disconnect while OFF releases and re-advertises | PASS | 02:46:52 `session 1 ended: release`, advertising |
-| Android: disconnect during ON | NOT TESTED | output was already OFF at disconnect |
+| Android: disconnect during ON | PASS | 02:50:16 clean app disconnect: ON → OFF within 1 ms, re-advertised (firmware log; IO04 not measured) |
 | Android: D4/D5 seen by user | NOT TESTED | user reported "worked"; LED identity not recorded |
 | Encrypted build pairing with the app | NOT TESTED | build only |
 | External-transistor mode on hardware | NOT TESTED | build only; needs the circuit |

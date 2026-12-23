@@ -2,7 +2,8 @@
 
 ## Proposed
 
-- [ ] Phone test with CircuitMagic BLE Controller 1.2.1 (Remote + Console)
+- [ ] Phone: Remote buttons and LED identity (D4/D5) confirmation
+- [ ] Decide OC_MAX_ON_MS and PULSE-while-ON behaviour
 - [ ] Electrical bench: 10 kΩ pull-up, meter/scope on IO04, LED identity
 - [ ] LED self-test build on hardware
 - [ ] Scope power-up, reset, flashing and disconnect glitches on IO04
@@ -15,6 +16,10 @@
 
 ## Done
 
+- [x] Phone Terminal test with CircuitMagic 1.2.1: ON/OFF/STATUS, PULSE
+    301–302 ms, disconnect during ON releases (2026-12-24)
+- [x] Fix GATT error 19: drop NimBLE GATT service so NUS RX is the
+    only writable characteristic (2026-12-24)
 - [x] 20-cycle BLE soak (1020/1020, heap flat) and
     development_status.md (2026-12-24)
 - [x] Docs: README, AGENTS.md, setup, wiring, architecture, protocol,

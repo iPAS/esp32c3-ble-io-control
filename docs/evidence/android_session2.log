@@ -145,3 +145,19 @@
 02:46:52 I (281247) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
 02:46:52 I (281254) ble_nus: advertising as "C3-OC-Control"
 02:47:11 I (300395) app: heap free=219380 min=219360
+02:48:11 I (360395) app: heap free=219380 min=219360
+02:49:11 I (420395) app: heap free=219380 min=219360
+02:50:06 I (475367) oc_ctrl: session 2 started in OFF
+02:50:06 I (475368) ble_nus: connected conn=1 session=2
+02:50:07 I (475856) ble_nus: MTU 256
+02:50:08 I (476391) ble_nus: TX notify enabled
+02:50:10 I (479365) ble_nus: RX 1 byte(s): 31
+02:50:10 I (479366) oc_ctrl: state -> ON (gen 29)
+02:50:10 I (479369) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+02:50:11 I (480395) app: heap free=219380 min=219348
+02:50:16 I (484972) ble_nus: TX notify disabled
+02:50:16 I (484972) oc_ctrl: session 2 ended: release
+02:50:16 I (484973) oc_ctrl: state -> OFF (gen 30)
+02:50:16 I (484973) ble_nus: disconnected reason=0x213
+02:50:16 I (484976) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+02:50:16 I (484983) ble_nus: advertising as "C3-OC-Control"
