@@ -1,0 +1,98 @@
+menu "OC Controller (BLE open-drain)"
+
+    choice OC_OUTPUT_CIRCUIT
+        prompt "Output circuit"
+        default OC_OUTPUT_NATIVE_OD
+        help
+            Select exactly one.  Polarity is derived from this choice.
+            Never switch modes while equipment is connected.
+
+        config OC_OUTPUT_NATIVE_OD
+            bool "Native open-drain (ON sinks LOW, OFF releases)"
+        config OC_OUTPUT_EXTERNAL_PP
+            bool "External NPN/N-MOSFET (push-pull, ON=HIGH, OFF=LOW)"
+            help
+                Requires a suitably rated transistor with an external
+                pull-down that keeps it off through reset.
+        config OC_OUTPUT_LED_ONLY
+            bool "LED-only test (output pin high-Z input, no pulls)"
+    endchoice
+
+    config OC_OUTPUT_GPIO
+        int "Control output GPIO"
+        range 0 21
+        default 4
+
+    config OC_OUTPUT_READBACK
+        bool "Sample the open-drain pad after each transition (log only)"
+        depends on OC_OUTPUT_NATIVE_OD
+        default y
+        help
+            Uses GPIO_MODE_INPUT_OUTPUT_OD.  The sampled level is logged
+            only; it does not measure voltage or load current, and D4
+            always shows the command.
+
+    config OC_LED_STATE_GPIO
+        int "D4 commanded-state LED GPIO (active HIGH)"
+        range 0 21
+        default 12
+
+    config OC_LED_LINK_GPIO
+        int "D5 BLE link LED GPIO (active HIGH)"
+        range 0 21
+        default 13
+
+    config OC_DEVICE_NAME
+        string "BLE device name"
+        default "C3-OC-Control"
+
+    config OC_PULSE_MS
+        int "PULSE duration (ms)"
+        range 10 60000
+        default 300
+
+    config OC_MAX_ON_MS
+        int "Maximum continuous ON time (ms, 0 = unlimited)"
+        range 0 86400000
+        default 0
+        help
+            Independent local deadline that releases the output even if
+            the BLE link stays up.  BLE is not a safety interlock.
+
+    config OC_CMD_QUEUE_LEN
+        int "Command queue length"
+        range 2 64
+        default 8
+
+    config OC_SELF_TEST
+        bool "LED self-test instead of BLE (IO04 stays released)"
+        default n
+        help
+            Cycles both dark -> D4 -> D5 -> both -> both dark, one
+            second each, until reset.  BLE is not started.
+
+    config OC_DEBUG_LOGS
+        bool "Verbose debug logs for OC components"
+        default n
+
+    choice OC_SECURITY
+        prompt "BLE security"
+        default OC_SECURITY_OPEN
+
+        config OC_SECURITY_OPEN
+            bool "Open, unauthenticated (isolated bench only)"
+            help
+                Anyone nearby can connect and operate the output.
+        config OC_SECURITY_ENCRYPTED
+            bool "Encrypted, bonded (LE Secure Connections, Just Works)"
+            help
+                RX/TX require an encrypted link.  Just Works gives no
+                MITM protection or authorization; see docs/protocol.md.
+    endchoice
+
+    config OC_CLEAR_BONDS_ON_BOOT
+        bool "Delete all stored bonds at boot"
+        depends on OC_SECURITY_ENCRYPTED
+        default n
+
+endmenu

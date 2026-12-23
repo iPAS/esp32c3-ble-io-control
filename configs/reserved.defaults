@@ -1,0 +1,2 @@
+# Must FAIL to compile: output on BOOT pin.
+CONFIG_OC_OUTPUT_GPIO=9

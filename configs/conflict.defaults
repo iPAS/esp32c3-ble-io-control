@@ -1,0 +1,2 @@
+# Must FAIL to compile: D4 on the output pin.
+CONFIG_OC_LED_STATE_GPIO=4
