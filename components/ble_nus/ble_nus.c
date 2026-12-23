@@ -19,7 +19,6 @@
 #include "nimble/nimble_port_freertos.h"
 #include "oc_ctrl_task.h"
 #include "services/gap/ble_svc_gap.h"
-#include "services/gatt/ble_svc_gatt.h"
 
 static const char *TAG = "ble_nus";
 
@@ -427,7 +426,13 @@ esp_err_t ble_nus_start(const char *device_name)
 #endif
 
     ble_svc_gap_init();
-    ble_svc_gatt_init();
+    /*
+     * No ble_svc_gatt_init(): its Client Supported Features (0x2B29) is
+     * read/write, and CircuitMagic BLE Controller 1.2.1 writes commands
+     * to the first writable characteristic it finds.  Writes landed
+     * there instead of NUS RX and failed with ATT 0x13 (Android 19).
+     * NUS RX must be the only writable characteristic.
+     */
     int rc = ble_gatts_count_cfg(s_svcs);
     if (rc == 0) {
         rc = ble_gatts_add_svcs(s_svcs);
