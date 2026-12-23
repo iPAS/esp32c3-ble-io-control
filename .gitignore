@@ -28,3 +28,4 @@ build-*.log
 # Board flash backups (large, device-specific)
 backups/
 venv/
+.vscode/settings.json

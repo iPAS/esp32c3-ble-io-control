@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "OC: Build", "type": "shell", "command": "${workspaceFolder}/scripts/build.sh",
+      "group": { "kind": "build", "isDefault": true }, "problemMatcher": ["$gcc"] },
+    { "label": "OC: Flash (safe, 256-byte blocks)", "type": "shell",
+      "command": "${workspaceFolder}/scripts/flash.sh", "problemMatcher": [] },
+    { "label": "OC: Monitor", "type": "shell", "command": "${workspaceFolder}/scripts/monitor.sh",
+      "isBackground": true, "problemMatcher": [] },
+    { "label": "OC: Flash + Monitor", "type": "shell",
+      "command": "${workspaceFolder}/scripts/flash_monitor.sh", "problemMatcher": [] },
+    { "label": "OC: Menuconfig", "type": "shell",
+      "command": "source scripts/env.sh >/dev/null 2>&1 && idf.py menuconfig",
+      "options": { "shell": { "executable": "/bin/bash", "args": ["-c"] } }, "problemMatcher": [] },
+    { "label": "OC: Clean", "type": "shell", "command": "${workspaceFolder}/scripts/clean.sh", "problemMatcher": [] },
+    { "label": "OC: Build matrix", "type": "shell", "command": "${workspaceFolder}/scripts/build_matrix.sh", "problemMatcher": [] },
+    { "label": "OC: Host tests", "type": "shell",
+      "command": "cmake -S test/host -B test/host/build && cmake --build test/host/build && ctest --test-dir test/host/build --output-on-failure",
+      "problemMatcher": ["$gcc"] }
+  ]
+}

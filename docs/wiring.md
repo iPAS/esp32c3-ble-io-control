@@ -1,0 +1,81 @@
+# Wiring
+
+## Board map
+
+LuatOS CORE ESP32-C3, component side up, USB-C at the bottom.
+Verify your revision against the
+[OpenLuat board manual](https://docs.openluat.com/esp32/esp32c3/board/).
+
+| Function | Pin | Configuration |
+|---|---|---|
+| Control terminal | IO04 / GPIO4, header pin 28 | Open-drain, active LOW |
+| D4, right of USB-C | GPIO12 | Push-pull, active HIGH, commanded state |
+| D5, left of USB-C | GPIO13 | Push-pull, active HIGH, BLE link |
+| BOOT | GPIO9 | Reserved for flashing |
+| USB D− / D+ | GPIO18 / GPIO19 | Reserved |
+| UART0 RX / TX | GPIO20 / GPIO21 | Console via CH343 |
+
+Flash runs in **DIO** mode, which leaves GPIO12/13 free for the LEDs.
+The firmware refuses to compile if QIO/QOUT is combined with GPIO12/13,
+or if any configured pin is 9, 11 or 14–21.
+
+## Output circuits
+
+Select exactly one in `idf.py menuconfig` → *OC Controller* →
+*Output circuit*.
+Polarity follows from the choice.
+
+| Build option | GPIO4 mode | ON latch | OFF latch |
+|---|---|---|---|
+| Native, default | Open-drain (+ input for readback) | 0 | 1, released |
+| External NPN / N-MOSFET | Push-pull | 1 | 0 |
+| LED-only test | Input, no pulls | High-Z | High-Z |
+
+In native mode the pad is configured in this order: output disabled,
+pulls off, latch 1, open-drain on, output on.
+It is never driven push-pull HIGH.
+Firmware cannot control the pin before it runs: during reset and in the
+ROM bootloader GPIO4 is an input.
+
+For the external mode, check base or gate drive and device ratings.
+Fit an external pull-down that keeps the transistor off through reset.
+Never put that pull-down on a native open-drain signal.
+**Never switch modes while equipment is connected.**
+
+## Bench wiring before connecting a target
+
+1. Disconnect external equipment and power the board over USB.
+2. Connect a 10 kΩ resistor from the board's **3.3 V** to IO04.
+   Connect a meter or scope between IO04 and board GND.
+3. Expect about 3.3 V released and near 0 V sinking.
+   The resistor limits current to about 0.33 mA.
+   Never short IO04 to 3.3 V.
+4. Scope power-up, reset, flashing and BLE disconnect.
+   Record any unintended LOW pulses.
+
+```mermaid
+flowchart LR
+    V33["3.3 V"] --- R["10 kΩ"] --- IO4["IO04"]
+    IO4 --- M["Meter / scope +"]
+    GND["GND"] --- Mn["Meter / scope −"]
+```
+
+## Before connecting real equipment
+
+Establish for the target circuit:
+
+- open-switch voltage and ground reference;
+- pull-up resistance or sink current, and its LOW threshold;
+- power sequencing, and whether it drives the line while the ESP32 is
+  unpowered.
+
+Use the target's own compatible pull-up where one exists.
+Do not add a 3.3 V pull-up to another voltage domain.
+
+> [!CAUTION]
+> **Never connect 5 V, 12 V or 24 V pull-ups directly to IO04.**
+> Use a suitably rated transistor or isolation stage instead.
+> If the switch floats or belongs to a scanned matrix, work out the
+> required contact interface before choosing a driver.
+> See the [ESP32-C3 datasheet](https://documentation.espressif.com/esp32-c3_datasheet_en.pdf)
+> for DC limits.
