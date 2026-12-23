@@ -1,0 +1,25 @@
+# Build products
+build/
+build-*/
+test/host/build/
+*.o
+*.elf
+*.bin
+*.map
+
+# Local configuration (sdkconfig.defaults is tracked)
+sdkconfig
+sdkconfig.old
+sdkconfig.ci.*.out
+
+# In-project SDK and tools (re-creatable; see docs/setup.md)
+sdk/
+
+# Editors, caches, credentials
+.cache/
+__pycache__/
+.DS_Store
+.vscode/*.log
+*.pem
+*.key
+.env

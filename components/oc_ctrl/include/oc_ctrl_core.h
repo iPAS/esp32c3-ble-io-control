@@ -1,0 +1,84 @@
+/*
+ * oc_ctrl_core: platform-independent output state machine.
+ *
+ * Single owner: every function must be called from the same task
+ * (oc_ctrl_task on target, the test harness on the host).
+ * Time is a caller-supplied monotonic microsecond clock, so expiry is
+ * checked against a local deadline rather than trusting timer events.
+ */
+#pragma once
+
+#include <stdbool.h>
+#include <stdint.h>
+
+#include "oc_proto.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+typedef enum {
+    OC_STATE_OFF = 0,
+    OC_STATE_ON,
+    OC_STATE_PULSE,
+} oc_state_t;
+
+typedef struct {
+    /* Drive the controlled output; on=true means "asserted" (sinking in
+     * native mode).  Returns 0 on success. */
+    int (*write_output)(void *ctx, bool on);
+    /* Drive D4 (commanded-state LED).  Returns 0 on success. */
+    int (*write_state_led)(void *ctx, bool on);
+    void *ctx;
+} oc_ctrl_hw_t;
+
+typedef struct {
+    oc_ctrl_hw_t hw;
+    uint32_t pulse_us;   /* PULSE duration                              */
+    uint32_t max_on_us;  /* 0 = unlimited; otherwise caps ON and PULSE  */
+} oc_ctrl_config_t;
+
+typedef struct {
+    oc_ctrl_config_t cfg;
+    oc_state_t state;        /* last successfully commanded state */
+    bool deadline_armed;
+    int64_t deadline_us;
+    uint32_t generation;     /* bumped on every transition        */
+    uint32_t session;        /* 0 = no connected session          */
+    uint32_t output_faults;  /* write_output failures             */
+    uint32_t led_faults;     /* write_state_led failures          */
+    uint32_t stale_dropped;  /* commands from old sessions        */
+} oc_ctrl_t;
+
+/* Initialise and force the output released, LED off. */
+void oc_ctrl_init(oc_ctrl_t *c, const oc_ctrl_config_t *cfg);
+
+/* A new BLE session starts; commands tagged with other ids are dropped. */
+void oc_ctrl_connect(oc_ctrl_t *c, uint32_t session);
+
+/* Session lost: cancel any pulse, release, LED off, forget the session. */
+void oc_ctrl_disconnect(oc_ctrl_t *c);
+
+/*
+ * Execute a command from `session` at time `now_us`.
+ * Returns the reply to send, or OC_REPLY_NONE for a dropped stale command.
+ */
+oc_reply_t oc_ctrl_command(oc_ctrl_t *c, oc_cmd_t cmd, uint32_t session,
+                           int64_t now_us);
+
+/*
+ * Check the deadline.  Returns OC_REPLY_OUT_OFF (or OC_REPLY_ERR_IO) when
+ * a pulse or max-ON deadline expired and the output was released,
+ * otherwise OC_REPLY_NONE.
+ */
+oc_reply_t oc_ctrl_poll(oc_ctrl_t *c, int64_t now_us);
+
+/* True if a deadline is armed; writes it to *deadline_us. */
+bool oc_ctrl_next_deadline(const oc_ctrl_t *c, int64_t *deadline_us);
+
+/* Reply describing the current commanded state. */
+oc_reply_t oc_ctrl_state_reply(oc_state_t s);
+
+#ifdef __cplusplus
+}
+#endif
