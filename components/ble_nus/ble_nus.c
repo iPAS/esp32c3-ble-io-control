@@ -166,7 +166,7 @@ static int rx_write(uint16_t conn, struct os_mbuf *om)
     subscribed = s_subscribed;
     portEXIT_CRITICAL(&s_lock);
 
-    oc_cmd_t cmd;
+    oc_command_t cmd;
     oc_parse_result_t pr = len > OC_PROTO_MAX_WRITE_LEN
                                ? OC_PARSE_TOO_LONG
                                : oc_proto_parse(buf, len, &cmd);
@@ -180,7 +180,7 @@ static int rx_write(uint16_t conn, struct os_mbuf *om)
                                       : BLE_ATT_ERR_INVALID_ATTR_VALUE_LEN;
     }
 
-    if (!oc_ctrl_submit(cmd, session)) {
+    if (!oc_ctrl_submit(&cmd, session)) {
         ESP_LOGW(TAG, "command queue full");
         if (subscribed) {
             notify_text(conn, oc_proto_reply_text(OC_REPLY_ERR_BUSY), false);

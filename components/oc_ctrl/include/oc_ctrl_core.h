@@ -34,13 +34,16 @@ typedef struct {
 
 typedef struct {
     oc_ctrl_hw_t hw;
-    uint32_t pulse_us;   /* PULSE duration                              */
+    uint32_t pulse_us;   /* each PULSE press                            */
+    uint32_t gap_us;     /* release time between presses of a burst     */
     uint32_t max_on_us;  /* 0 = unlimited; otherwise caps ON and PULSE  */
 } oc_ctrl_config_t;
 
 typedef struct {
     oc_ctrl_config_t cfg;
     oc_state_t state;        /* last successfully commanded state */
+    bool output_asserted;    /* actual output (PULSE gaps release) */
+    uint8_t pulses_left;     /* presses still to start in a burst  */
     bool deadline_armed;
     int64_t deadline_us;
     uint32_t generation;     /* bumped on every transition        */
@@ -61,15 +64,18 @@ void oc_ctrl_disconnect(oc_ctrl_t *c);
 
 /*
  * Execute a command from `session` at time `now_us`.
- * Returns the reply to send, or OC_REPLY_NONE for a dropped stale command.
+ * OC_CMD_PULSE starts a burst of cmd->count presses (any active burst or
+ * ON is replaced).  Returns the reply to send, or OC_REPLY_NONE for a
+ * dropped stale command.
  */
-oc_reply_t oc_ctrl_command(oc_ctrl_t *c, oc_cmd_t cmd, uint32_t session,
-                           int64_t now_us);
+oc_reply_t oc_ctrl_command(oc_ctrl_t *c, const oc_command_t *cmd,
+                           uint32_t session, int64_t now_us);
 
 /*
- * Check the deadline.  Returns OC_REPLY_OUT_OFF (or OC_REPLY_ERR_IO) when
- * a pulse or max-ON deadline expired and the output was released,
- * otherwise OC_REPLY_NONE.
+ * Check the deadline and advance a burst.  Returns OC_REPLY_OUT_OFF (or
+ * OC_REPLY_ERR_IO) when a pulse/burst or max-ON deadline ended and the
+ * output was released; OC_REPLY_NONE otherwise (including the internal
+ * press/gap steps of a burst).
  */
 oc_reply_t oc_ctrl_poll(oc_ctrl_t *c, int64_t now_us);
 

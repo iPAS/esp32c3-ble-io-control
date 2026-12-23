@@ -30,6 +30,7 @@ typedef void (*oc_reply_cb_t)(oc_reply_t reply, uint32_t session,
 
 typedef struct {
     uint32_t pulse_ms;
+    uint32_t pulse_gap_ms; /* release between presses of a burst */
     uint32_t max_on_ms;   /* 0 = unlimited */
     uint32_t queue_len;
     oc_reply_cb_t reply_cb;
@@ -38,7 +39,7 @@ typedef struct {
 esp_err_t oc_ctrl_task_start(const oc_ctrl_task_config_t *cfg);
 
 /* Enqueue without blocking.  false => queue full (reply ERR=BUSY). */
-bool oc_ctrl_submit(oc_cmd_t cmd, uint32_t session);
+bool oc_ctrl_submit(const oc_command_t *cmd, uint32_t session);
 
 /* Publish the current link: session id, or 0 when disconnected.
  * Any change releases the output before the new session is accepted. */

@@ -5,6 +5,7 @@
 
 #define MS(x) ((int64_t)(x) * 1000)
 #define PULSE_MS 300
+#define GAP_MS 200
 
 /* ---- Fake hardware ------------------------------------------------- */
 
@@ -55,15 +56,22 @@ static void setup(uint32_t max_on_ms)
     oc_ctrl_config_t cfg = {
         .hw = {fake_write_output, fake_write_led, &hw},
         .pulse_us = PULSE_MS * 1000,
+        .gap_us = GAP_MS * 1000,
         .max_on_us = max_on_ms * 1000,
     };
     oc_ctrl_init(&ctrl, &cfg);
     oc_ctrl_connect(&ctrl, 1);
 }
 
+static oc_reply_t cmd_n(oc_cmd_t c, uint8_t n, uint32_t session, int64_t t)
+{
+    oc_command_t x = {c, n};
+    return oc_ctrl_command(&ctrl, &x, session, t);
+}
+
 static oc_reply_t cmd(oc_cmd_t c, int64_t t)
 {
-    return oc_ctrl_command(&ctrl, c, 1, t);
+    return cmd_n(c, 1, 1, t);
 }
 
 /* ---- Tests ---------------------------------------------------------- */
@@ -163,7 +171,7 @@ static void test_disconnect_during_on_and_pulse(void)
     CHECK_EQ(ctrl.state, OC_STATE_OFF);
 
     oc_ctrl_connect(&ctrl, 2);
-    CHECK_EQ(oc_ctrl_command(&ctrl, OC_CMD_PULSE, 2, MS(1000)),
+    CHECK_EQ(cmd_n(OC_CMD_PULSE, 1, 2, MS(1000)),
              OC_REPLY_OUT_PULSE);
     oc_ctrl_disconnect(&ctrl);
     CHECK(!hw.output && !hw.led);
@@ -176,17 +184,17 @@ static void test_stale_session_commands_dropped(void)
     setup(0);
     oc_ctrl_disconnect(&ctrl);
     /* Commands queued during session 1 arrive after disconnect. */
-    CHECK_EQ(oc_ctrl_command(&ctrl, OC_CMD_ON, 1, 0), OC_REPLY_NONE);
+    CHECK_EQ(cmd_n(OC_CMD_ON, 1, 1, 0), OC_REPLY_NONE);
     CHECK(!hw.output);
     /* Reconnect as session 2: old-session commands still dropped. */
     oc_ctrl_connect(&ctrl, 2);
     CHECK_EQ(ctrl.state, OC_STATE_OFF);
-    CHECK_EQ(oc_ctrl_command(&ctrl, OC_CMD_ON, 1, 0), OC_REPLY_NONE);
+    CHECK_EQ(cmd_n(OC_CMD_ON, 1, 1, 0), OC_REPLY_NONE);
     CHECK(!hw.output);
-    CHECK_EQ(oc_ctrl_command(&ctrl, OC_CMD_QUERY, 2, 0), OC_REPLY_OUT_OFF);
+    CHECK_EQ(cmd_n(OC_CMD_QUERY, 1, 2, 0), OC_REPLY_OUT_OFF);
     CHECK_EQ(ctrl.stale_dropped, 2);
     /* Session id 0 is never valid. */
-    CHECK_EQ(oc_ctrl_command(&ctrl, OC_CMD_ON, 0, 0), OC_REPLY_NONE);
+    CHECK_EQ(cmd_n(OC_CMD_ON, 1, 0, 0), OC_REPLY_NONE);
 }
 
 static void test_max_on_time(void)
@@ -233,10 +241,133 @@ static void test_led_fault_does_not_block_off(void)
     CHECK_EQ(ctrl.led_faults, 1);
 }
 
+/* ---- '3': burst of three presses ------------------------------------ */
+
+static int64_t step_until_change(int64_t from, int64_t to, bool *level)
+{
+    for (int64_t t = from; t <= to; t += 1000) { /* 1 ms granularity */
+        oc_ctrl_poll(&ctrl, t);
+        if (hw.output != *level) {
+            *level = hw.output;
+            return t;
+        }
+    }
+    return -1;
+}
+
+static void test_burst_three_presses(void)
+{
+    setup(0);
+    CHECK_EQ(cmd_n(OC_CMD_PULSE, 3, 1, 0), OC_REPLY_OUT_PULSE);
+    CHECK(hw.output && hw.led);
+    /* Expected edges: release at 300, press 500, release 800,
+     * press 1000, final release 1300. */
+    int64_t want[] = {MS(300), MS(500), MS(800), MS(1000), MS(1300)};
+    bool level = true;
+    int64_t t = 0;
+    for (int i = 0; i < 5; i++) {
+        t = step_until_change(t + 1000, MS(2000), &level);
+        CHECK_EQ(t, want[i]);
+        CHECK_EQ(hw.led, hw.output); /* D4 follows each press */
+    }
+    CHECK(!hw.output);
+    CHECK_EQ(ctrl.state, OC_STATE_OFF);
+    CHECK(!oc_ctrl_next_deadline(&ctrl, NULL));
+}
+
+static void test_burst_replies_only_start_and_end(void)
+{
+    setup(0);
+    cmd_n(OC_CMD_PULSE, 3, 1, 0);
+    int offs = 0;
+    for (int64_t t = 1000; t <= MS(1500); t += 1000) {
+        oc_reply_t r = oc_ctrl_poll(&ctrl, t);
+        if (r == OC_REPLY_OUT_OFF) offs++;
+        CHECK(r == OC_REPLY_NONE || r == OC_REPLY_OUT_OFF);
+    }
+    CHECK_EQ(offs, 1);
+}
+
+static void test_burst_query_in_gap_reports_pulse(void)
+{
+    setup(0);
+    cmd_n(OC_CMD_PULSE, 3, 1, 0);
+    oc_ctrl_poll(&ctrl, MS(300));
+    CHECK(!hw.output);
+    CHECK_EQ(cmd(OC_CMD_QUERY, MS(400)), OC_REPLY_OUT_PULSE);
+    int64_t dl;
+    oc_ctrl_next_deadline(&ctrl, &dl);
+    CHECK_EQ(dl, MS(500)); /* query did not move the schedule */
+}
+
+static void test_burst_cancelled_by_off_on_and_p(void)
+{
+    setup(0);
+    cmd_n(OC_CMD_PULSE, 3, 1, 0);
+    oc_ctrl_poll(&ctrl, MS(300));              /* in first gap */
+    CHECK_EQ(cmd(OC_CMD_OFF, MS(350)), OC_REPLY_OUT_OFF);
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(5000)), OC_REPLY_NONE);
+    CHECK(!hw.output);
+
+    cmd_n(OC_CMD_PULSE, 3, 1, MS(6000));
+    CHECK_EQ(cmd(OC_CMD_ON, MS(6100)), OC_REPLY_OUT_ON);
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(9000)), OC_REPLY_NONE);
+    CHECK(hw.output);
+
+    /* Single P during a burst replaces it with one press. */
+    cmd_n(OC_CMD_PULSE, 3, 1, MS(10000));
+    cmd(OC_CMD_PULSE, MS(10100));
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(10400)), OC_REPLY_OUT_OFF);
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(12000)), OC_REPLY_NONE);
+    CHECK(!hw.output);
+}
+
+static void test_burst_disconnect_in_gap_and_press(void)
+{
+    setup(0);
+    cmd_n(OC_CMD_PULSE, 3, 1, 0);
+    oc_ctrl_poll(&ctrl, MS(300));              /* gap */
+    oc_ctrl_disconnect(&ctrl);
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(600)), OC_REPLY_NONE);
+    CHECK(!hw.output && !hw.led);
+
+    oc_ctrl_connect(&ctrl, 2);
+    cmd_n(OC_CMD_PULSE, 3, 2, MS(1000));
+    oc_ctrl_poll(&ctrl, MS(1300));
+    oc_ctrl_poll(&ctrl, MS(1500));             /* second press */
+    CHECK(hw.output);
+    oc_ctrl_disconnect(&ctrl);
+    CHECK(!hw.output && !hw.led);
+    CHECK(!oc_ctrl_next_deadline(&ctrl, NULL));
+}
+
+static void test_burst_fault_mid_burst(void)
+{
+    setup(0);
+    cmd_n(OC_CMD_PULSE, 3, 1, 0);
+    oc_ctrl_poll(&ctrl, MS(300));
+    hw.fail_assert = 1;                        /* next press fails */
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(500)), OC_REPLY_ERR_IO);
+    CHECK(!hw.output);
+    CHECK_EQ(ctrl.state, OC_STATE_OFF);
+    CHECK(!oc_ctrl_next_deadline(&ctrl, NULL));
+}
+
+static void test_burst_late_service_resyncs(void)
+{
+    setup(0);
+    cmd_n(OC_CMD_PULSE, 3, 1, 0);
+    /* Owner task stalled 100 ms past the first release. */
+    oc_ctrl_poll(&ctrl, MS(400));
+    int64_t dl;
+    oc_ctrl_next_deadline(&ctrl, &dl);
+    CHECK_EQ(dl, MS(600)); /* full gap from now, not shortened */
+}
+
 /* ---- Load simulation: models oc_ctrl_task's loop -------------------- */
 
 #define QCAP 8
-typedef struct { oc_cmd_t cmd; uint32_t session; } qitem_t;
+typedef struct { oc_cmd_t cmd; uint32_t session; } qitem_t; /* count 1 */
 static qitem_t q[QCAP];
 static int qhead, qlen;
 static bool release_pending;
@@ -267,7 +398,7 @@ static void service(int64_t now)
         qitem_t it = q[qhead];
         qhead = (qhead + 1) % QCAP;
         qlen--;
-        oc_ctrl_command(&ctrl, it.cmd, it.session, now);
+        cmd_n(it.cmd, 1, it.session, now);
     }
 }
 
@@ -317,7 +448,7 @@ static void test_disconnect_with_saturated_queue(void)
     CHECK_EQ(ctrl.stale_dropped, QCAP);
     /* Reconnect: OFF, new commands accepted. */
     oc_ctrl_connect(&ctrl, 2);
-    CHECK_EQ(oc_ctrl_command(&ctrl, OC_CMD_QUERY, 2, MS(50)),
+    CHECK_EQ(cmd_n(OC_CMD_QUERY, 1, 2, MS(50)),
              OC_REPLY_OUT_OFF);
 }
 
@@ -335,6 +466,13 @@ int main(void)
     RUN(test_max_on_time);
     RUN(test_gpio_fault_releases_and_reports);
     RUN(test_led_fault_does_not_block_off);
+    RUN(test_burst_three_presses);
+    RUN(test_burst_replies_only_start_and_end);
+    RUN(test_burst_query_in_gap_reports_pulse);
+    RUN(test_burst_cancelled_by_off_on_and_p);
+    RUN(test_burst_disconnect_in_gap_and_press);
+    RUN(test_burst_fault_mid_burst);
+    RUN(test_burst_late_service_resyncs);
     RUN(test_expiry_under_query_flood);
     RUN(test_disconnect_with_saturated_queue);
     TEST_EXIT();

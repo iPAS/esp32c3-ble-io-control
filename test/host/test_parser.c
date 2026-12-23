@@ -3,16 +3,17 @@
 #include "oc_proto.h"
 #include "test_util.h"
 
-static oc_parse_result_t parse(const char *s, size_t n, oc_cmd_t *cmd)
+static oc_parse_result_t parse(const char *s, size_t n, oc_command_t *cmd)
 {
     return oc_proto_parse((const uint8_t *)s, n, cmd);
 }
 
 static void test_valid_commands_all_line_endings(void)
 {
-    static const struct { char c; oc_cmd_t cmd; } cmds[] = {
-        {'1', OC_CMD_ON}, {'0', OC_CMD_OFF},
-        {'P', OC_CMD_PULSE}, {'?', OC_CMD_QUERY},
+    static const struct { char c; oc_cmd_t cmd; uint8_t count; } cmds[] = {
+        {'1', OC_CMD_ON, 1}, {'0', OC_CMD_OFF, 1},
+        {'P', OC_CMD_PULSE, 1}, {'3', OC_CMD_PULSE, 3},
+        {'?', OC_CMD_QUERY, 1},
     };
     static const char *endings[] = {"", "\r", "\n", "\r\n"};
 
@@ -22,25 +23,26 @@ static void test_valid_commands_all_line_endings(void)
             buf[0] = cmds[i].c;
             size_t el = strlen(endings[e]);
             memcpy(buf + 1, endings[e], el);
-            oc_cmd_t got = (oc_cmd_t)-1;
+            oc_command_t got = {(oc_cmd_t)-1, 0};
             CHECK_EQ(parse(buf, 1 + el, &got), OC_PARSE_OK);
-            CHECK_EQ(got, cmds[i].cmd);
+            CHECK_EQ(got.cmd, cmds[i].cmd);
+            CHECK_EQ(got.count, cmds[i].count);
         }
     }
 }
 
 static void expect_reject(const char *s, size_t n, oc_parse_result_t want)
 {
-    oc_cmd_t sentinel = (oc_cmd_t)0x5a5a;
-    oc_cmd_t got = sentinel;
+    oc_command_t got = {(oc_cmd_t)0x5a5a, 0xa5};
     CHECK_EQ(parse(s, n, &got), want);
-    CHECK_EQ(got, sentinel); /* output untouched on rejection */
+    CHECK_EQ(got.cmd, (oc_cmd_t)0x5a5a); /* output untouched */
+    CHECK_EQ(got.count, 0xa5);
 }
 
 static void test_invalid_inputs(void)
 {
     expect_reject("", 0, OC_PARSE_EMPTY);
-    oc_cmd_t c;
+    oc_command_t c;
     CHECK_EQ(oc_proto_parse(NULL, 1, &c), OC_PARSE_EMPTY);
 
     expect_reject("\0", 1, OC_PARSE_INVALID);     /* NUL         */
@@ -60,6 +62,10 @@ static void test_invalid_inputs(void)
     expect_reject("1\n\n", 3, OC_PARSE_INVALID);
     expect_reject("1\r1", 3, OC_PARSE_INVALID);
     expect_reject("1\xff", 2, OC_PARSE_INVALID);  /* binary      */
+    expect_reject("3P", 2, OC_PARSE_INVALID);     /* old form    */
+    expect_reject("33", 2, OC_PARSE_INVALID);
+    expect_reject("2", 1, OC_PARSE_INVALID);      /* only '3'    */
+    expect_reject("9", 1, OC_PARSE_INVALID);
     expect_reject("1\r\n0", 4, OC_PARSE_TOO_LONG);/* overflow    */
     expect_reject("1\r\n\r\n", 5, OC_PARSE_TOO_LONG);
 

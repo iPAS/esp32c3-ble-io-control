@@ -292,6 +292,26 @@ async def suite(slog):
                texts == ["OUT=PULSE\r\n", "OUT=PULSE\r\n", "OUT=OFF\r\n"]
                and dt < PULSE_MS + 150, f"{texts} OFF at ~{dt:.0f} ms")
 
+        # ---- '3': three presses ---------------------------------------
+        m = slog.mark() if slog else 0
+        c.clear()
+        await c.send(b"3")
+        await c.wait_notes(2, timeout=4)
+        texts = [t for _, t in c.notes]
+        ok = texts == ["OUT=PULSE\r\n", "OUT=OFF\r\n"]
+        detail = str(texts)
+        if slog:
+            await asyncio.sleep(0.2)
+            edges = [(device_ms(l), "out=asserted" in l)
+                     for l in slog.since(m) if "state -> " in l]
+            levels = [lv for _, lv in edges]
+            ok = ok and levels == [True, False, True, False, True, False]
+            if len(edges) == 6:
+                d = [edges[i + 1][0] - edges[i][0] for i in range(5)]
+                ok = ok and all(abs(x - PULSE_MS) <= 5 for x in d)
+                detail += f" edges(ms)={d}"
+        record("'3' gives three presses, replies PULSE then OFF", ok, detail)
+
         # ---- Flood: queue saturation ---------------------------------
         c.clear()
         await c.send(b"P")

@@ -2,18 +2,32 @@
 
 #include <stdbool.h>
 
-static bool decode_byte(uint8_t b, oc_cmd_t *cmd)
+static bool decode_byte(uint8_t b, oc_command_t *c)
 {
+    c->count = 1;
     switch (b) {
-    case '1': *cmd = OC_CMD_ON;    return true;
-    case '0': *cmd = OC_CMD_OFF;   return true;
-    case 'P': *cmd = OC_CMD_PULSE; return true;
-    case '?': *cmd = OC_CMD_QUERY; return true;
+    case '1': c->cmd = OC_CMD_ON;    return true;
+    case '0': c->cmd = OC_CMD_OFF;   return true;
+    case 'P': c->cmd = OC_CMD_PULSE; return true;
+    case '3': c->cmd = OC_CMD_PULSE; c->count = 3; return true;
+    case '?': c->cmd = OC_CMD_QUERY; return true;
     default:  return false;
     }
 }
 
-oc_parse_result_t oc_proto_parse(const uint8_t *buf, size_t len, oc_cmd_t *out)
+/* Bytes after the command must be "", "\r", "\n" or "\r\n". */
+static bool valid_terminator(const uint8_t *t, size_t n)
+{
+    switch (n) {
+    case 0:  return true;
+    case 1:  return t[0] == '\r' || t[0] == '\n';
+    case 2:  return t[0] == '\r' && t[1] == '\n';
+    default: return false;
+    }
+}
+
+oc_parse_result_t oc_proto_parse(const uint8_t *buf, size_t len,
+                                 oc_command_t *out)
 {
     if (len == 0 || buf == NULL) {
         return OC_PARSE_EMPTY;
@@ -22,30 +36,17 @@ oc_parse_result_t oc_proto_parse(const uint8_t *buf, size_t len, oc_cmd_t *out)
         return OC_PARSE_TOO_LONG;
     }
 
-    oc_cmd_t cmd;
-    if (!decode_byte(buf[0], &cmd)) {
+    oc_command_t c;
+    if (!decode_byte(buf[0], &c)) {
         return OC_PARSE_INVALID;
     }
 
     /* Validate the terminator over the entire remaining buffer. */
-    switch (len) {
-    case 1:
-        break;
-    case 2:
-        if (buf[1] != '\r' && buf[1] != '\n') {
-            return OC_PARSE_INVALID;
-        }
-        break;
-    case 3:
-        if (buf[1] != '\r' || buf[2] != '\n') {
-            return OC_PARSE_INVALID;
-        }
-        break;
-    default:
-        return OC_PARSE_TOO_LONG; /* unreachable */
+    if (!valid_terminator(buf + 1, len - 1)) {
+        return OC_PARSE_INVALID;
     }
 
-    *out = cmd;
+    *out = c;
     return OC_PARSE_OK;
 }
 

@@ -47,7 +47,15 @@ menu "OC Controller (BLE open-drain)"
         default "C3-OC-Control"
 
     config OC_PULSE_MS
-        int "PULSE duration (ms)"
+        int "PULSE press duration (ms)"
+        range 10 60000
+        default 300
+        help
+            Length of each press for 'P' and for each of the three
+            presses of '3'.
+
+    config OC_PULSE_GAP_MS
+        int "Release time between presses of '3' (ms)"
         range 10 60000
         default 300
 

@@ -81,6 +81,7 @@ void app_main(void)
 
     const oc_ctrl_task_config_t ctrl_cfg = {
         .pulse_ms = CONFIG_OC_PULSE_MS,
+        .pulse_gap_ms = CONFIG_OC_PULSE_GAP_MS,
         .max_on_ms = CONFIG_OC_MAX_ON_MS,
         .queue_len = CONFIG_OC_CMD_QUEUE_LEN,
         .reply_cb = ble_nus_send_reply,

@@ -24,7 +24,7 @@ static const char *TAG = "oc_ctrl";
 #define READBACK_DELAY_US 2000
 
 typedef struct {
-    oc_cmd_t cmd;
+    oc_command_t cmd;
     uint32_t session;
 } item_t;
 
@@ -70,7 +70,8 @@ static void after_step(oc_reply_t r, uint32_t session, uint32_t gen_before)
     atomic_store(&s_state, (int)s_ctrl.state);
     bool transition = s_ctrl.generation != gen_before;
     if (transition) {
-        ESP_LOGI(TAG, "state -> %s (gen %u)", state_name(s_ctrl.state),
+        ESP_LOGI(TAG, "state -> %s out=%s (gen %u)", state_name(s_ctrl.state),
+                 s_ctrl.output_asserted ? "asserted" : "released",
                  (unsigned)s_ctrl.generation);
         if (board_io_output_readback() >= 0) {
             s_readback_at = esp_timer_get_time() + READBACK_DELAY_US;
@@ -155,7 +156,7 @@ static void owner_task(void *arg)
             uint32_t gen = s_ctrl.generation;
             /* The core polls the deadline before every command, so a
              * stream of commands cannot postpone an expiry. */
-            oc_reply_t r = oc_ctrl_command(&s_ctrl, it.cmd, it.session,
+            oc_reply_t r = oc_ctrl_command(&s_ctrl, &it.cmd, it.session,
                                            esp_timer_get_time());
             if (r == OC_REPLY_NONE) {
                 ESP_LOGD(TAG, "dropped stale cmd from session %u",
@@ -174,6 +175,7 @@ esp_err_t oc_ctrl_task_start(const oc_ctrl_task_config_t *cfg)
     oc_ctrl_config_t core = {
         .hw = {hw_write_output, hw_write_led, NULL},
         .pulse_us = cfg->pulse_ms * 1000u,
+        .gap_us = cfg->pulse_gap_ms * 1000u,
         .max_on_us = cfg->max_on_ms * 1000u,
     };
     oc_ctrl_init(&s_ctrl, &core);
@@ -194,9 +196,9 @@ esp_err_t oc_ctrl_task_start(const oc_ctrl_task_config_t *cfg)
     return ESP_OK;
 }
 
-bool oc_ctrl_submit(oc_cmd_t cmd, uint32_t session)
+bool oc_ctrl_submit(const oc_command_t *cmd, uint32_t session)
 {
-    item_t it = {cmd, session};
+    item_t it = {*cmd, session};
     if (xQueueSend(s_queue, &it, 0) != pdTRUE) {
         xTaskNotify(s_task, NOTIFY_CMD, eSetBits); /* make sure it drains */
         return false;
