@@ -11,6 +11,7 @@
 #include "board_io.h"
 #include "esp_app_desc.h"
 #include "esp_err.h"
+#include "esp_heap_caps.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -86,5 +87,13 @@ void app_main(void)
     };
     ESP_ERROR_CHECK(oc_ctrl_task_start(&ctrl_cfg));
     ESP_ERROR_CHECK(ble_nus_start(CONFIG_OC_DEVICE_NAME));
+
+    /* Heap trend for soak/stress evidence. */
+    for (;;) {
+        ESP_LOGI(TAG, "heap free=%u min=%u",
+                 (unsigned)esp_get_free_heap_size(),
+                 (unsigned)esp_get_minimum_free_heap_size());
+        vTaskDelay(pdMS_TO_TICKS(60000));
+    }
 #endif
 }
