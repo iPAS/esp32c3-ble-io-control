@@ -1,0 +1,235 @@
+I (26) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (26) boot: compile time Dec 24 2026 01:47:32
+I (26) boot: chip revision: v0.4
+I (26) boot.esp32c3: SPI Speed      : 80MHz
+I (30) boot.esp32c3: SPI Mode       : DIO
+I (33) boot.esp32c3: SPI Flash Size : 4MB
+I (37) boot: Partition Table:
+I (40) boot: ## Label            Usage          Type ST Offset   Length
+I (46) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (53) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (59) boot:  2 factory          factory app      00 00 00010000 00100000
+I (66) esp_image: segment 0: paddr=00010020 vaddr=3c060020 size=11708h ( 71432) map
+I (85) esp_image: segment 1: paddr=00021730 vaddr=3fc92400 size=027b0h ( 10160) load
+I (87) esp_image: segment 2: paddr=00023ee8 vaddr=40380000 size=0c130h ( 49456) load
+I (98) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=52c3ch (339004) map
+I (153) esp_image: segment 4: paddr=00082c64 vaddr=4038c130 size=06244h ( 25156) load
+I (158) esp_image: segment 5: paddr=00088eb0 vaddr=50000000 size=00024h (    36) load
+I (164) boot: Loaded app from partition at offset 0x10000
+I (173) cpu_start: Unicore app
+I (182) cpu_start: GPIO 20 and 21 are used as console UART I/O pins
+I (182) cpu_start: Pro cpu start user code
+I (182) cpu_start: cpu freq: 160000000 Hz
+I (184) app_init: Application information:
+I (188) app_init: Project name:     esp32c3_ble_oc_controller
+I (193) app_init: App version:      a24b6aa-dirty
+I (198) app_init: Compile time:     Dec 24 2026 02:41:06
+I (203) app_init: ELF file SHA256:  f644bda1b...
+I (207) app_init: ESP-IDF:          v6.1.1
+I (211) efuse_init: Min chip rev:     v0.3
+I (215) efuse_init: Max chip rev:     v1.99
+I (219) efuse_init: Chip rev:         v0.4
+I (223) heap_init: Initializing. RAM available for dynamic allocation:
+I (229) heap_init: At 3FC96110 len 00029EF0 (167 KiB): RAM
+I (234) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (240) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (246) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+I (252) spi_flash: detected chip: generic
+I (255) spi_flash: flash io: dio
+I (258) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (264) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (271) coexist: coex firmware version: eec362d
+I (275) coexist: coexist rom version 9387209
+I (280) main_task: Started on CPU0
+I (302) main_task: Calling app_main()
+I (302) app: esp32c3_ble_oc_controller a24b6aa-dirty (IDF v6.1.1)
+I (302) board_io: output GPIO4: native open-drain (ON=sink LOW, OFF=released); D4=GPIO12 D5=GPIO13
+I (317) oc_ctrl: pulse=300 ms max_on=0 ms queue=8
+I (317) BLE_INIT: BT controller compile version [51d9dfd]
+I (318) BLE_INIT: Using main XTAL as clock source
+I (323) BLE_INIT: Feature Config, ADV:1, BLE_50:1, DTM:1, SCAN:1, CCA:0, SMP:1, CONNECT:1
+I (331) BLE_INIT: Bluetooth MAC: 02:00:00:00:00:22
+I (336) phy_init: phy_version 1235,8bd8c6fc,Apr 13 2026,18:46:20
+I (385) ble_nus: address 02:00:00:00:00:22
+I (386) ble_nus: advertising as "C3-OC-Control"
+I (387) ble_nus: security: OPEN - isolated bench use only
+I (387) app: heap free=219404 min=219404
+I (1076) oc_ctrl: session 1 started in OFF
+I (1076) ble_nus: connected conn=1 session=1
+I (1286) ble_nus: MTU 256
+I (1676) ble_nus: TX notify enabled
+I (2006) ble_nus: RX 1 byte(s): 3F
+I (2141) ble_nus: RX 1 byte(s): 31
+I (2141) oc_ctrl: state -> ON (gen 2)
+I (2144) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (2321) ble_nus: RX 1 byte(s): 30
+I (2321) oc_ctrl: state -> OFF (gen 3)
+I (2324) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (2471) ble_nus: RX 2 byte(s): 31 0D
+I (2471) oc_ctrl: state -> ON (gen 4)
+I (2474) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (2606) ble_nus: RX 2 byte(s): 30 0A
+I (2606) oc_ctrl: state -> OFF (gen 5)
+I (2609) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (2741) ble_nus: RX 3 byte(s): 3F 0D 0A
+I (2906) ble_nus: RX 3 byte(s): 31 0D 0A
+I (2906) oc_ctrl: state -> ON (gen 6)
+I (2909) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (3041) ble_nus: RX 1 byte(s): 30
+I (3041) oc_ctrl: state -> OFF (gen 7)
+I (3044) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (3176) ble_nus: RX 1 byte(s): 31
+I (3176) oc_ctrl: state -> ON (gen 8)
+I (3179) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (3326) ble_nus: RX 1 byte(s): 30
+I (3326) oc_ctrl: state -> OFF (gen 9)
+I (3329) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (3461) ble_nus: RX 1 byte(s): 31
+I (3461) oc_ctrl: state -> ON (gen 10)
+I (3464) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (3506) ble_nus: RX 1 byte(s): 00
+W (3506) ble_nus: rejected write (parse=3)
+I (3671) ble_nus: RX 1 byte(s): 01
+W (3671) ble_nus: rejected write (parse=3)
+I (3806) ble_nus: RX 1 byte(s): 58
+W (3806) ble_nus: rejected write (parse=3)
+I (3956) ble_nus: RX 2 byte(s): 31 30
+W (3956) ble_nus: rejected write (parse=3)
+I (4106) ble_nus: RX 2 byte(s): 30 31
+W (4106) ble_nus: rejected write (parse=3)
+I (4256) ble_nus: RX 1 byte(s): 70
+W (4256) ble_nus: rejected write (parse=3)
+I (4391) ble_nus: RX 3 byte(s): 31 0A 0D
+W (4391) ble_nus: rejected write (parse=3)
+I (4526) ble_nus: RX 4 byte(s): 31 0D 0A 30
+W (4526) ble_nus: rejected write (parse=2)
+I (4676) ble_nus: RX 20 byte(s): 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 ...
+W (4676) ble_nus: rejected write (parse=2)
+I (4811) ble_nus: RX 2 byte(s): FF FE
+W (4811) ble_nus: rejected write (parse=3)
+I (4991) ble_nus: RX 0 byte(s):
+W (4991) ble_nus: rejected write (parse=1)
+I (5576) ble_nus: RX 1 byte(s): 30
+I (5576) oc_ctrl: state -> OFF (gen 11)
+I (5579) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (5711) ble_nus: RX 1 byte(s): 50
+I (5711) oc_ctrl: state -> PULSE (gen 12)
+I (5714) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (6012) oc_ctrl: state -> OFF (gen 13)
+I (6015) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (6356) ble_nus: RX 1 byte(s): 50
+I (6356) oc_ctrl: state -> PULSE (gen 14)
+I (6359) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (6506) ble_nus: RX 1 byte(s): 31
+I (6506) oc_ctrl: state -> ON (gen 15)
+I (6509) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (7316) ble_nus: RX 1 byte(s): 30
+I (7316) oc_ctrl: state -> OFF (gen 16)
+I (7319) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (7361) ble_nus: RX 1 byte(s): 50
+I (7361) oc_ctrl: state -> PULSE (gen 17)
+I (7364) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (7451) ble_nus: RX 1 byte(s): 30
+I (7451) oc_ctrl: state -> OFF (gen 18)
+I (7454) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (8096) ble_nus: RX 1 byte(s): 50
+I (8096) oc_ctrl: state -> PULSE (gen 19)
+I (8099) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (8321) ble_nus: RX 1 byte(s): 50
+I (8322) oc_ctrl: state -> PULSE (gen 20)
+I (8325) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (8623) oc_ctrl: state -> OFF (gen 21)
+I (8626) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (8861) ble_nus: RX 1 byte(s): 50
+I (8861) oc_ctrl: state -> PULSE (gen 22)
+I (8864) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (9056) ble_nus: RX 1 byte(s): 3F
+I (9162) oc_ctrl: state -> OFF (gen 23)
+I (9165) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (9191) ble_nus: RX 1 byte(s): 50
+I (9191) oc_ctrl: state -> PULSE (gen 24)
+I (9194) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (9236) ble_nus: RX 1 byte(s): 3F
+I (9238) ble_nus: RX 1 byte(s): 3F
+I (9240) ble_nus: RX 1 byte(s): 3F
+I (9241) ble_nus: RX 1 byte(s): 3F
+I (9242) ble_nus: RX 1 byte(s): 3F
+I (9243) ble_nus: RX 1 byte(s): 3F
+I (9245) ble_nus: RX 1 byte(s): 3F
+I (9248) ble_nus: RX 1 byte(s): 3F
+I (9251) ble_nus: RX 1 byte(s): 3F
+I (9254) ble_nus: RX 1 byte(s): 3F
+I (9257) ble_nus: RX 1 byte(s): 3F
+I (9260) ble_nus: RX 1 byte(s): 3F
+I (9263) ble_nus: RX 1 byte(s): 3F
+I (9267) ble_nus: RX 1 byte(s): 3F
+I (9270) ble_nus: RX 1 byte(s): 3F
+I (9273) ble_nus: RX 1 byte(s): 3F
+I (9275) ble_nus: RX 1 byte(s): 3F
+I (9279) ble_nus: RX 1 byte(s): 3F
+I (9282) ble_nus: RX 1 byte(s): 3F
+I (9285) ble_nus: RX 1 byte(s): 3F
+I (9288) ble_nus: RX 1 byte(s): 3F
+I (9291) ble_nus: RX 1 byte(s): 3F
+I (9294) ble_nus: RX 1 byte(s): 3F
+I (9298) ble_nus: RX 1 byte(s): 3F
+I (9300) ble_nus: RX 1 byte(s): 3F
+I (9303) ble_nus: RX 1 byte(s): 3F
+I (9307) ble_nus: RX 1 byte(s): 3F
+I (9310) ble_nus: RX 1 byte(s): 3F
+I (9313) ble_nus: RX 1 byte(s): 3F
+I (9316) ble_nus: RX 1 byte(s): 3F
+I (9319) ble_nus: RX 1 byte(s): 3F
+I (9322) ble_nus: RX 1 byte(s): 3F
+I (9325) ble_nus: RX 1 byte(s): 3F
+I (9328) ble_nus: RX 1 byte(s): 3F
+I (9332) ble_nus: RX 1 byte(s): 3F
+I (9335) ble_nus: RX 1 byte(s): 3F
+I (9338) ble_nus: RX 1 byte(s): 3F
+I (9341) ble_nus: RX 1 byte(s): 3F
+I (9344) ble_nus: RX 1 byte(s): 3F
+I (9347) ble_nus: RX 1 byte(s): 3F
+I (9350) ble_nus: RX 1 byte(s): 3F
+I (9353) ble_nus: RX 1 byte(s): 3F
+I (9357) ble_nus: RX 1 byte(s): 3F
+I (9360) ble_nus: RX 1 byte(s): 3F
+I (9363) ble_nus: RX 1 byte(s): 3F
+I (9366) ble_nus: RX 1 byte(s): 3F
+I (9369) ble_nus: RX 1 byte(s): 3F
+I (9372) ble_nus: RX 1 byte(s): 3F
+I (9375) ble_nus: RX 1 byte(s): 3F
+I (9378) ble_nus: RX 1 byte(s): 3F
+I (9382) ble_nus: RX 1 byte(s): 3F
+I (9385) ble_nus: RX 1 byte(s): 3F
+I (9388) ble_nus: RX 1 byte(s): 3F
+I (9391) ble_nus: RX 1 byte(s): 3F
+I (9394) ble_nus: RX 1 byte(s): 3F
+I (9397) ble_nus: RX 1 byte(s): 3F
+I (9400) ble_nus: RX 1 byte(s): 3F
+I (9403) ble_nus: RX 1 byte(s): 3F
+I (9407) ble_nus: RX 1 byte(s): 3F
+I (9410) ble_nus: RX 1 byte(s): 3F
+I (9492) oc_ctrl: state -> OFF (gen 25)
+I (9495) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (10271) ble_nus: RX 1 byte(s): 31
+I (10271) oc_ctrl: state -> ON (gen 26)
+I (10274) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (12296) ble_nus: TX notify disabled
+I (12297) oc_ctrl: session 1 ended: release
+I (12297) oc_ctrl: state -> OFF (gen 27)
+I (12297) ble_nus: disconnected reason=0x213
+I (12300) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (12307) ble_nus: advertising as "C3-OC-Control"
+I (13856) oc_ctrl: session 2 started in OFF
+I (13856) ble_nus: connected conn=1 session=2
+I (14051) ble_nus: MTU 256
+I (14171) ble_nus: TX notify enabled
+I (14426) ble_nus: RX 1 byte(s): 50
+I (14426) oc_ctrl: state -> PULSE (gen 28)
+I (14430) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (14471) ble_nus: TX notify disabled
+I (14472) oc_ctrl: session 2 ended: release
+I (14472) oc_ctrl: state -> OFF (gen 29)
+I (14472) ble_nus: disconnected reason=0x213
+I (14475) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (14482) ble_nus: advertising as "C3-OC-Control"

@@ -96,13 +96,27 @@ Free heap after start: 219 348 B.
 | D4/D5 physical LED behaviour | NOT TESTED | needs a person watching |
 | IO04 voltage released / sinking (10 kΩ pull-up) | NOT TESTED | needs a meter |
 | Scope: power-up, reset, flashing, disconnect glitches | NOT TESTED | needs a scope |
-| Android CircuitMagic Remote / Console | NOT TESTED | needs the phone |
+| Android CircuitMagic Terminal: connect, subscribe, `1`/`0`/`?` | PASS | `evidence/android_session2.log`: single bytes 31/30/3F, no line ending (after fix 4ca7837) |
+| Android: PULSE, disconnect during ON, Remote buttons | NOT TESTED | |
 | Encrypted build pairing with the app | NOT TESTED | build only |
 | External-transistor mode on hardware | NOT TESTED | build only; needs the circuit |
 
 Release-level readback during OFF reads 0 because IO04 has no pull-up
 fitted yet (floating input).
 It is not evidence of the electrical state.
+
+## Android finding (fixed)
+
+CircuitMagic BLE Controller 1.2.1 writes to the first writable
+characteristic it discovers.
+NimBLE's GATT service exposed Client Supported Features (0x2B29) as
+read/write, so commands went there.
+The firmware never saw them, and the third write failed with Android
+GATT error 19 (ATT 0x13).
+Commit 4ca7837 drops that service; NUS RX is now the only writable
+characteristic.
+A phone that bonded with the board's previous firmware should forget the
+pairing once (troubleshooting.md).
 
 ## Remaining actions
 

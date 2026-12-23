@@ -1,0 +1,74 @@
+02:42:11 I (26) boot: ESP-IDF v6.1.1 2nd stage bootloader
+02:42:11 I (26) boot: compile time Dec 24 2026 01:47:32
+02:42:11 I (26) boot: chip revision: v0.4
+02:42:11 I (26) boot.esp32c3: SPI Speed      : 80MHz
+02:42:11 I (30) boot.esp32c3: SPI Mode       : DIO
+02:42:11 I (33) boot.esp32c3: SPI Flash Size : 4MB
+02:42:11 I (37) boot: Partition Table:
+02:42:11 I (40) boot: ## Label            Usage          Type ST Offset   Length
+02:42:11 I (46) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+02:42:11 I (53) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+02:42:11 I (59) boot:  2 factory          factory app      00 00 00010000 00100000
+02:42:11 I (66) esp_image: segment 0: paddr=00010020 vaddr=3c060020 size=11708h ( 71432) map
+02:42:11 I (85) esp_image: segment 1: paddr=00021730 vaddr=3fc92400 size=027b0h ( 10160) load
+02:42:11 I (87) esp_image: segment 2: paddr=00023ee8 vaddr=40380000 size=0c130h ( 49456) load
+02:42:11 I (98) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=52c3ch (339004) map
+02:42:11 I (153) esp_image: segment 4: paddr=00082c64 vaddr=4038c130 size=06244h ( 25156) load
+02:42:11 I (158) esp_image: segment 5: paddr=00088eb0 vaddr=50000000 size=00024h (    36) load
+02:42:11 I (164) boot: Loaded app from partition at offset 0x10000
+02:42:11 I (173) cpu_start: Unicore app
+02:42:11 I (182) cpu_start: GPIO 20 and 21 are used as console UART I/O pins
+02:42:11 I (182) cpu_start: Pro cpu start user code
+02:42:11 I (182) cpu_start: cpu freq: 160000000 Hz
+02:42:11 I (184) app_init: Application information:
+02:42:11 I (188) app_init: Project name:     esp32c3_ble_oc_controller
+02:42:11 I (193) app_init: App version:      a24b6aa-dirty
+02:42:11 I (198) app_init: Compile time:     Dec 24 2026 02:41:06
+02:42:11 I (203) app_init: ELF file SHA256:  f644bda1b...
+02:42:11 I (207) app_init: ESP-IDF:          v6.1.1
+02:42:11 I (211) efuse_init: Min chip rev:     v0.3
+02:42:11 I (215) efuse_init: Max chip rev:     v1.99
+02:42:11 I (219) efuse_init: Chip rev:         v0.4
+02:42:11 I (223) heap_init: Initializing. RAM available for dynamic allocation:
+02:42:11 I (229) heap_init: At 3FC96110 len 00029EF0 (167 KiB): RAM
+02:42:11 I (234) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+02:42:11 I (240) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+02:42:11 I (246) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+02:42:11 I (252) spi_flash: detected chip: generic
+02:42:11 I (255) spi_flash: flash io: dio
+02:42:11 I (258) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+02:42:11 I (264) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+02:42:11 I (271) coexist: coex firmware version: eec362d
+02:42:11 I (275) coexist: coexist rom version 9387209
+02:42:11 I (280) main_task: Started on CPU0
+02:42:11 I (302) main_task: Calling app_main()
+02:42:11 I (302) app: esp32c3_ble_oc_controller a24b6aa-dirty (IDF v6.1.1)
+02:42:11 I (302) board_io: output GPIO4: native open-drain (ON=sink LOW, OFF=released); D4=GPIO12 D5=GPIO13
+02:42:11 I (317) oc_ctrl: pulse=300 ms max_on=0 ms queue=8
+02:42:11 I (317) BLE_INIT: BT controller compile version [51d9dfd]
+02:42:11 I (318) BLE_INIT: Using main XTAL as clock source
+02:42:11 I (323) BLE_INIT: Feature Config, ADV:1, BLE_50:1, DTM:1, SCAN:1, CCA:0, SMP:1, CONNECT:1
+02:42:11 I (331) BLE_INIT: Bluetooth MAC: 02:00:00:00:00:22
+02:42:11 I (336) phy_init: phy_version 1235,8bd8c6fc,Apr 13 2026,18:46:20
+02:42:12 I (389) ble_nus: address 02:00:00:00:00:22
+02:42:12 I (391) ble_nus: advertising as "C3-OC-Control"
+02:42:12 I (392) ble_nus: security: OPEN - isolated bench use only
+02:42:12 I (392) app: heap free=219404 min=219404
+02:43:11 I (60395) app: heap free=219404 min=219404
+02:43:28 I (76825) oc_ctrl: session 1 started in OFF
+02:43:28 I (76826) ble_nus: connected conn=1 session=1
+02:43:28 I (77318) ble_nus: MTU 256
+02:43:29 I (77849) ble_nus: TX notify enabled
+02:43:36 I (85114) ble_nus: RX 1 byte(s): 31
+02:43:36 I (85114) oc_ctrl: state -> ON (gen 2)
+02:43:36 I (85117) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+02:43:39 I (87649) ble_nus: RX 1 byte(s): 30
+02:43:39 I (87649) oc_ctrl: state -> OFF (gen 3)
+02:43:39 I (87652) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+02:43:40 I (89306) ble_nus: RX 1 byte(s): 31
+02:43:40 I (89307) oc_ctrl: state -> ON (gen 4)
+02:43:40 I (89310) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+02:43:41 I (90281) ble_nus: RX 1 byte(s): 30
+02:43:41 I (90282) oc_ctrl: state -> OFF (gen 5)
+02:43:41 I (90285) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+02:43:43 I (91647) ble_nus: RX 1 byte(s): 3F

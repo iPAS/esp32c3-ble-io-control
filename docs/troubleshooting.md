@@ -54,6 +54,15 @@ Expect a reset whenever a monitor attaches.
   briefly after a script exits).
 - Self-test builds (`CONFIG_OC_SELF_TEST`) do not start BLE.
 
+## App shows `UNKNOWN_GATT_ERROR (19)`, board logs no `RX`
+
+The app is writing to a characteristic other than NUS RX.
+CircuitMagic picks the first writable one, so the firmware must expose
+no other writable characteristic (no `ble_svc_gatt_init()`).
+If the phone was paired with this board before, open Android Bluetooth
+settings, choose **Forget** for C3-OC-Control, and toggle Bluetooth, so
+the app rediscovers the services.
+
 ## `ERR=UNKNOWN` for every button
 
 The app is sending extra bytes.
