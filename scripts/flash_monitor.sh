@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
-source "$(dirname "$0")/_common.sh" "$@"
-require_port
-idf.py -p "$PORT" ${ARGS[@]+"${ARGS[@]}"} flash monitor
+# Flash (see flash.sh) then open the serial monitor (Ctrl+] to exit).
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+"$here/flash.sh" "$@"
+exec "$here/monitor.sh" "$@"
