@@ -13,6 +13,9 @@
 
 ## Doing
 
+- [~] ADC run (`T`, `A`, `R`): built, host-tested; flash + BLE +
+    real-device test pending (2026-12-24)
+
 
 ## Done
 
