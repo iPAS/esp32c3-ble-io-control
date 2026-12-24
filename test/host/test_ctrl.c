@@ -6,6 +6,7 @@
 #define MS(x) ((int64_t)(x) * 1000)
 #define PULSE_MS 300
 #define GAP_MS 200
+#define SETTLE_MS 1000
 
 /* ---- Fake hardware ------------------------------------------------- */
 
@@ -16,7 +17,20 @@ typedef struct {
     int fail_assert;      /* fail next N asserting writes     */
     int fail_all_output;  /* fail next N writes of any kind   */
     int fail_led;
+    const int32_t *adc;   /* scripted readings, one per read */
+    int adc_len, adc_pos, adc_fail_at;
 } fake_hw_t;
+
+static int fake_read_adc(void *ctx, int32_t *mv)
+{
+    fake_hw_t *h = ctx;
+    if (h->adc_pos == h->adc_fail_at || h->adc_pos >= h->adc_len) {
+        h->adc_pos++;
+        return -1;
+    }
+    *mv = h->adc[h->adc_pos++];
+    return 0;
+}
 
 static int fake_write_output(void *ctx, bool on)
 {
@@ -54,18 +68,24 @@ static void setup(uint32_t max_on_ms)
     hw.output = true; /* pretend the pin powered up asserted */
     hw.led = true;
     oc_ctrl_config_t cfg = {
-        .hw = {fake_write_output, fake_write_led, &hw},
+        .hw = {fake_write_output, fake_write_led, fake_read_adc, &hw},
         .pulse_us = PULSE_MS * 1000,
         .gap_us = GAP_MS * 1000,
         .max_on_us = max_on_ms * 1000,
+        .settle_us = SETTLE_MS * 1000,
+        .run_timeout_us = 60000 * 1000,
+        .run_max_presses = 5,
+        .drop_mv = 100,
+        .threshold_mv = 1000,
     };
+    hw.adc_fail_at = -1;
     oc_ctrl_init(&ctrl, &cfg);
     oc_ctrl_connect(&ctrl, 1);
 }
 
 static oc_reply_t cmd_n(oc_cmd_t c, uint8_t n, uint32_t session, int64_t t)
 {
-    oc_command_t x = {c, n};
+    oc_command_t x = {c, n, false, 0};
     return oc_ctrl_command(&ctrl, &x, session, t);
 }
 
@@ -364,6 +384,226 @@ static void test_burst_late_service_resyncs(void)
     CHECK_EQ(dl, MS(600)); /* full gap from now, not shortened */
 }
 
+/* ---- 'R': press until ADC >= threshold ------------------------------ */
+
+static void script(const int32_t *v, int n)
+{
+    hw.adc = v;
+    hw.adc_len = n;
+    hw.adc_pos = 0;
+}
+
+/* Advance time in 1 ms steps, collecting non-NONE replies. */
+static int run_until_final(int64_t from, int64_t to, oc_reply_t *out,
+                           int max, int64_t *t_end)
+{
+    int k = 0;
+    for (int64_t t = from; t <= to; t += 1000) {
+        oc_reply_t r = oc_ctrl_poll(&ctrl, t);
+        if (r != OC_REPLY_NONE && k < max) {
+            out[k++] = r;
+            if (oc_proto_reply_is_final(r)) {
+                *t_end = t;
+                return k;
+            }
+        }
+    }
+    *t_end = -1;
+    return k;
+}
+
+static void test_run_reaches_threshold(void)
+{
+    setup(0);
+    static const int32_t v[] = {400, 600, 800, 1050};
+    script(v, 4);
+    CHECK_EQ(cmd(OC_CMD_RUN, 0), OC_REPLY_RUN_START);
+    CHECK_EQ(ctrl.last_mv, 400);
+    CHECK(hw.output);
+    CHECK_EQ(ctrl.state, OC_STATE_RUN);
+    /* Press 300 ms, settle 1000 ms, read: release at 300, read at 1300. */
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(300)), OC_REPLY_NONE);
+    CHECK(!hw.output);
+    CHECK_EQ(cmd(OC_CMD_QUERY, MS(800)), OC_REPLY_OUT_RUN);
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(1300)), OC_REPLY_RUN_STEP);
+    CHECK_EQ(ctrl.last_n, 1);
+    CHECK_EQ(ctrl.last_mv, 600);
+    CHECK(hw.output);                         /* second press */
+    oc_reply_t got[8];
+    int64_t tend;
+    int k = run_until_final(MS(1301), MS(10000), got, 8, &tend);
+    CHECK_EQ(k, 2);
+    CHECK_EQ(got[0], OC_REPLY_RUN_STEP);     /* 800 after press 2 */
+    CHECK_EQ(got[1], OC_REPLY_RUN_DONE);     /* 1050 after press 3 */
+    CHECK_EQ(tend, MS(3 * 1300));
+    CHECK_EQ(ctrl.last_n, 3);
+    CHECK_EQ(ctrl.last_mv, 1050);
+    CHECK(!hw.output && !hw.led);
+    CHECK_EQ(ctrl.state, OC_STATE_OFF);
+    CHECK(!oc_ctrl_next_deadline(&ctrl, NULL));
+}
+
+static void test_run_already_above_threshold(void)
+{
+    setup(0);
+    static const int32_t v[] = {1200};
+    script(v, 1);
+    int writes = hw.output_writes;
+    CHECK_EQ(cmd(OC_CMD_RUN, 0), OC_REPLY_RUN_DONE);
+    CHECK_EQ(ctrl.last_n, 0);
+    CHECK_EQ(hw.output_writes, writes);       /* never pressed */
+    CHECK(!oc_ctrl_next_deadline(&ctrl, NULL));
+}
+
+static void test_run_stops_on_wrap(void)
+{
+    setup(0);
+    static const int32_t v[] = {700, 850, 950, 300};
+    script(v, 4);
+    cmd(OC_CMD_RUN, 0);
+    oc_reply_t got[8];
+    int64_t tend;
+    int k = run_until_final(1000, MS(20000), got, 8, &tend);
+    CHECK_EQ(k, 3);
+    CHECK_EQ(got[2], OC_REPLY_RUN_WRAP);
+    CHECK_EQ(ctrl.last_n, 3);
+    CHECK_EQ(ctrl.last_mv, 300);
+    CHECK(!hw.output);
+}
+
+static void test_run_small_dip_is_noise(void)
+{
+    setup(0);
+    static const int32_t v[] = {700, 800, 750, 1100}; /* -50 mV < 100 */
+    script(v, 4);
+    cmd(OC_CMD_RUN, 0);
+    oc_reply_t got[8];
+    int64_t tend;
+    int k = run_until_final(1000, MS(20000), got, 8, &tend);
+    CHECK_EQ(got[k - 1], OC_REPLY_RUN_DONE);
+    CHECK_EQ(ctrl.last_n, 3);
+}
+
+static void test_run_press_limit(void)
+{
+    setup(0);
+    static const int32_t v[] = {100, 200, 300, 400, 500, 600, 700};
+    script(v, 7);
+    cmd(OC_CMD_RUN, 0);
+    oc_reply_t got[16];
+    int64_t tend;
+    int k = run_until_final(1000, MS(30000), got, 16, &tend);
+    CHECK_EQ(got[k - 1], OC_REPLY_RUN_LIMIT);
+    CHECK_EQ(ctrl.last_n, 5);                 /* run_max_presses */
+    CHECK_EQ(hw.adc_pos, 6);                  /* baseline + 5 reads */
+    CHECK(!hw.output);
+}
+
+static void test_run_timeout(void)
+{
+    setup(0);
+    ctrl.cfg.run_timeout_us = 2500 * 1000;    /* < two full steps */
+    static const int32_t v[] = {100, 200, 300, 400};
+    script(v, 4);
+    cmd(OC_CMD_RUN, 0);
+    oc_reply_t got[8];
+    int64_t tend;
+    int k = run_until_final(1000, MS(20000), got, 8, &tend);
+    CHECK_EQ(got[k - 1], OC_REPLY_RUN_TIME);
+    CHECK_EQ(ctrl.last_n, 2);
+    CHECK(!hw.output);
+}
+
+static void test_run_cancel_and_disconnect(void)
+{
+    setup(0);
+    static const int32_t v[] = {100, 200, 300};
+    script(v, 3);
+    cmd(OC_CMD_RUN, 0);
+    CHECK(hw.output);
+    CHECK_EQ(cmd(OC_CMD_OFF, MS(100)), OC_REPLY_OUT_OFF); /* mid-press */
+    CHECK(!hw.output);
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(5000)), OC_REPLY_NONE);
+    CHECK_EQ(hw.adc_pos, 1);                 /* no further reads */
+
+    script(v, 3);
+    cmd(OC_CMD_RUN, MS(6000));
+    oc_ctrl_poll(&ctrl, MS(6300));           /* settling */
+    oc_ctrl_disconnect(&ctrl);
+    CHECK(!hw.output && !hw.led);
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(9000)), OC_REPLY_NONE);
+    CHECK_EQ(ctrl.state, OC_STATE_OFF);
+
+    /* P during a run replaces it with a single press. */
+    oc_ctrl_connect(&ctrl, 1);
+    script(v, 3);
+    cmd(OC_CMD_RUN, MS(10000));
+    cmd(OC_CMD_PULSE, MS(10100));
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(10400)), OC_REPLY_OUT_OFF);
+    CHECK_EQ(oc_ctrl_poll(&ctrl, MS(13000)), OC_REPLY_NONE);
+}
+
+static void test_run_from_on_releases_first(void)
+{
+    setup(0);
+    static const int32_t v[] = {1500};
+    script(v, 1);
+    cmd(OC_CMD_ON, 0);
+    CHECK(hw.output);
+    CHECK_EQ(cmd(OC_CMD_RUN, MS(10)), OC_REPLY_RUN_DONE);
+    CHECK(!hw.output && !hw.led);
+    CHECK_EQ(ctrl.state, OC_STATE_OFF);
+}
+
+static void test_run_adc_faults(void)
+{
+    setup(0);
+    script(NULL, 0);                          /* baseline read fails */
+    CHECK_EQ(cmd(OC_CMD_RUN, 0), OC_REPLY_ERR_ADC);
+    CHECK(!hw.output);
+    CHECK_EQ(cmd(OC_CMD_ADC_READ, 0), OC_REPLY_ERR_ADC);
+
+    static const int32_t v[] = {100, 200};
+    script(v, 2);
+    hw.adc_fail_at = 1;                       /* first settle read fails */
+    cmd(OC_CMD_RUN, MS(100));
+    oc_reply_t got[4];
+    int64_t tend;
+    int k = run_until_final(MS(101), MS(5000), got, 4, &tend);
+    CHECK_EQ(got[k - 1], OC_REPLY_ERR_ADC);
+    CHECK(!hw.output);
+    CHECK_EQ(ctrl.state, OC_STATE_OFF);
+}
+
+static void test_threshold_and_adc_commands(void)
+{
+    setup(0);
+    CHECK_EQ(ctrl.threshold_mv, 1000);
+    oc_command_t t = {OC_CMD_THRESHOLD, 1, true, 1250};
+    CHECK_EQ(oc_ctrl_command(&ctrl, &t, 1, 0), OC_REPLY_THR);
+    CHECK_EQ(ctrl.threshold_mv, 1250);
+    oc_command_t q = {OC_CMD_THRESHOLD, 1, false, 0};
+    CHECK_EQ(oc_ctrl_command(&ctrl, &q, 1, 0), OC_REPLY_THR);
+    CHECK_EQ(ctrl.threshold_mv, 1250);
+    static const int32_t v[] = {873};
+    script(v, 1);
+    CHECK_EQ(cmd(OC_CMD_ADC_READ, 0), OC_REPLY_ADC);
+    CHECK_EQ(ctrl.last_mv, 873);
+    CHECK(!hw.output);
+}
+
+static void test_run_press_fault(void)
+{
+    setup(0);
+    static const int32_t v[] = {100, 200};
+    script(v, 2);
+    hw.fail_assert = 1;
+    CHECK_EQ(cmd(OC_CMD_RUN, 0), OC_REPLY_ERR_IO);
+    CHECK(!hw.output);
+    CHECK_EQ(ctrl.state, OC_STATE_OFF);
+    CHECK(!oc_ctrl_next_deadline(&ctrl, NULL));
+}
+
 /* ---- Load simulation: models oc_ctrl_task's loop -------------------- */
 
 #define QCAP 8
@@ -473,6 +713,17 @@ int main(void)
     RUN(test_burst_disconnect_in_gap_and_press);
     RUN(test_burst_fault_mid_burst);
     RUN(test_burst_late_service_resyncs);
+    RUN(test_run_reaches_threshold);
+    RUN(test_run_already_above_threshold);
+    RUN(test_run_stops_on_wrap);
+    RUN(test_run_small_dip_is_noise);
+    RUN(test_run_press_limit);
+    RUN(test_run_timeout);
+    RUN(test_run_cancel_and_disconnect);
+    RUN(test_run_from_on_releases_first);
+    RUN(test_run_adc_faults);
+    RUN(test_threshold_and_adc_commands);
+    RUN(test_run_press_fault);
     RUN(test_expiry_under_query_flood);
     RUN(test_disconnect_with_saturated_queue);
     TEST_EXIT();

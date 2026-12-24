@@ -11,6 +11,7 @@
 #pragma once
 
 #include <stdbool.h>
+#include <stdint.h>
 
 #include "esp_err.h"
 
@@ -31,6 +32,10 @@ int board_io_output_readback(void);
 
 esp_err_t board_io_led_state(bool on);  /* D4 */
 esp_err_t board_io_led_link(bool on);   /* D5 */
+
+/* Averaged, calibrated ADC reading on CONFIG_OC_ADC_GPIO, scaled by the
+ * divider ratio to the target's side, in mV. */
+esp_err_t board_io_adc_read_mv(int32_t *mv);
 
 /* Human-readable output circuit name for logs. */
 const char *board_io_mode_name(void);

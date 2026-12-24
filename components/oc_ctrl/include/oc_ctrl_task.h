@@ -25,13 +25,18 @@ extern "C" {
  * `essential` is true when the reply reports a state transition (it must
  * reach the central eventually); false for status queries.
  */
-typedef void (*oc_reply_cb_t)(oc_reply_t reply, uint32_t session,
+typedef void (*oc_reply_cb_t)(const oc_msg_t *msg, uint32_t session,
                               bool essential);
 
 typedef struct {
     uint32_t pulse_ms;
     uint32_t pulse_gap_ms; /* release between presses of a burst */
     uint32_t max_on_ms;   /* 0 = unlimited */
+    uint32_t settle_ms;   /* run: wait after a press before measuring */
+    uint32_t run_timeout_ms;
+    uint32_t run_max_presses;
+    int32_t drop_mv;      /* run: fall larger than this = wrapped */
+    int32_t threshold_mv; /* default; a value saved in NVS wins  */
     uint32_t queue_len;
     oc_reply_cb_t reply_cb;
 } oc_ctrl_task_config_t;

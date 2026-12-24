@@ -59,6 +59,60 @@ menu "OC Controller (BLE open-drain)"
         range 10 60000
         default 300
 
+    menu "ADC run ('R': press until level >= threshold)"
+
+        config OC_ADC_GPIO
+            int "ADC input GPIO (ADC1: 0-3; GPIO2 is a strapping pin)"
+            range 0 3
+            default 3
+            help
+                Input range about 0-2500 mV (12 dB attenuation).  Never
+                exceed 3.3 V; use a divider for higher levels.
+
+        config OC_ADC_SCALE_NUM
+            int "Divider ratio numerator (target mV = pin mV * NUM / DEN)"
+            range 1 100
+            default 1
+
+        config OC_ADC_SCALE_DEN
+            int "Divider ratio denominator"
+            range 1 100
+            default 1
+
+        config OC_ADC_SAMPLES
+            int "Samples averaged per reading"
+            range 1 64
+            default 16
+
+        config OC_ADC_THRESHOLD_MV
+            int "Default threshold (mV, target side; 'T<mV>' overrides)"
+            range 1 60000
+            default 1000
+
+        config OC_RUN_SETTLE_MS
+            int "Wait after each press before measuring (ms)"
+            range 10 60000
+            default 1000
+
+        config OC_RUN_MAX_PRESSES
+            int "Maximum presses per run"
+            range 1 99
+            default 20
+
+        config OC_RUN_TIMEOUT_MS
+            int "Run time limit (ms)"
+            range 1000 600000
+            default 60000
+
+        config OC_RUN_DROP_MV
+            int "Fall that counts as wrap-around (mV)"
+            range 0 60000
+            default 100
+            help
+                A reading this much below the previous one means the
+                target wrapped from its top step; the run stops (WRAP).
+    endmenu
+
     config OC_MAX_ON_MS
         int "Maximum continuous ON time (ms, 0 = unlimited)"
         range 0 86400000

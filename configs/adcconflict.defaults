@@ -1,0 +1,3 @@
+# Must FAIL to compile: ADC on the output pin.
+CONFIG_OC_OUTPUT_GPIO=3
+CONFIG_OC_ADC_GPIO=3

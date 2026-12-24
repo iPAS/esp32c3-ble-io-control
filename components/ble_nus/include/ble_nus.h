@@ -29,7 +29,7 @@ esp_err_t ble_nus_start(const char *device_name);
  * are skipped when NimBLE buffers run low; an essential reply that cannot
  * be sent is replaced by the then-current state once a buffer frees up.
  */
-void ble_nus_send_reply(oc_reply_t reply, uint32_t session, bool essential);
+void ble_nus_send_reply(const oc_msg_t *msg, uint32_t session, bool essential);
 
 #ifdef __cplusplus
 }

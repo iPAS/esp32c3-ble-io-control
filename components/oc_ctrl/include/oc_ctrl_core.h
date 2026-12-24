@@ -21,6 +21,7 @@ typedef enum {
     OC_STATE_OFF = 0,
     OC_STATE_ON,
     OC_STATE_PULSE,
+    OC_STATE_RUN,   /* pulsing until the ADC reaches the threshold */
 } oc_state_t;
 
 typedef struct {
@@ -29,6 +30,9 @@ typedef struct {
     int (*write_output)(void *ctx, bool on);
     /* Drive D4 (commanded-state LED).  Returns 0 on success. */
     int (*write_state_led)(void *ctx, bool on);
+    /* Read the measured level in mV (scaled to the target's side).
+     * Returns 0 on success.  May be NULL if no ADC is fitted. */
+    int (*read_adc_mv)(void *ctx, int32_t *mv);
     void *ctx;
 } oc_ctrl_hw_t;
 
@@ -37,6 +41,12 @@ typedef struct {
     uint32_t pulse_us;   /* each PULSE press                            */
     uint32_t gap_us;     /* release time between presses of a burst     */
     uint32_t max_on_us;  /* 0 = unlimited; otherwise caps ON and PULSE  */
+    /* Run ('R'): press, settle, measure, repeat. */
+    uint32_t settle_us;      /* wait after each press before measuring */
+    uint32_t run_timeout_us; /* give up after this long                */
+    uint16_t run_max_presses;
+    int32_t drop_mv;         /* fall larger than this = wrapped        */
+    int32_t threshold_mv;    /* initial threshold                      */
 } oc_ctrl_config_t;
 
 typedef struct {
@@ -44,6 +54,14 @@ typedef struct {
     oc_state_t state;        /* last successfully commanded state */
     bool output_asserted;    /* actual output (PULSE gaps release) */
     uint8_t pulses_left;     /* presses still to start in a burst  */
+    bool run_settling;       /* RUN: in the settle wait            */
+    uint16_t run_presses;    /* RUN: presses made                  */
+    int32_t run_last_mv;     /* RUN: previous reading              */
+    int64_t run_start_us;
+    int32_t threshold_mv;
+    int32_t last_n;          /* numbers for the last reply         */
+    int32_t last_mv;
+    uint32_t adc_faults;
     bool deadline_armed;
     int64_t deadline_us;
     uint32_t generation;     /* bumped on every transition        */

@@ -101,10 +101,11 @@ static bool live_conn(uint32_t session, uint16_t *conn)
     return ok;
 }
 
-void ble_nus_send_reply(oc_reply_t reply, uint32_t session, bool essential)
+void ble_nus_send_reply(const oc_msg_t *msg, uint32_t session, bool essential)
 {
     uint16_t conn;
-    const char *text = oc_proto_reply_text(reply);
+    char text[24];
+    oc_proto_format(msg, text, sizeof text);
     if (!live_conn(session, &conn)) {
         ESP_LOGD(TAG, "reply %s not sent (session %u not live/subscribed)",
                  text, (unsigned)session);

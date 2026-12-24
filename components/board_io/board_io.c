@@ -7,6 +7,9 @@
 #include "board_io.h"
 
 #include "driver/gpio.h"
+#include "esp_adc/adc_cali.h"
+#include "esp_adc/adc_cali_scheme.h"
+#include "esp_adc/adc_oneshot.h"
 #include "esp_log.h"
 
 static const char *TAG = "board_io";
@@ -39,6 +42,10 @@ static const char *TAG = "board_io";
      CONFIG_OC_LED_STATE_GPIO == 12 || CONFIG_OC_LED_STATE_GPIO == 13 ||    \
      CONFIG_OC_LED_LINK_GPIO == 12 || CONFIG_OC_LED_LINK_GPIO == 13)
 #error "GPIO12/13 are used by quad flash; select DIO flash mode"
+#endif
+
+#if CONFIG_OC_ADC_GPIO == CONFIG_OC_OUTPUT_GPIO
+#error "OC pin conflict: ADC input and output must differ"
 #endif
 
 #if !CONFIG_ESPTOOLPY_FLASHMODE_DIO
@@ -151,6 +158,62 @@ esp_err_t board_io_led_link(bool on)
     return gpio_set_level(PIN_D5, on ? 1 : 0);
 }
 
+/* ---- ADC -------------------------------------------------------------- */
+
+static adc_oneshot_unit_handle_t s_adc;
+static adc_cali_handle_t s_cali;
+static adc_channel_t s_adc_chan;
+
+static esp_err_t adc_init(void)
+{
+    adc_unit_t unit;
+    esp_err_t err = adc_oneshot_io_to_channel(CONFIG_OC_ADC_GPIO, &unit,
+                                              &s_adc_chan);
+    if (err != ESP_OK || unit != ADC_UNIT_1) {
+        return err != ESP_OK ? err : ESP_ERR_INVALID_ARG;
+    }
+    adc_oneshot_unit_init_cfg_t ucfg = {.unit_id = ADC_UNIT_1};
+    err = adc_oneshot_new_unit(&ucfg, &s_adc);
+    if (err != ESP_OK) {
+        return err;
+    }
+    adc_oneshot_chan_cfg_t ccfg = {
+        .atten = ADC_ATTEN_DB_12,
+        .bitwidth = ADC_BITWIDTH_DEFAULT,
+    };
+    err = adc_oneshot_config_channel(s_adc, s_adc_chan, &ccfg);
+    if (err != ESP_OK) {
+        return err;
+    }
+    adc_cali_curve_fitting_config_t cal = {
+        .unit_id = ADC_UNIT_1,
+        .chan = s_adc_chan,
+        .atten = ADC_ATTEN_DB_12,
+        .bitwidth = ADC_BITWIDTH_DEFAULT,
+    };
+    return adc_cali_create_scheme_curve_fitting(&cal, &s_cali);
+}
+
+esp_err_t board_io_adc_read_mv(int32_t *mv)
+{
+    if (!s_adc || !s_cali) {
+        return ESP_ERR_INVALID_STATE;
+    }
+    int64_t sum = 0;
+    for (int i = 0; i < CONFIG_OC_ADC_SAMPLES; i++) {
+        int pin_mv;
+        esp_err_t err = adc_oneshot_get_calibrated_result(s_adc, s_cali,
+                                                          s_adc_chan, &pin_mv);
+        if (err != ESP_OK) {
+            return err;
+        }
+        sum += pin_mv;
+    }
+    int64_t avg = sum / CONFIG_OC_ADC_SAMPLES;
+    *mv = (int32_t)(avg * CONFIG_OC_ADC_SCALE_NUM / CONFIG_OC_ADC_SCALE_DEN);
+    return ESP_OK;
+}
+
 esp_err_t board_io_init(void)
 {
     esp_err_t err = output_init();
@@ -167,5 +230,15 @@ esp_err_t board_io_init(void)
     }
     ESP_LOGI(TAG, "output GPIO%d: %s; D4=GPIO%d D5=GPIO%d", PIN_OUT,
              MODE_NAME, PIN_D4, PIN_D5);
+    esp_err_t ea = adc_init();
+    if (ea != ESP_OK) {
+        /* Not fatal: 'A' and 'R' will answer ERR=ADC. */
+        ESP_LOGE(TAG, "ADC GPIO%d init failed: %s", CONFIG_OC_ADC_GPIO,
+                 esp_err_to_name(ea));
+    } else {
+        ESP_LOGI(TAG, "ADC GPIO%d, scale %d/%d, %d samples",
+                 CONFIG_OC_ADC_GPIO, CONFIG_OC_ADC_SCALE_NUM,
+                 CONFIG_OC_ADC_SCALE_DEN, CONFIG_OC_ADC_SAMPLES);
+    }
     return e4 != ESP_OK ? e4 : e5;
 }

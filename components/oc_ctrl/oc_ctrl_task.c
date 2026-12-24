@@ -7,6 +7,7 @@
 #include "oc_ctrl_task.h"
 
 #include <stdatomic.h>
+#include <string.h>
 
 #include "board_io.h"
 #include "esp_log.h"
@@ -14,6 +15,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
 #include "freertos/task.h"
+#include "nvs.h"
 
 static const char *TAG = "oc_ctrl";
 
@@ -38,7 +40,12 @@ static int64_t s_readback_at; /* 0 = none pending */
 
 static const char *state_name(oc_state_t s)
 {
-    return s == OC_STATE_ON ? "ON" : s == OC_STATE_PULSE ? "PULSE" : "OFF";
+    switch (s) {
+    case OC_STATE_ON:    return "ON";
+    case OC_STATE_PULSE: return "PULSE";
+    case OC_STATE_RUN:   return "RUN";
+    default:             return "OFF";
+    }
 }
 
 /* ---- Hardware hooks for the core ------------------------------------ */
@@ -63,6 +70,51 @@ static int hw_write_led(void *ctx, bool on)
     return err == ESP_OK ? 0 : -1;
 }
 
+static int hw_read_adc(void *ctx, int32_t *mv)
+{
+    (void)ctx;
+    esp_err_t err = board_io_adc_read_mv(mv);
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "ADC read failed: %s", esp_err_to_name(err));
+    }
+    return err == ESP_OK ? 0 : -1;
+}
+
+/* ---- Threshold persistence ------------------------------------------ */
+
+#define NVS_NS  "oc"
+#define NVS_THR "thr_mv"
+
+static void threshold_load(int32_t *thr)
+{
+    nvs_handle_t h;
+    if (nvs_open(NVS_NS, NVS_READONLY, &h) != ESP_OK) {
+        return;
+    }
+    int32_t v;
+    if (nvs_get_i32(h, NVS_THR, &v) == ESP_OK &&
+        v >= 1 && v <= OC_PROTO_MAX_THRESHOLD_MV) {
+        *thr = v;
+    }
+    nvs_close(h);
+}
+
+static void threshold_save(int32_t thr)
+{
+    nvs_handle_t h;
+    esp_err_t err = nvs_open(NVS_NS, NVS_READWRITE, &h);
+    if (err == ESP_OK) {
+        err = nvs_set_i32(h, NVS_THR, thr);
+        if (err == ESP_OK) {
+            err = nvs_commit(h);
+        }
+        nvs_close(h);
+    }
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "threshold not saved: %s", esp_err_to_name(err));
+    }
+}
+
 /* ---- Owner task ----------------------------------------------------- */
 
 static void after_step(oc_reply_t r, uint32_t session, uint32_t gen_before)
@@ -77,8 +129,22 @@ static void after_step(oc_reply_t r, uint32_t session, uint32_t gen_before)
             s_readback_at = esp_timer_get_time() + READBACK_DELAY_US;
         }
     }
-    if (r != OC_REPLY_NONE && s_reply_cb) {
-        s_reply_cb(r, session, transition);
+    if (r == OC_REPLY_NONE) {
+        return;
+    }
+    oc_msg_t msg = {r, s_ctrl.last_n, s_ctrl.last_mv, s_ctrl.threshold_mv};
+    if (r >= OC_REPLY_ERR_ADC) {
+        char text[24];
+        oc_proto_format(&msg, text, sizeof text);
+        text[strcspn(text, "\r")] = '\0';
+        ESP_LOGI(TAG, "%s", text);
+    }
+    /* Run steps are progress only; final results and state changes must
+     * reach the central. */
+    bool essential = oc_proto_reply_is_final(r) ||
+                     (transition && r != OC_REPLY_RUN_STEP);
+    if (s_reply_cb) {
+        s_reply_cb(&msg, session, essential);
     }
 }
 
@@ -162,6 +228,10 @@ static void owner_task(void *arg)
                 ESP_LOGD(TAG, "dropped stale cmd from session %u",
                          (unsigned)it.session);
             }
+            if (it.cmd.cmd == OC_CMD_THRESHOLD && it.cmd.has_value &&
+                r == OC_REPLY_THR) {
+                threshold_save(s_ctrl.threshold_mv);
+            }
             after_step(r, it.session, gen);
         }
         poll_readback();
@@ -173,11 +243,17 @@ static void owner_task(void *arg)
 esp_err_t oc_ctrl_task_start(const oc_ctrl_task_config_t *cfg)
 {
     oc_ctrl_config_t core = {
-        .hw = {hw_write_output, hw_write_led, NULL},
+        .hw = {hw_write_output, hw_write_led, hw_read_adc, NULL},
         .pulse_us = cfg->pulse_ms * 1000u,
         .gap_us = cfg->pulse_gap_ms * 1000u,
         .max_on_us = cfg->max_on_ms * 1000u,
+        .settle_us = cfg->settle_ms * 1000u,
+        .run_timeout_us = cfg->run_timeout_ms * 1000u,
+        .run_max_presses = (uint16_t)cfg->run_max_presses,
+        .drop_mv = cfg->drop_mv,
+        .threshold_mv = cfg->threshold_mv,
     };
+    threshold_load(&core.threshold_mv);
     oc_ctrl_init(&s_ctrl, &core);
     s_reply_cb = cfg->reply_cb;
 
@@ -190,9 +266,13 @@ esp_err_t oc_ctrl_task_start(const oc_ctrl_task_config_t *cfg)
                     configMAX_PRIORITIES - 3, &s_task) != pdPASS) {
         return ESP_ERR_NO_MEM;
     }
-    ESP_LOGI(TAG, "pulse=%u ms max_on=%u ms queue=%u",
-             (unsigned)cfg->pulse_ms, (unsigned)cfg->max_on_ms,
-             (unsigned)cfg->queue_len);
+    ESP_LOGI(TAG, "pulse=%u ms gap=%u ms max_on=%u ms queue=%u",
+             (unsigned)cfg->pulse_ms, (unsigned)cfg->pulse_gap_ms,
+             (unsigned)cfg->max_on_ms, (unsigned)cfg->queue_len);
+    ESP_LOGI(TAG, "run: thr=%ld mV settle=%u ms max=%u presses "
+             "timeout=%u ms drop=%ld mV", (long)core.threshold_mv,
+             (unsigned)cfg->settle_ms, (unsigned)cfg->run_max_presses,
+             (unsigned)cfg->run_timeout_ms, (long)cfg->drop_mv);
     return ESP_OK;
 }
 
