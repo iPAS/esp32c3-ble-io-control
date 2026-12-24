@@ -19,6 +19,24 @@ Flash runs in **DIO** mode, which leaves GPIO12/13 free for the LEDs.
 The firmware refuses to compile if QIO/QOUT is combined with GPIO12/13,
 or if any configured pin is 9, 11 or 14–21.
 
+## Level input (ADC) for `R`
+
+| Function | Pin | Notes |
+|---|---|---|
+| Level input | GPIO3 (default, `OC_ADC_GPIO`) | ADC1, 12 dB attenuation, ~0–2500 mV usable |
+| Reference | GND | Same ground as the target |
+
+> [!CAUTION]
+> Never let the ADC pin go above **3.3 V** or below 0 V.
+> For a higher level use a resistor divider and set `OC_ADC_SCALE_NUM` /
+> `OC_ADC_SCALE_DEN` so readings are in the target's millivolts.
+> Example: 10 kΩ over 4.7 kΩ to GND gives ratio 147/47.
+> Keep the pin's top level below ~2.5 V for accuracy.
+
+GPIO0, 1 and 3 are the best choices.
+GPIO2 is a boot strapping pin.
+A 100 nF capacitor from the ADC pin to GND reduces noise.
+
 ## Output circuits
 
 Select exactly one in `idf.py menuconfig` → *OC Controller* →

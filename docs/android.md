@@ -19,7 +19,7 @@ See the developer's
 
 ## Remote buttons
 
-Create four buttons in **text mode** with no added line ending, or with
+Create these buttons in **text mode** with no added line ending, or with
 CR, LF or CRLF.
 
 | Button | Text sent | Expected reply | D4 |
@@ -29,6 +29,11 @@ CR, LF or CRLF.
 | PULSE | `P` | `OUT=PULSE`, then `OUT=OFF` | lit for ~300 ms |
 | PULSE ×3 | `3` | `OUT=PULSE`, then `OUT=OFF` (~1.5 s) | blinks 3 times |
 | STATUS | `?` | current state | unchanged |
+| LEVEL | `A` | `ADC=873` | unchanged |
+| RUN | `R` | `RUN …`, `STEP …`, then `DONE`/`WRAP`/`LIMIT`/`TIME` | blinks per press |
+
+Set the threshold once in the Terminal, for example `T1250`.
+The board keeps it across power cycles.
 
 If a button gets `ERR=UNKNOWN`, look at the serial monitor.
 The firmware logs every write as hex, for example

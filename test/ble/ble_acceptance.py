@@ -312,6 +312,61 @@ async def suite(slog):
                 detail += f" edges(ms)={d}"
         record("'3' gives three presses, replies PULSE then OFF", ok, detail)
 
+        # ---- Threshold, ADC, run ---------------------------------------
+        c.clear()
+        await c.send(b"T")
+        got = await c.wait_notes(1)
+        m_thr = re.fullmatch(r"THR=(\d+)\r\n", got[0] if got else "")
+        record("T reports threshold", m_thr is not None, str(got))
+        old_thr = int(m_thr.group(1)) if m_thr else 1000
+        await expect(b"T1250", ["THR=1250\r\n"], "T1250 sets threshold")
+        await expect(b"T", ["THR=1250\r\n"], "T reports new threshold")
+        for bad in (b"T0", b"T60001", b"T12a", b"T-5", b"t100", b"T1.2"):
+            await expect(bad, ["ERR=UNKNOWN\r\n"], f"reject {bad!r}")
+        await expect(b"T", ["THR=1250\r\n"], "threshold unchanged by rejects")
+
+        c.clear()
+        await c.send(b"A")
+        got = await c.wait_notes(1)
+        m_adc = re.fullmatch(r"ADC=(\d+)\r\n", got[0] if got else "")
+        record("A reports a reading", m_adc is not None, str(got))
+
+        # Unreachable threshold: the run must end on its own (LIMIT/WRAP/
+        # TIME) with the output released; replies stay <= 20 bytes.
+        await expect(b"T60000", ["THR=60000\r\n"], "T60000")
+        c.clear()
+        t0 = time.monotonic()
+        await c.send(b"R")
+        final = None
+        end = t0 + 120
+        while time.monotonic() < end and final is None:
+            await asyncio.sleep(0.5)
+            for _, t in c.notes:
+                if re.match(r"(DONE|WRAP|LIMIT|TIME) N=\d+ \d+mV\r\n", t):
+                    final = t
+        texts = [t for _, t in c.notes]
+        record("R runs and ends with a final reply",
+               final is not None and texts[0].startswith("RUN ") and
+               await c.read_state() == "OUT=OFF\r\n" and
+               all(len(t) <= 20 for t in texts),
+               f"{texts[0] if texts else None} ... {final!r} "
+               f"{len(texts)} msgs in {time.monotonic() - t0:.1f} s")
+
+        c.clear()
+        await c.send(b"R")
+        await c.wait_notes(1)
+        await asyncio.sleep(0.1)
+        await c.send(b"?")
+        await asyncio.sleep(0.3)
+        await c.send(b"0")
+        await asyncio.sleep(0.5)
+        texts = [t for _, t in c.notes]
+        record("? during run reports RUN; 0 cancels it",
+               "OUT=RUN\r\n" in texts and "OUT=OFF\r\n" in texts and
+               await c.read_state() == "OUT=OFF\r\n", str(texts))
+        await expect(f"T{old_thr}".encode(), [f"THR={old_thr}\r\n"],
+                     "restore threshold")
+
         # ---- Flood: queue saturation ---------------------------------
         c.clear()
         await c.send(b"P")
