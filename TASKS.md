@@ -16,6 +16,8 @@
 
 ## Done
 
+- [x] `3` command: three momentary presses; flashed, BLE 52/52,
+    user-confirmed from the app (2026-12-24)
 - [x] Phone Terminal test with CircuitMagic 1.2.1: ON/OFF/STATUS, PULSE
     301–302 ms, disconnect during ON releases (2026-12-24)
 - [x] Fix GATT error 19: drop NimBLE GATT service so NUS RX is the
