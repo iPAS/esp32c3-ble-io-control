@@ -97,6 +97,10 @@ Copy `backups/` separately, because it is not tracked.
 Tested target: Ubuntu 24.04 (its `python3` is 3.12, which this ESP-IDF
 release supports).
 Everything installs inside the project.
+Everything the tarball left out is recreated here; it needs internet
+access to github.com, dl.espressif.com and PyPI (about 4.5 GB).
+The toolchain is pinned by the SDK commit and the test venv by
+`test/ble/requirements.txt`.
 If system packages are missing, list them for the user instead of using
 sudo.
 
@@ -119,7 +123,7 @@ source scripts/env.sh
 idf.py --version                    # ESP-IDF v6.1.1
 
 python3 -m venv venv
-venv/bin/pip install bleak pyserial
+venv/bin/pip install -r test/ble/requirements.txt
 ```
 
 Then verify the toolchain:

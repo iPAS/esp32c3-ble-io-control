@@ -1,0 +1,6 @@
+# BLE acceptance test (test/ble/ble_acceptance.py).
+# Direct dependencies only; bleak selects its platform backend itself
+# (CoreBluetooth/pyobjc on macOS, BlueZ/dbus-fast on Linux).
+# Versions verified on the original macOS host, 2026-12-24.
+bleak==3.1.0
+pyserial==3.5

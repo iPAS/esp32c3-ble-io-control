@@ -48,7 +48,7 @@ Every build must use DIO flash with 0 warnings.
 The computer acts as the central and reads the serial log at the same time.
 
 ```bash
-python3.12 -m venv venv && venv/bin/pip install bleak pyserial
+python3.12 -m venv venv && venv/bin/pip install -r test/ble/requirements.txt
 source scripts/env.sh
 venv/bin/python test/ble/ble_acceptance.py --port "$PORT"
 venv/bin/python test/ble/ble_acceptance.py --port "$PORT" --repeat 20 \
