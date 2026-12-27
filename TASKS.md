@@ -19,6 +19,8 @@
 
 ## Done
 
+- [x] Hand-off document for the move to Linux: docs/HANDOFF.md
+    (2026-12-27)
 - [x] `3` command: three momentary presses; flashed, BLE 52/52,
     user-confirmed from the app (2026-12-24)
 - [x] Phone Terminal test with CircuitMagic 1.2.1: ON/OFF/STATUS, PULSE

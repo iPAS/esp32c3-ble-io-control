@@ -2,6 +2,8 @@
 
 Guidance for coding agents working in this repository.
 
+Start with [docs/HANDOFF.md](docs/HANDOFF.md).
+
 ## Environment
 
 - Always `source scripts/env.sh` first.
@@ -16,12 +18,13 @@ Guidance for coding agents working in this repository.
 
 - Confirm with the user before flashing or resetting a board.
   Never erase the whole flash and never touch eFuses.
-- On the development Mac, **do not run `idf.py flash`**.
-  It erases a region and then fails on 1 KB packets, leaving the board
-  unbootable until reflashed.
-  Use `scripts/flash.sh`, which writes 256-byte blocks
-  (see docs/troubleshooting.md).
-- Opening the serial port on macOS resets the board (CH343 auto-reset).
+- Flash with `scripts/flash.sh`.
+  On the original macOS host, `idf.py flash` erased a region and then
+  failed on 1 KB packets, leaving the board unbootable until reflashed;
+  `flash.sh` uses 256-byte blocks there (and with `OC_SAFE_FLASH=1`
+  anywhere).
+  See docs/troubleshooting.md and docs/HANDOFF.md section 6.
+- Opening the serial port resets the board (CH343 auto-reset).
 - IO04 must never be driven push-pull HIGH in native mode.
   `board_io.c` sequences the pad by hand for this reason; do not replace
   it with `gpio_set_direction()` or `gpio_config()`.
@@ -33,6 +36,8 @@ Guidance for coding agents working in this repository.
 - `oc_proto` and `oc_ctrl_core` stay free of ESP-IDF headers so the
   host tests can build them.
 - Derive output polarity from the Kconfig output-circuit choice only.
+- NUS RX must stay the only writable GATT characteristic
+  (CircuitMagic writes to the first one it finds).
 
 ## Checks before committing
 

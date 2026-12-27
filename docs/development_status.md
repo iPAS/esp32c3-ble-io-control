@@ -102,6 +102,9 @@ Free heap after start: 219 348 B.
 | Android: disconnect during ON | PASS | 02:50:16 clean app disconnect: ON → OFF within 1 ms, re-advertised (firmware log; IO04 not measured) |
 | Real device: `P` momentary press turns target device on | PASS | user report 2026-12-24 (IO04 wired to device) |
 | `3` burst timing (BLE from Mac, firmware edges) | PASS | `evidence/ble_burst3_results.txt`: 301/300/300/300/300 ms, 52/52 |
+| Firmware on the board at hand-off | INFO | commit `366a5bd`; ADC run `cd3c629` not flashed |
+| `T` / `A` / `R` over BLE | NOT TESTED | test written in `test/ble/ble_acceptance.py` |
+| `R` on the real device (ADC wired) | NOT TESTED | target level range unknown; GPIO3 not wired |
 | `3` from the app | PASS | user report 2026-12-24 ("all things done correctly"); no serial log |
 | Android: D4/D5 seen by user | NOT TESTED | user reported "worked"; LED identity not recorded |
 | Encrypted build pairing with the app | NOT TESTED | build only |

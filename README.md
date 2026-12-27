@@ -52,6 +52,7 @@ First-time SDK installation: [docs/setup.md](docs/setup.md).
 | Host, build-matrix, BLE and hardware tests | [docs/testing.md](docs/testing.md) |
 | Known problems and fixes | [docs/troubleshooting.md](docs/troubleshooting.md) |
 | Current status and evidence | [docs/development_status.md](docs/development_status.md) |
+| **Hand-off to Linux (start here)** | [docs/HANDOFF.md](docs/HANDOFF.md) |
 | Original assignment | [docs/LuatOS-ESP32-C3-BLE-Open-Drain-Handoff.md](docs/LuatOS-ESP32-C3-BLE-Open-Drain-Handoff.md) |
 
 ## Layout
