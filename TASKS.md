@@ -19,6 +19,11 @@
 
 ## Done
 
+- [x] Fix lost run results: `oc_outbox` with timed retry, and results
+    ending as a command arrives; host-tested, board test pending
+    (2026-12-29)
+- [x] Linux: ESP-IDF v6.1.1 via `sdk/` links, `venv/`, build matrix and
+    host tests pass (2026-12-29)
 - [x] Hand-off document for the move to Linux: docs/HANDOFF.md
     (2026-12-27)
 - [x] `3` command: three momentary presses; flashed, BLE 52/52,

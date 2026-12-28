@@ -117,6 +117,19 @@ static void threshold_save(int32_t thr)
 
 /* ---- Owner task ----------------------------------------------------- */
 
+static void emit(const oc_msg_t *msg, uint32_t session, bool essential)
+{
+    if (msg->kind >= OC_REPLY_ERR_ADC) {
+        char text[24];
+        oc_proto_format(msg, text, sizeof text);
+        text[strcspn(text, "\r")] = '\0';
+        ESP_LOGI(TAG, "%s", text);
+    }
+    if (s_reply_cb) {
+        s_reply_cb(msg, session, essential);
+    }
+}
+
 static void after_step(oc_reply_t r, uint32_t session, uint32_t gen_before)
 {
     atomic_store(&s_state, (int)s_ctrl.state);
@@ -133,19 +146,11 @@ static void after_step(oc_reply_t r, uint32_t session, uint32_t gen_before)
         return;
     }
     oc_msg_t msg = {r, s_ctrl.last_n, s_ctrl.last_mv, s_ctrl.threshold_mv};
-    if (r >= OC_REPLY_ERR_ADC) {
-        char text[24];
-        oc_proto_format(&msg, text, sizeof text);
-        text[strcspn(text, "\r")] = '\0';
-        ESP_LOGI(TAG, "%s", text);
-    }
     /* Run steps are progress only; final results and state changes must
      * reach the central. */
     bool essential = oc_proto_reply_is_final(r) ||
                      (transition && r != OC_REPLY_RUN_STEP);
-    if (s_reply_cb) {
-        s_reply_cb(&msg, session, essential);
-    }
+    emit(&msg, session, essential);
 }
 
 static void handle_link(void)
@@ -222,8 +227,13 @@ static void owner_task(void *arg)
             uint32_t gen = s_ctrl.generation;
             /* The core polls the deadline before every command, so a
              * stream of commands cannot postpone an expiry. */
+            oc_msg_t ended;
             oc_reply_t r = oc_ctrl_command(&s_ctrl, &it.cmd, it.session,
-                                           esp_timer_get_time());
+                                           esp_timer_get_time(), &ended);
+            if (ended.kind != OC_REPLY_NONE) {
+                atomic_store(&s_state, (int)s_ctrl.state);
+                emit(&ended, it.session, true); /* a run just finished */
+            }
             if (r == OC_REPLY_NONE) {
                 ESP_LOGD(TAG, "dropped stale cmd from session %u",
                          (unsigned)it.session);

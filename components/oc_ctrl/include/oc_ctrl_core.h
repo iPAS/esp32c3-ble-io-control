@@ -85,9 +85,14 @@ void oc_ctrl_disconnect(oc_ctrl_t *c);
  * OC_CMD_PULSE starts a burst of cmd->count presses (any active burst or
  * ON is replaced).  Returns the reply to send, or OC_REPLY_NONE for a
  * dropped stale command.
+ *
+ * An expired deadline is serviced first.  If that ends a run or hits a
+ * fault, its reply is stored in *ended (kind OC_REPLY_NONE otherwise) and
+ * must be sent before the returned one.
  */
 oc_reply_t oc_ctrl_command(oc_ctrl_t *c, const oc_command_t *cmd,
-                           uint32_t session, int64_t now_us);
+                           uint32_t session, int64_t now_us,
+                           oc_msg_t *ended);
 
 /*
  * Check the deadline and advance a burst.  Returns OC_REPLY_OUT_OFF (or

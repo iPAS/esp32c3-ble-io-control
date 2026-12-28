@@ -113,17 +113,21 @@ void oc_ctrl_disconnect(oc_ctrl_t *c)
 }
 
 oc_reply_t oc_ctrl_command(oc_ctrl_t *c, const oc_command_t *cmd,
-                           uint32_t session, int64_t now_us)
+                           uint32_t session, int64_t now_us,
+                           oc_msg_t *ended)
 {
+    *ended = (oc_msg_t){0};
     if (session == 0 || session != c->session) {
         c->stale_dropped++;
         return OC_REPLY_NONE;
     }
 
     /* Honour an expired deadline before acting on the new command. */
-    (void)oc_ctrl_poll(c, now_us);
+    oc_reply_t r = oc_ctrl_poll(c, now_us);
+    if (oc_proto_reply_is_final(r)) {
+        *ended = (oc_msg_t){r, c->last_n, c->last_mv, c->threshold_mv};
+    }
 
-    oc_reply_t r;
     switch (cmd->cmd) {
     case OC_CMD_ON:
         r = transition(c, OC_STATE_ON);

@@ -1,6 +1,7 @@
 # Development status
 
-Last updated 2026-12-24.
+Last updated 2026-12-29.
+The tables below describe the macOS host unless a row says Linux.
 
 ## Environment
 
@@ -103,6 +104,9 @@ Free heap after start: 219 348 B.
 | Real device: `P` momentary press turns target device on | PASS | user report 2026-12-24 (IO04 wired to device) |
 | `3` burst timing (BLE from Mac, firmware edges) | PASS | `evidence/ble_burst3_results.txt`: 301/300/300/300/300 ms, 52/52 |
 | Firmware on the board at hand-off | INFO | commit `366a5bd`; ADC run `cd3c629` not flashed |
+| Linux (Ubuntu 24.04): host tests | PASS | `ctest` 2026-12-29: parser 284, controller 1719, outbox 49 checks |
+| Linux: build matrix | PASS | `build_matrix.sh` 2026-12-29: 5 variants, 0 warnings; 3 pin conflicts rejected |
+| Run result kept when BLE buffers are full, or when a command arrives as the run ends | NOT TESTED on hardware | host tests only (`test_outbox.c`, `test_ctrl.c`) |
 | `T` / `A` / `R` over BLE | NOT TESTED | test written in `test/ble/ble_acceptance.py` |
 | `R` on the real device (ADC wired) | NOT TESTED | target level range unknown; GPIO3 not wired |
 | `3` from the app | PASS | user report 2026-12-24 ("all things done correctly"); no serial log |

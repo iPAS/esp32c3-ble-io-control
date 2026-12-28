@@ -61,6 +61,7 @@ static int fake_write_led(void *ctx, bool on)
 
 static fake_hw_t hw;
 static oc_ctrl_t ctrl;
+static oc_msg_t ended; /* run result reported by the last command */
 
 static void setup(uint32_t max_on_ms)
 {
@@ -86,7 +87,7 @@ static void setup(uint32_t max_on_ms)
 static oc_reply_t cmd_n(oc_cmd_t c, uint8_t n, uint32_t session, int64_t t)
 {
     oc_command_t x = {c, n, false, 0};
-    return oc_ctrl_command(&ctrl, &x, session, t);
+    return oc_ctrl_command(&ctrl, &x, session, t, &ended);
 }
 
 static oc_reply_t cmd(oc_cmd_t c, int64_t t)
@@ -443,6 +444,36 @@ static void test_run_reaches_threshold(void)
     CHECK(!oc_ctrl_next_deadline(&ctrl, NULL));
 }
 
+static void test_run_result_kept_when_command_arrives_at_the_end(void)
+{
+    static const oc_cmd_t late[] = {OC_CMD_QUERY, OC_CMD_OFF, OC_CMD_ADC_READ};
+    static const oc_reply_t reply[] = {OC_REPLY_OUT_OFF, OC_REPLY_OUT_OFF,
+                                       OC_REPLY_ADC};
+    for (int i = 0; i < 3; i++) {
+        setup(0);
+        static const int32_t v[] = {400, 1050, 777};
+        script(v, 3);
+        cmd(OC_CMD_RUN, 0);
+        CHECK_EQ(ended.kind, OC_REPLY_NONE);
+        CHECK_EQ(oc_ctrl_poll(&ctrl, MS(300)), OC_REPLY_NONE);
+        /* The command is handled before the owner polled the deadline. */
+        CHECK_EQ(cmd(late[i], MS(1300)), reply[i]);
+        CHECK_EQ(ended.kind, OC_REPLY_RUN_DONE);
+        CHECK_EQ(ended.n, 1);
+        CHECK_EQ(ended.mv, 1050); /* not overwritten by 'A' */
+        cmd(OC_CMD_QUERY, MS(1301));
+        CHECK_EQ(ended.kind, OC_REPLY_NONE); /* reported once */
+    }
+}
+
+static void test_pulse_end_is_not_reported_as_result(void)
+{
+    setup(0);
+    cmd(OC_CMD_PULSE, 0);
+    CHECK_EQ(cmd(OC_CMD_ON, MS(PULSE_MS)), OC_REPLY_OUT_ON);
+    CHECK_EQ(ended.kind, OC_REPLY_NONE);
+}
+
 static void test_run_already_above_threshold(void)
 {
     setup(0);
@@ -580,10 +611,10 @@ static void test_threshold_and_adc_commands(void)
     setup(0);
     CHECK_EQ(ctrl.threshold_mv, 1000);
     oc_command_t t = {OC_CMD_THRESHOLD, 1, true, 1250};
-    CHECK_EQ(oc_ctrl_command(&ctrl, &t, 1, 0), OC_REPLY_THR);
+    CHECK_EQ(oc_ctrl_command(&ctrl, &t, 1, 0, &ended), OC_REPLY_THR);
     CHECK_EQ(ctrl.threshold_mv, 1250);
     oc_command_t q = {OC_CMD_THRESHOLD, 1, false, 0};
-    CHECK_EQ(oc_ctrl_command(&ctrl, &q, 1, 0), OC_REPLY_THR);
+    CHECK_EQ(oc_ctrl_command(&ctrl, &q, 1, 0, &ended), OC_REPLY_THR);
     CHECK_EQ(ctrl.threshold_mv, 1250);
     static const int32_t v[] = {873};
     script(v, 1);
@@ -714,6 +745,8 @@ int main(void)
     RUN(test_burst_fault_mid_burst);
     RUN(test_burst_late_service_resyncs);
     RUN(test_run_reaches_threshold);
+    RUN(test_run_result_kept_when_command_arrives_at_the_end);
+    RUN(test_pulse_end_is_not_reported_as_result);
     RUN(test_run_already_above_threshold);
     RUN(test_run_stops_on_wrap);
     RUN(test_run_small_dip_is_noise);
