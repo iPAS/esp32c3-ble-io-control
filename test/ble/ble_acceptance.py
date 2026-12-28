@@ -14,6 +14,7 @@ Usage:
 """
 import argparse
 import asyncio
+import contextlib
 import re
 import sys
 import threading
@@ -117,6 +118,19 @@ class Central:
     def clear(self):
         self.notes.clear()
 
+    async def settle(self, quiet=0.3):
+        """Wait until nothing arrives for `quiet` s, then clear.
+
+        A reply may come just before or just after the write response, and
+        BlueZ also reports a TX read as a notification, so counting notes
+        does not tell whether the last reply has arrived.
+        """
+        n = -1
+        while n != len(self.notes):
+            n = len(self.notes)
+            await asyncio.sleep(quiet)
+        self.clear()
+
     async def read_state(self):
         return (await self.c.read_gatt_char(TX)).decode("latin-1")
 
@@ -129,12 +143,37 @@ async def find_device():
     return dev
 
 
+@contextlib.asynccontextmanager
+async def connected(tries=4):
+    """Connected client.  Scans and connects can fail on a busy computer
+    radio, so retry, and print every retry."""
+    for i in range(1, tries + 1):
+        client = None
+        try:
+            client = BleakClient(await find_device(), timeout=12)
+            await client.connect()
+            break
+        except (SystemExit, BleakError, asyncio.TimeoutError) as e:
+            print(f"RETRY connection attempt {i}/{tries} failed: {e!r}",
+                  flush=True)
+            if i == tries:
+                raise RuntimeError("could not connect") from e
+            await asyncio.sleep(1)
+    try:
+        yield client
+    finally:
+        await client.disconnect()
+
+
 async def run(port, logfile, repeat=1):
     slog = SerialLog(port) if port else None
-    for i in range(repeat):
-        if repeat > 1:
-            print(f"--- cycle {i + 1}/{repeat}", flush=True)
-        await suite(slog)
+    try:
+        for i in range(repeat):
+            if repeat > 1:
+                print(f"--- cycle {i + 1}/{repeat}", flush=True)
+            await suite(slog)
+    except Exception as e:  # noqa: BLE001
+        record("suite completed", False, repr(e))
     if slog:
         slog.close()
         with open(logfile, "w") as f:
@@ -145,11 +184,9 @@ async def run(port, logfile, repeat=1):
 
 
 async def suite(slog):
-    dev = await find_device()
-    record("advertises name", True, f"{dev.name} {dev.address}")
-
     # ---- Session 1: protocol ------------------------------------------
-    async with BleakClient(dev) as client:
+    async with connected() as client:
+        record("advertises name", True, f"{client.name} {client.address}")
         svc = client.services.get_service(SVC)
         record("NUS service discovered", svc is not None)
         rx = client.services.get_characteristic(RX)
@@ -195,7 +232,7 @@ async def suite(slog):
 
         # Invalid input: ERR=UNKNOWN, ATT error, state unchanged.
         await c.send(b"1")
-        await c.wait_notes(1)
+        await c.settle()
         for data, name in [(b"\x00", "NUL"), (b"\x01", "raw 0x01"),
                            (b"X", "X"), (b"10", "10"), (b"01", "01"),
                            (b"p", "lowercase p"), (b"1\n\r", "LFCR"),
@@ -249,9 +286,8 @@ async def suite(slog):
                texts == ["OUT=PULSE\r\n", "OUT=ON\r\n"] and
                await c.read_state() == "OUT=ON\r\n", str(texts))
         await c.send(b"0")
-        await c.wait_notes(3)
+        await c.settle()
 
-        c.clear()
         await c.send(b"P")
         await asyncio.sleep(0.05)
         await c.send(b"0")
@@ -293,6 +329,7 @@ async def suite(slog):
                and dt < PULSE_MS + 150, f"{texts} OFF at ~{dt:.0f} ms")
 
         # ---- '3': three presses ---------------------------------------
+        await c.settle()  # also lets the serial log catch up
         m = slog.mark() if slog else 0
         c.clear()
         await c.send(b"3")
@@ -306,6 +343,7 @@ async def suite(slog):
                      for l in slog.since(m) if "state -> " in l]
             levels = [lv for _, lv in edges]
             ok = ok and levels == [True, False, True, False, True, False]
+            detail += f" levels={levels}"
             if len(edges) == 6:
                 d = [edges[i + 1][0] - edges[i][0] for i in range(5)]
                 ok = ok and all(abs(x - PULSE_MS) <= 5 for x in d)
@@ -395,8 +433,7 @@ async def suite(slog):
                                   "readback", "advertising"))))
 
     # ---- Session 2: reconnect in OFF, disconnect during pulse ---------
-    dev = await find_device()
-    async with BleakClient(dev) as client:
+    async with connected() as client:
         c = Central(client)
         record("reconnect: TX read reports OFF",
                await c.read_state() == "OUT=OFF\r\n")
