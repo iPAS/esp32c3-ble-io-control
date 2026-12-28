@@ -8,7 +8,9 @@
 - [ ] Linux: scans and connects to the board sometimes fail while it is
     advertising; suspect the computer radio, not proven
 - [ ] Phone: LED identity (D4/D5) confirmation
-- [ ] Decide OC_MAX_ON_MS and PULSE-while-ON behaviour
+- [ ] NEXT, user to decide: ON time limit `OC_MAX_ON_MS` (10 s suggested,
+    now unlimited) and whether to disable `R` while the ADC is on hold
+- [ ] Decide PULSE-while-ON behaviour (now ends in OFF)
 - [ ] Electrical bench: 10 kΩ pull-up, meter/scope on IO04, LED identity
 - [ ] LED self-test build on hardware
 - [ ] Scope power-up, reset, flashing and disconnect glitches on IO04
