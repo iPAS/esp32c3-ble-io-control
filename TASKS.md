@@ -21,7 +21,9 @@
 
 ## Doing
 
-(none)
+- [~] README: real-use example, a battery-powered fan switched on/off
+    remotely, with a photo and its wiring diagram; waiting for the photo
+    and the wiring actually used (started 2026-12-29)
 
 ## Done
 
