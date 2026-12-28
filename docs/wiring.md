@@ -15,6 +15,47 @@ Verify your revision against the
 | USB D− / D+ | GPIO18 / GPIO19 | Reserved |
 | UART0 RX / TX | GPIO20 / GPIO21 | Console via CH343 |
 
+### Header pins
+
+Chip side up, antenna at the top, USB-C at the bottom.
+Turning the board over swaps left and right, so go by the names printed on
+the back.
+
+```text
+                      antenna
+                 ┌───────────────┐
+      GND    1 ──┤               ├── 17  GND
+     IO00    2 ──┤               ├── 18  3.3V
+     IO01    3 ──┤               ├── 19  IO02
+     IO12    4 ──┤               ├── 20  IO03  ◄── level input (ADC)
+     IO18    5 ──┤               ├── 21  IO10
+     IO19    6 ──┤               ├── 22  IO06
+      GND    7 ──┤               ├── 23  IO07
+      RX0    8 ──┤               ├── 24  IO11
+      TX0    9 ──┤               ├── 25  GND   ◄── target ground
+     IO13   10 ──┤               ├── 26  3.3V
+       NC   11 ──┤ [RST]  [BOOT] ├── 27  IO05
+ RESET/EN   12 ──┤               ├── 28  IO04  ◄── button output
+     3.3V   13 ──┤               ├── 29  IO08
+      GND   14 ──┤               ├── 30  IO09 (BOOT)
+      PWB   15 ──┤               ├── 31  5V
+       5V   16 ──┤  D5     D4    ├── 32  GND
+                 └────┤USB-C├────┘
+```
+
+| Board pin | Connects to | Limit |
+|---|---|---|
+| 28, IO04 | Target's button line | 3.3 V maximum |
+| 20, IO03 | Point to measure | 3.3 V maximum, accurate up to ~2.5 V |
+| 25, GND | Target's ground | Any GND pin works |
+
+> [!CAUTION]
+> Pin 26, next to GND 25, is **3.3 V**, and pins 16 and 31 are **5 V**.
+> 5 V on IO03 or IO04 can damage the chip.
+> Measure the target's voltages before connecting either pin.
+
+Source: the board manual linked above, pinout picture V4.22110201.
+
 Flash runs in **DIO** mode, which leaves GPIO12/13 free for the LEDs.
 The firmware refuses to compile if QIO/QOUT is combined with GPIO12/13,
 or if any configured pin is 9, 11 or 14–21.
