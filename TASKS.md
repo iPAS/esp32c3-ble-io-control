@@ -4,7 +4,7 @@
 
 - [ ] Linux: scans and connects to the board sometimes fail while it is
     advertising; suspect the computer radio, not proven
-- [ ] Phone: Remote buttons and LED identity (D4/D5) confirmation
+- [ ] Phone: LED identity (D4/D5) confirmation
 - [ ] Decide OC_MAX_ON_MS and PULSE-while-ON behaviour
 - [ ] Electrical bench: 10 kΩ pull-up, meter/scope on IO04, LED identity
 - [ ] LED self-test build on hardware
@@ -21,6 +21,8 @@
 
 ## Done
 
+- [x] Phone: all app buttons work with the new firmware, user report
+    (2026-12-29)
 - [x] Send notifications from their own task: a BLE flood held a 300 ms
     press for 2017 ms, now 300-301 ms; `test/ble/ble_flood.py`
     (2026-12-29)

@@ -43,7 +43,8 @@ spaces, and whether hex mode is on.
 
 ## Status
 
-The phone test has **not been run yet**.
-All protocol checks so far were run from a Mac acting as the central
-(development_status.md).
-Record the app version, phone model, Android version and results there.
+- 2026-12-24, app 1.2.1: Terminal commands, PULSE and disconnect during ON
+  pass, with serial logs (development_status.md).
+- 2026-12-29, firmware with the `nus_tx` task: the user reports that all
+  buttons work.
+  No serial log; the button list, phone model and LEDs were not recorded.

@@ -114,6 +114,7 @@ Free heap after start: 219 348 B.
 | Linux: BLE acceptance with the `nus_tx` task | PASS | `evidence/ble_linux_tx_task_results.txt`: 67/67 after 2 connection retries |
 | `R` on the real device (ADC wired) | NOT TESTED | target level range unknown; GPIO3 not wired |
 | `3` from the app | PASS | user report 2026-12-24 ("all things done correctly"); no serial log |
+| Android: all app buttons, `nus_tx` firmware | PASS | user report 2026-12-29; no serial log, button list not recorded |
 | Android: D4/D5 seen by user | NOT TESTED | user reported "worked"; LED identity not recorded |
 | Encrypted build pairing with the app | NOT TESTED | build only |
 | External-transistor mode on hardware | NOT TESTED | build only; needs the circuit |
@@ -157,7 +158,7 @@ pairing once (troubleshooting.md).
    Run the manual table in testing.md, then update the NOT TESTED rows.
 2. Flash the self-test build and confirm LED identity (D4 right of USB-C,
    D5 left).
-3. Phone test with CircuitMagic 1.2.1 (android.md).
+3. Find the target's level range, then wire GPIO3 and test `R` on it.
 4. Before field use: authorization and enrollment (protocol.md), and
    choose `OC_MAX_ON_MS`.
 5. Optional: find why ≥1 KB serial writes fail (direct port, cable, WCH
