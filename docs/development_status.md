@@ -103,14 +103,15 @@ Free heap after start: 219 348 B.
 | Android: disconnect during ON | PASS | 02:50:16 clean app disconnect: ON → OFF within 1 ms, re-advertised (firmware log; IO04 not measured) |
 | Real device: `P` momentary press turns target device on | PASS | user report 2026-12-24 (IO04 wired to device) |
 | `3` burst timing (BLE from Mac, firmware edges) | PASS | `evidence/ble_burst3_results.txt`: 301/300/300/300/300 ms, 52/52 |
-| Firmware on the board | INFO | commit `4fade3e`, flashed 2026-12-29 |
-| Linux (Ubuntu 24.04): host tests | PASS | `ctest` 2026-12-29: parser 284, controller 1719, outbox 49 checks |
+| Firmware on the board | INFO | `aa48c1e` plus the `nus_tx` change (reports `aa48c1e-dirty`), flashed 2026-12-29 |
+| Linux (Ubuntu 24.04): host tests | PASS | `ctest` 2026-12-29: parser 284, controller 1719, outbox 110 checks |
 | Linux: build matrix | PASS | `build_matrix.sh` 2026-12-29: 5 variants, 0 warnings; 3 pin conflicts rejected |
 | Linux: flash with plain `idf.py flash` | PASS | commit `4fade3e`, hashes verified; the macOS workaround was not needed |
 | Linux: BLE acceptance incl. `T` / `A` / `R` | PASS | `evidence/ble_linux_results.txt`: 67/67, GPIO3 floating |
-| Run result deferred and delivered when BLE buffers are full | PASS | `evidence/ble_linux_stress30.log`: 50 deferred, 50 sent; of 150 results in bursts of 3, 100 arrived (one slot, newest wins) |
+| Run result deferred and delivered when BLE buffers are full | PASS | `evidence/ble_linux_stress30.log`, commit `4fade3e`; the 16-entry FIFO that replaced that code is host-tested, no deferral seen on the board since |
 | Run result kept when a command arrives as the run ends | NOT TESTED on hardware | host test only (`test_ctrl.c`) |
-| Flood of 60 unacknowledged writes per 0.4 s | **FAIL** | `evidence/ble_linux_stress60_stall_excerpt.log`: link stalls; see below |
+| Flood of 60 unacknowledged writes per burst | PASS | `evidence/ble_flood_after_fix_results.txt`: 3/3; failed before the `nus_tx` task |
+| Linux: BLE acceptance with the `nus_tx` task | PASS | `evidence/ble_linux_tx_task_results.txt`: 67/67 after 2 connection retries |
 | `R` on the real device (ADC wired) | NOT TESTED | target level range unknown; GPIO3 not wired |
 | `3` from the app | PASS | user report 2026-12-24 ("all things done correctly"); no serial log |
 | Android: D4/D5 seen by user | NOT TESTED | user reported "worked"; LED identity not recorded |
@@ -121,17 +122,20 @@ Release-level readback during OFF reads 0 because IO04 has no pull-up
 fitted yet (floating input).
 It is not evidence of the electrical state.
 
-## Open: a BLE flood can block the output task
+## BLE flood blocked the output task (fixed)
 
-With 60 back-to-back unacknowledged writes, repeated every 0.4 s, the
-controller runs out of ACL buffers and each notification waits for the
-2000 ms `NIMBLE_VHCI_TIMEOUT_MS` in `esp_nimble_hci.c`.
-Notifications are sent from the `oc_ctrl` task, so while one waits, that
-task cannot release IO04: a pulse end, OFF or disconnect could be late by
-2 s or more.
-Sending from this task predates the outbox change, but the older firmware
-has not been measured under the same load.
-The late release itself is inferred from the blocked task, not measured.
+With 60 back-to-back unacknowledged writes per burst, the controller ran
+out of ACL buffers and each notification waited for the 2000 ms
+`NIMBLE_VHCI_TIMEOUT_MS` in `esp_nimble_hci.c`.
+Notifications were sent from the `oc_ctrl` task, so it could not release
+IO04: with commit `4fade3e` a 300 ms press lasted 2017 ms
+(`evidence/ble_flood_before_fix.log`).
+Now only the `nus_tx` task sends (architecture.md).
+Under the same flood, 25 of 25 presses lasted 300-301 ms.
+
+A disconnect from Linux reaches the board about 2 s after the call, with or
+without a flood.
+That delay is on the computer side.
 
 ## Android finding (fixed)
 

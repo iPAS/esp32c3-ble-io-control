@@ -1,53 +1,54 @@
 #include "oc_outbox.h"
 
+#include <string.h>
+
 void oc_outbox_clear(oc_outbox_t *o)
 {
-    *o = (oc_outbox_t){0};
+    o->len = 0;
 }
 
-bool oc_outbox_pending(const oc_outbox_t *o)
+static void remove_at(oc_outbox_t *o, uint8_t i)
 {
-    return o->has_result || o->state_due;
+    o->len--;
+    memmove(&o->item[i], &o->item[i + 1],
+            (size_t)(o->len - i) * sizeof o->item[0]);
 }
 
-static bool flush_result(oc_outbox_t *o, oc_outbox_send_t send, void *ctx)
+/* Index of the least important waiting reply, oldest first. */
+static uint8_t victim(const oc_outbox_t *o)
 {
-    if (o->has_result && send(ctx, &o->result, true)) {
-        o->has_result = false;
-    }
-    return !o->has_result;
-}
-
-bool oc_outbox_flush(oc_outbox_t *o, oc_reply_t state, oc_outbox_send_t send,
-                     void *ctx)
-{
-    if (flush_result(o, send, ctx) && o->state_due) {
-        const oc_msg_t msg = {.kind = state};
-        if (send(ctx, &msg, true)) {
-            o->state_due = false;
+    for (uint8_t i = 0; i < o->len; i++) {
+        if (!o->item[i].essential) {
+            return i;
         }
     }
-    return !oc_outbox_pending(o);
+    for (uint8_t i = 0; i < o->len; i++) {
+        if (!oc_proto_reply_is_final(o->item[i].msg.kind)) {
+            return i;
+        }
+    }
+    return 0;
 }
 
-void oc_outbox_submit(oc_outbox_t *o, const oc_msg_t *msg, bool essential,
-                      oc_reply_t state, oc_outbox_send_t send, void *ctx)
+bool oc_outbox_push(oc_outbox_t *o, const oc_outbox_item_t *item)
 {
-    bool result = oc_proto_reply_is_final(msg->kind);
-    bool clear;
-    if (essential && !result) {
-        o->state_due = false; /* this reply is the current state */
-        clear = flush_result(o, send, ctx);
-    } else {
-        clear = oc_outbox_flush(o, state, send, ctx);
+    bool room = o->len < OC_OUTBOX_LEN;
+    if (!room) {
+        if (!item->essential) {
+            return false;
+        }
+        remove_at(o, victim(o));
     }
-    if ((clear && send(ctx, msg, essential)) || !essential) {
-        return;
+    o->item[o->len++] = *item;
+    return room;
+}
+
+bool oc_outbox_take(oc_outbox_t *o, oc_outbox_item_t *item)
+{
+    if (o->len == 0) {
+        return false;
     }
-    if (result) {
-        o->has_result = true;
-        o->result = *msg;
-    } else {
-        o->state_due = true;
-    }
+    *item = o->item[0];
+    remove_at(o, 0);
+    return true;
 }

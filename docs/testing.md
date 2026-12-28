@@ -55,11 +55,21 @@ venv/bin/python test/ble/ble_acceptance.py --port "$PORT" --repeat 20 \
     --log docs/evidence/ble_soak_serial.log      # soak
 ```
 
-51 checks: discovery and properties, TX read, every command and line
+67 checks: discovery and properties, TX read, every command and line
 ending, both write types, invalid input with notifications and ATT errors,
 device-side pulse width, P→ON, P→OFF, P→P, query during a pulse, a
 60-write flood, disconnect during ON and PULSE, and reconnect in OFF.
 On macOS, allow Bluetooth access for the terminal when prompted.
+
+The flood test sends bursts of unacknowledged writes and checks that presses
+and disconnects still release the output on time (about 1 minute):
+
+```bash
+venv/bin/python test/ble/ble_flood.py --port "$PORT"
+```
+
+Disconnect IO04 from the target before either test.
+Both retry failed connections and print `RETRY` for each one.
 
 This proves the protocol and firmware timing.
 It does **not** prove LED identity, IO04 voltage or glitch behaviour.

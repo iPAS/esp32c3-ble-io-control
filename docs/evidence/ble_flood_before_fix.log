@@ -1,0 +1,24 @@
+I (732) oc_ctrl: session 1 started in OFF
+I (2440) oc_ctrl: state -> PULSE out=asserted (gen 2)
+I (4457) oc_ctrl: state -> OFF out=released (gen 3)
+W (6457) ble_nus: reply deferred (buffers busy)
+W (8462) ble_nus: reply deferred (buffers busy)
+W (10463) ble_nus: reply deferred (buffers busy)
+W (12464) ble_nus: reply deferred (buffers busy)
+W (14465) ble_nus: reply deferred (buffers busy)
+W (16466) ble_nus: reply deferred (buffers busy)
+W (18467) ble_nus: reply deferred (buffers busy)
+W (20468) ble_nus: reply deferred (buffers busy)
+W (22469) ble_nus: reply deferred (buffers busy)
+W (24470) ble_nus: reply deferred (buffers busy)
+W (26471) ble_nus: reply deferred (buffers busy)
+W (28472) ble_nus: reply deferred (buffers busy)
+W (30473) ble_nus: reply deferred (buffers busy)
+I (30836) oc_ctrl: session 1 ended: release
+I (30839) oc_ctrl: state -> OFF out=released (gen 4)
+I (30844) ble_nus: disconnected reason=0x213
+I (44120) oc_ctrl: session 2 started in OFF
+I (45145) oc_ctrl: state -> ON out=asserted (gen 5)
+I (47534) oc_ctrl: session 2 ended: release
+I (47534) oc_ctrl: state -> OFF out=released (gen 6)
+I (47534) ble_nus: disconnected reason=0x213

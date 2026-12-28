@@ -24,11 +24,10 @@ extern "C" {
 esp_err_t ble_nus_start(const char *device_name);
 
 /*
- * oc_reply_cb_t: notify `reply` if `session` is still the live one and
- * the central subscribed to TX.  Non-essential replies (queries, errors)
- * are skipped when NimBLE buffers run low.  An essential reply that cannot
- * be sent is retried: results and faults word for word, state changes as
- * the then-current state (see oc_outbox.h).
+ * oc_reply_cb_t: queue `msg` for the sender task if `session` is still the
+ * live one and the central subscribed to TX.  Never blocks.
+ * Non-essential replies (queries, errors) are skipped when buffers run
+ * low; essential ones are retried in order until sent (see oc_outbox.h).
  */
 void ble_nus_send_reply(const oc_msg_t *msg, uint32_t session, bool essential);
 

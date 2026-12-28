@@ -1,0 +1,76 @@
+Scanning for C3-OC-Control ...
+PASS  advertises name  C3-OC-Control 02:00:00:00:00:22
+PASS  NUS service discovered  
+PASS  RX properties  ['write-without-response', 'write']
+PASS  TX properties  ['read', 'notify']
+PASS  TX read before subscribe  
+PASS  STATUS when OFF  sent=b'?' got=['OUT=OFF\r\n'] err=None
+PASS  ON  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  TX read reports ON  
+PASS  OFF  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CR  sent=b'1\r' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF + LF  sent=b'0\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: STATUS + CRLF  sent=b'?\r\n' got=['OUT=OFF\r\n'] err=None
+PASS  line ending: ON + CRLF  sent=b'1\r\n' got=['OUT=ON\r\n'] err=None
+PASS  line ending: OFF bare  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  ON (write without response)  sent=b'1' got=['OUT=ON\r\n'] err=None
+PASS  OFF (write without response)  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  reject NUL  sent=b'\x00' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject NUL: ATT error returned  (<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT P
+PASS  reject raw 0x01  sent=b'\x01' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject raw 0x01: ATT error returned  (<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT P
+PASS  reject X  sent=b'X' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject X: ATT error returned  (<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT P
+PASS  reject 10  sent=b'10' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject 10: ATT error returned  (<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT P
+PASS  reject 01  sent=b'01' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject 01: ATT error returned  (<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT P
+PASS  reject lowercase p  sent=b'p' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject lowercase p: ATT error returned  (<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT P
+PASS  reject LFCR  sent=b'1\n\r' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject LFCR: ATT error returned  (<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT P
+PASS  reject two commands  sent=b'1\r\n0' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.INVALID_ATTRIBUTE_VALUE_LENGTH: 13>, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject two commands: ATT error returned  (<BleakGATTProtocolErrorCode.INVALID_ATTRIBUTE_VALUE_LENGTH:
+PASS  reject 20-byte overflow  sent=b'11111111111111111111' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.INVALID_ATTRIBUTE_VALUE_LENGTH: 13>, 'GATT Protocol Error: Invalid Attribute Value Length')
+PASS  reject 20-byte overflow: ATT error returned  (<BleakGATTProtocolErrorCode.INVALID_ATTRIBUTE_VALUE_LENGTH:
+PASS  reject binary  sent=b'\xff\xfe' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject binary: ATT error returned  (<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT P
+PASS  state unchanged after invalid input (ON)  
+PASS  reject empty write  err=(<BleakGATTProtocolErrorCode.INVALID_ATTRIBUTE_VALUE_LENGTH: 13>, 'GATT Protocol Error: Invalid Attribute Value Length') notes=['ERR=UNKNOWN\r\n', 'OUT=ON\r\n', 'ERR=UNKNOWN\r\n']
+PASS  state unchanged after empty write  
+PASS  OFF after invalid inputs  sent=b'0' got=['OUT=OFF\r\n'] err=None
+PASS  PULSE replies PULSE then OFF  got=['OUT=PULSE\r\n', 'OUT=OFF\r\n'] host-observed 389 ms
+PASS  device-side pulse width ~300 ms  301 ms
+PASS  readback LOW while sinking  readback GPIO4 level=0 (commanded PULSE); readback GPIO4 level=0 (commanded OFF)
+PASS  P then ON stays ON past old deadline  ['OUT=PULSE\r\n', 'OUT=ON\r\n']
+PASS  P then OFF releases immediately, no late OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n']
+PASS  P then P restarts deadline  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] release 301 ms after 2nd P
+PASS  query during pulse reports PULSE, no extension  ['OUT=PULSE\r\n', 'OUT=PULSE\r\n', 'OUT=OFF\r\n'] OFF at ~385 ms
+PASS  '3' gives three presses, replies PULSE then OFF  ['OUT=PULSE\r\n', 'OUT=OFF\r\n'] levels=[True, False, True, False, True, False] edges(ms)=[301, 300, 300, 300, 300]
+PASS  T reports threshold  ['THR=1000\r\n']
+PASS  T1250 sets threshold  sent=b'T1250' got=['THR=1250\r\n'] err=None
+PASS  T reports new threshold  sent=b'T' got=['THR=1250\r\n'] err=None
+PASS  reject b'T0'  sent=b'T0' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject b'T60001'  sent=b'T60001' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject b'T12a'  sent=b'T12a' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject b'T-5'  sent=b'T-5' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject b't100'  sent=b't100' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  reject b'T1.2'  sent=b'T1.2' got=['ERR=UNKNOWN\r\n'] err=(<BleakGATTProtocolErrorCode.VALUE_NOT_ALLOWED: 19>, 'GATT Protocol Error: Value Not Allowed')
+PASS  threshold unchanged by rejects  sent=b'T' got=['THR=1250\r\n'] err=None
+PASS  A reports a reading  ['ADC=574\r\n']
+PASS  T60000  sent=b'T60000' got=['THR=60000\r\n'] err=None
+PASS  R runs and ends with a final reply  RUN 457/60000mV
+ ... 'LIMIT N=20 492mV\r\n' 21 msgs in 26.2 s
+PASS  ? during run reports RUN; 0 cancels it  ['RUN 467/60000mV\r\n', 'OUT=RUN\r\n', 'OUT=OFF\r\n']
+PASS  restore threshold  sent=b'T1000' got=['THR=1000\r\n'] err=None
+PASS  flood: pulse still expires, firmware responsive  42 notes, 0 BUSY
+PASS  disconnect during ON releases output  state -> ON out=asserted (gen 76) | readback GPIO4 level=0 (commanded ON) | session 1 ended: release | state -> OFF out=released (gen 77) | disconnected reason=0x213 | readback GPIO4 level=0 (commanded OFF) | advertising as "C3-OC-Control"
+Scanning for C3-OC-Control ...
+RETRY connection attempt 1/4 failed: TimeoutError()
+Scanning for C3-OC-Control ...
+RETRY connection attempt 2/4 failed: SystemExit('C3-OC-Control not found')
+Scanning for C3-OC-Control ...
+PASS  reconnect: TX read reports OFF  
+PASS  disconnect during PULSE releases output  state -> PULSE out=asserted (gen 78) | state -> OFF out=released (gen 79) | state -> OFF out=released (gen 80) | disconnected reason=0x213
+
+67/67 passed

@@ -73,7 +73,7 @@ settings: text mode, exact characters, line ending.
 
 Status replies are skipped when NimBLE buffers run low.
 Run results and faults are retried until sent.
-State changes are too, if necessary as the then-current state.
+State changes are too, in order.
 Read TX for the authoritative state.
 
 ## `phy_init: failed to load RF calibration data` on first boot

@@ -1,0 +1,1782 @@
+I (26) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (26) boot: compile time Dec 29 2026 00:50:55
+I (26) boot: chip revision: v0.4
+I (26) boot.esp32c3: SPI Speed      : 80MHz
+I (30) boot.esp32c3: SPI Mode       : DIO
+I (33) boot.esp32c3: SPI Flash Size : 4MB
+I (37) boot: Partition Table:
+I (40) boot: ## Label            Usage          Type ST Offset   Length
+I (46) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (53) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (59) boot:  2 factory          factory app      00 00 00010000 00100000
+I (66) esp_image: segment 0: paddr=00010020 vaddr=3c060020 size=12704h ( 75524) map
+I (85) esp_image: segment 1: paddr=0002272c vaddr=3fc92600 size=02834h ( 10292) load
+I (88) esp_image: segment 2: paddr=00024f68 vaddr=40380000 size=0b0b0h ( 45232) load
+I (98) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=55ce0h (351456) map
+I (155) esp_image: segment 4: paddr=00085d08 vaddr=4038b0b0 size=074d4h ( 29908) load
+I (161) esp_image: segment 5: paddr=0008d1e4 vaddr=50000000 size=00024h (    36) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (175) cpu_start: Unicore app
+I (184) cpu_start: GPIO 20 and 21 are used as console UART I/O pins
+I (184) cpu_start: Pro cpu start user code
+I (184) cpu_start: cpu freq: 160000000 Hz
+I (186) app_init: Application information:
+I (190) app_init: Project name:     esp32c3_ble_oc_controller
+I (195) app_init: App version:      aa48c1e-dirty
+I (200) app_init: Compile time:     Dec 29 2026 01:02:27
+I (205) app_init: ELF file SHA256:  1a7f622e0...
+I (209) app_init: ESP-IDF:          v6.1.1
+I (213) efuse_init: Min chip rev:     v0.3
+I (217) efuse_init: Max chip rev:     v1.99
+I (221) efuse_init: Chip rev:         v0.4
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (231) heap_init: At 3FC965E0 len 00029A20 (166 KiB): RAM
+I (236) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (242) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (248) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+I (254) spi_flash: detected chip: generic
+I (257) spi_flash: flash io: dio
+I (261) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (266) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (273) coexist: coex firmware version: eec362d
+I (277) coexist: coexist rom version 9387209
+I (282) main_task: Started on CPU0
+I (304) main_task: Calling app_main()
+I (304) app: esp32c3_ble_oc_controller aa48c1e-dirty (IDF v6.1.1)
+I (304) board_io: output GPIO4: native open-drain (ON=sink LOW, OFF=released); D4=GPIO12 D5=GPIO13
+I (311) board_io: ADC GPIO3, scale 1/1, 16 samples
+I (323) oc_ctrl: pulse=300 ms gap=300 ms max_on=0 ms queue=8
+I (323) oc_ctrl: run: thr=1000 mV settle=1000 ms max=20 presses timeout=60000 ms drop=100 mV
+I (329) BLE_INIT: BT controller compile version [51d9dfd]
+I (334) BLE_INIT: Using main XTAL as clock source
+I (338) BLE_INIT: Feature Config, ADV:1, BLE_50:1, DTM:1, SCAN:1, CCA:0, SMP:1, CONNECT:1
+I (347) BLE_INIT: Bluetooth MAC: 02:00:00:00:00:22
+I (351) phy_init: phy_version 1235,8bd8c6fc,Apr 13 2026,18:46:20
+I (403) ble_nus: address 02:00:00:00:00:22
+I (404) ble_nus: advertising as "C3-OC-Control"
+I (405) ble_nus: security: OPEN - isolated bench use only
+I (405) app: heap free=214688 min=214688
+I (4246) oc_ctrl: session 1 started in OFF
+I (4247) ble_nus: connected conn=1 session=1
+I (4296) ble_nus: MTU 256
+I (4880) ble_nus: TX notify enabled
+I (5270) ble_nus: RX 1 byte(s): 50
+I (5271) oc_ctrl: state -> PULSE out=asserted (gen 2)
+I (5272) ble_nus: RX 1 byte(s): 3F
+I (5272) ble_nus: RX 1 byte(s): 3F
+I (5274) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (5279) ble_nus: RX 1 byte(s): 3F
+I (5282) ble_nus: RX 1 byte(s): 3F
+I (5285) ble_nus: RX 1 byte(s): 3F
+I (5288) ble_nus: RX 1 byte(s): 3F
+I (5292) ble_nus: RX 1 byte(s): 3F
+I (5295) ble_nus: RX 1 byte(s): 3F
+I (5298) ble_nus: RX 1 byte(s): 3F
+I (5301) ble_nus: RX 1 byte(s): 3F
+I (5304) ble_nus: RX 1 byte(s): 3F
+I (5307) ble_nus: RX 1 byte(s): 3F
+I (5310) ble_nus: RX 1 byte(s): 3F
+I (5313) ble_nus: RX 1 byte(s): 3F
+I (5317) ble_nus: RX 1 byte(s): 3F
+I (5320) ble_nus: RX 1 byte(s): 3F
+I (5323) ble_nus: RX 1 byte(s): 3F
+I (5326) ble_nus: RX 1 byte(s): 3F
+I (5329) ble_nus: RX 1 byte(s): 3F
+I (5332) ble_nus: RX 1 byte(s): 3F
+I (5335) ble_nus: RX 1 byte(s): 3F
+I (5339) ble_nus: RX 1 byte(s): 3F
+I (5342) ble_nus: RX 1 byte(s): 3F
+I (5345) ble_nus: RX 1 byte(s): 3F
+I (5348) ble_nus: RX 1 byte(s): 3F
+I (5351) ble_nus: RX 1 byte(s): 3F
+I (5354) ble_nus: RX 1 byte(s): 3F
+I (5357) ble_nus: RX 1 byte(s): 3F
+I (5360) ble_nus: RX 1 byte(s): 3F
+I (5364) ble_nus: RX 1 byte(s): 3F
+I (5367) ble_nus: RX 1 byte(s): 3F
+I (5370) ble_nus: RX 1 byte(s): 3F
+I (5373) ble_nus: RX 1 byte(s): 3F
+I (5376) ble_nus: RX 1 byte(s): 3F
+I (5379) ble_nus: RX 1 byte(s): 3F
+I (5382) ble_nus: RX 1 byte(s): 3F
+I (5385) ble_nus: RX 1 byte(s): 3F
+I (5389) ble_nus: RX 1 byte(s): 3F
+I (5392) ble_nus: RX 1 byte(s): 3F
+I (5395) ble_nus: RX 1 byte(s): 3F
+I (5398) ble_nus: RX 1 byte(s): 3F
+I (5401) ble_nus: RX 1 byte(s): 3F
+I (5404) ble_nus: RX 1 byte(s): 3F
+I (5407) ble_nus: RX 1 byte(s): 3F
+I (5410) ble_nus: RX 1 byte(s): 3F
+I (5413) ble_nus: RX 1 byte(s): 3F
+I (5417) ble_nus: RX 1 byte(s): 3F
+I (5420) ble_nus: RX 1 byte(s): 3F
+I (5423) ble_nus: RX 1 byte(s): 3F
+I (5426) ble_nus: RX 1 byte(s): 3F
+I (5429) ble_nus: RX 1 byte(s): 3F
+I (5432) ble_nus: RX 1 byte(s): 3F
+I (5435) ble_nus: RX 1 byte(s): 3F
+I (5438) ble_nus: RX 1 byte(s): 3F
+I (5442) ble_nus: RX 1 byte(s): 3F
+I (5445) ble_nus: RX 1 byte(s): 3F
+I (5448) ble_nus: RX 1 byte(s): 3F
+I (5451) ble_nus: RX 1 byte(s): 3F
+I (5454) ble_nus: RX 1 byte(s): 3F
+I (5457) ble_nus: RX 1 byte(s): 3F
+I (5572) oc_ctrl: state -> OFF out=released (gen 3)
+I (5575) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (6050) ble_nus: RX 1 byte(s): 50
+I (6051) oc_ctrl: state -> PULSE out=asserted (gen 4)
+I (6052) ble_nus: RX 1 byte(s): 3F
+I (6052) ble_nus: RX 1 byte(s): 3F
+I (6054) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (6059) ble_nus: RX 1 byte(s): 3F
+I (6062) ble_nus: RX 1 byte(s): 3F
+I (6065) ble_nus: RX 1 byte(s): 3F
+I (6068) ble_nus: RX 1 byte(s): 3F
+I (6072) ble_nus: RX 1 byte(s): 3F
+I (6075) ble_nus: RX 1 byte(s): 3F
+I (6078) ble_nus: RX 1 byte(s): 3F
+I (6081) ble_nus: RX 1 byte(s): 3F
+I (6084) ble_nus: RX 1 byte(s): 3F
+I (6087) ble_nus: RX 1 byte(s): 3F
+I (6090) ble_nus: RX 1 byte(s): 3F
+I (6093) ble_nus: RX 1 byte(s): 3F
+I (6097) ble_nus: RX 1 byte(s): 3F
+I (6100) ble_nus: RX 1 byte(s): 3F
+I (6103) ble_nus: RX 1 byte(s): 3F
+I (6106) ble_nus: RX 1 byte(s): 3F
+I (6109) ble_nus: RX 1 byte(s): 3F
+I (6112) ble_nus: RX 1 byte(s): 3F
+I (6115) ble_nus: RX 1 byte(s): 3F
+I (6119) ble_nus: RX 1 byte(s): 3F
+I (6122) ble_nus: RX 1 byte(s): 3F
+I (6125) ble_nus: RX 1 byte(s): 3F
+I (6128) ble_nus: RX 1 byte(s): 3F
+I (6131) ble_nus: RX 1 byte(s): 3F
+I (6134) ble_nus: RX 1 byte(s): 3F
+I (6137) ble_nus: RX 1 byte(s): 3F
+I (6140) ble_nus: RX 1 byte(s): 3F
+I (6144) ble_nus: RX 1 byte(s): 3F
+I (6147) ble_nus: RX 1 byte(s): 3F
+I (6150) ble_nus: RX 1 byte(s): 3F
+I (6153) ble_nus: RX 1 byte(s): 3F
+I (6156) ble_nus: RX 1 byte(s): 3F
+I (6159) ble_nus: RX 1 byte(s): 3F
+I (6162) ble_nus: RX 1 byte(s): 3F
+I (6165) ble_nus: RX 1 byte(s): 3F
+I (6169) ble_nus: RX 1 byte(s): 3F
+I (6172) ble_nus: RX 1 byte(s): 3F
+I (6175) ble_nus: RX 1 byte(s): 3F
+I (6178) ble_nus: RX 1 byte(s): 3F
+I (6181) ble_nus: RX 1 byte(s): 3F
+I (6184) ble_nus: RX 1 byte(s): 3F
+I (6187) ble_nus: RX 1 byte(s): 3F
+I (6190) ble_nus: RX 1 byte(s): 3F
+I (6193) ble_nus: RX 1 byte(s): 3F
+I (6197) ble_nus: RX 1 byte(s): 3F
+I (6200) ble_nus: RX 1 byte(s): 3F
+I (6203) ble_nus: RX 1 byte(s): 3F
+I (6206) ble_nus: RX 1 byte(s): 3F
+I (6209) ble_nus: RX 1 byte(s): 3F
+I (6212) ble_nus: RX 1 byte(s): 3F
+I (6215) ble_nus: RX 1 byte(s): 3F
+I (6218) ble_nus: RX 1 byte(s): 3F
+I (6222) ble_nus: RX 1 byte(s): 3F
+I (6225) ble_nus: RX 1 byte(s): 3F
+I (6228) ble_nus: RX 1 byte(s): 3F
+I (6231) ble_nus: RX 1 byte(s): 3F
+I (6234) ble_nus: RX 1 byte(s): 3F
+I (6237) ble_nus: RX 1 byte(s): 3F
+I (6352) oc_ctrl: state -> OFF out=released (gen 5)
+I (6355) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (6879) ble_nus: RX 1 byte(s): 50
+I (6880) oc_ctrl: state -> PULSE out=asserted (gen 6)
+I (6880) ble_nus: RX 1 byte(s): 3F
+I (6881) ble_nus: RX 1 byte(s): 3F
+I (6883) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (6888) ble_nus: RX 1 byte(s): 3F
+I (6891) ble_nus: RX 1 byte(s): 3F
+I (6894) ble_nus: RX 1 byte(s): 3F
+I (6897) ble_nus: RX 1 byte(s): 3F
+I (6900) ble_nus: RX 1 byte(s): 3F
+I (6903) ble_nus: RX 1 byte(s): 3F
+I (6907) ble_nus: RX 1 byte(s): 3F
+I (6910) ble_nus: RX 1 byte(s): 3F
+I (6913) ble_nus: RX 1 byte(s): 3F
+I (6916) ble_nus: RX 1 byte(s): 3F
+I (6919) ble_nus: RX 1 byte(s): 3F
+I (6922) ble_nus: RX 1 byte(s): 3F
+I (6925) ble_nus: RX 1 byte(s): 3F
+I (6929) ble_nus: RX 1 byte(s): 3F
+I (6932) ble_nus: RX 1 byte(s): 3F
+I (6935) ble_nus: RX 1 byte(s): 3F
+I (6938) ble_nus: RX 1 byte(s): 3F
+I (6941) ble_nus: RX 1 byte(s): 3F
+I (6944) ble_nus: RX 1 byte(s): 3F
+I (6947) ble_nus: RX 1 byte(s): 3F
+I (6950) ble_nus: RX 1 byte(s): 3F
+I (6953) ble_nus: RX 1 byte(s): 3F
+I (6957) ble_nus: RX 1 byte(s): 3F
+I (6960) ble_nus: RX 1 byte(s): 3F
+I (6963) ble_nus: RX 1 byte(s): 3F
+I (6966) ble_nus: RX 1 byte(s): 3F
+I (6969) ble_nus: RX 1 byte(s): 3F
+I (6977) ble_nus: RX 1 byte(s): 3F
+I (6978) ble_nus: RX 1 byte(s): 3F
+I (6979) ble_nus: RX 1 byte(s): 3F
+I (6982) ble_nus: RX 1 byte(s): 3F
+I (6985) ble_nus: RX 1 byte(s): 3F
+I (6988) ble_nus: RX 1 byte(s): 3F
+I (6991) ble_nus: RX 1 byte(s): 3F
+I (6994) ble_nus: RX 1 byte(s): 3F
+I (6997) ble_nus: RX 1 byte(s): 3F
+I (7000) ble_nus: RX 1 byte(s): 3F
+I (7003) ble_nus: RX 1 byte(s): 3F
+I (7007) ble_nus: RX 1 byte(s): 3F
+I (7010) ble_nus: RX 1 byte(s): 3F
+I (7013) ble_nus: RX 1 byte(s): 3F
+I (7016) ble_nus: RX 1 byte(s): 3F
+I (7019) ble_nus: RX 1 byte(s): 3F
+I (7022) ble_nus: RX 1 byte(s): 3F
+I (7026) ble_nus: RX 1 byte(s): 3F
+I (7028) ble_nus: RX 1 byte(s): 3F
+I (7032) ble_nus: RX 1 byte(s): 3F
+I (7035) ble_nus: RX 1 byte(s): 3F
+I (7038) ble_nus: RX 1 byte(s): 3F
+I (7041) ble_nus: RX 1 byte(s): 3F
+I (7044) ble_nus: RX 1 byte(s): 3F
+I (7074) ble_nus: RX 1 byte(s): 3F
+I (7075) ble_nus: RX 1 byte(s): 3F
+I (7076) ble_nus: RX 1 byte(s): 3F
+I (7077) ble_nus: RX 1 byte(s): 3F
+I (7078) ble_nus: RX 1 byte(s): 3F
+I (7079) ble_nus: RX 1 byte(s): 3F
+I (7082) ble_nus: RX 1 byte(s): 3F
+I (7181) oc_ctrl: state -> OFF out=released (gen 7)
+I (7184) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (7659) ble_nus: RX 1 byte(s): 50
+I (7660) oc_ctrl: state -> PULSE out=asserted (gen 8)
+I (7660) ble_nus: RX 1 byte(s): 3F
+I (7663) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (7708) ble_nus: RX 1 byte(s): 3F
+I (7709) ble_nus: RX 1 byte(s): 3F
+I (7710) ble_nus: RX 1 byte(s): 3F
+I (7710) ble_nus: RX 1 byte(s): 3F
+I (7711) ble_nus: RX 1 byte(s): 3F
+I (7713) ble_nus: RX 1 byte(s): 3F
+I (7716) ble_nus: RX 1 byte(s): 3F
+I (7719) ble_nus: RX 1 byte(s): 3F
+I (7722) ble_nus: RX 1 byte(s): 3F
+I (7725) ble_nus: RX 1 byte(s): 3F
+I (7728) ble_nus: RX 1 byte(s): 3F
+I (7731) ble_nus: RX 1 byte(s): 3F
+I (7735) ble_nus: RX 1 byte(s): 3F
+I (7738) ble_nus: RX 1 byte(s): 3F
+I (7741) ble_nus: RX 1 byte(s): 3F
+I (7744) ble_nus: RX 1 byte(s): 3F
+I (7747) ble_nus: RX 1 byte(s): 3F
+I (7750) ble_nus: RX 1 byte(s): 3F
+I (7753) ble_nus: RX 1 byte(s): 3F
+I (7757) ble_nus: RX 1 byte(s): 3F
+I (7760) ble_nus: RX 1 byte(s): 3F
+I (7763) ble_nus: RX 1 byte(s): 3F
+I (7766) ble_nus: RX 1 byte(s): 3F
+I (7769) ble_nus: RX 1 byte(s): 3F
+I (7772) ble_nus: RX 1 byte(s): 3F
+I (7775) ble_nus: RX 1 byte(s): 3F
+I (7778) ble_nus: RX 1 byte(s): 3F
+I (7805) ble_nus: RX 1 byte(s): 3F
+I (7807) ble_nus: RX 1 byte(s): 3F
+I (7807) ble_nus: RX 1 byte(s): 3F
+I (7808) ble_nus: RX 1 byte(s): 3F
+I (7809) ble_nus: RX 1 byte(s): 3F
+I (7811) ble_nus: RX 1 byte(s): 3F
+I (7813) ble_nus: RX 1 byte(s): 3F
+I (7817) ble_nus: RX 1 byte(s): 3F
+I (7820) ble_nus: RX 1 byte(s): 3F
+I (7823) ble_nus: RX 1 byte(s): 3F
+I (7826) ble_nus: RX 1 byte(s): 3F
+I (7829) ble_nus: RX 1 byte(s): 3F
+I (7832) ble_nus: RX 1 byte(s): 3F
+I (7835) ble_nus: RX 1 byte(s): 3F
+I (7838) ble_nus: RX 1 byte(s): 3F
+I (7841) ble_nus: RX 1 byte(s): 3F
+I (7845) ble_nus: RX 1 byte(s): 3F
+I (7848) ble_nus: RX 1 byte(s): 3F
+I (7851) ble_nus: RX 1 byte(s): 3F
+I (7854) ble_nus: RX 1 byte(s): 3F
+I (7857) ble_nus: RX 1 byte(s): 3F
+I (7860) ble_nus: RX 1 byte(s): 3F
+I (7863) ble_nus: RX 1 byte(s): 3F
+I (7866) ble_nus: RX 1 byte(s): 3F
+I (7903) ble_nus: RX 1 byte(s): 3F
+I (7904) ble_nus: RX 1 byte(s): 3F
+I (7905) ble_nus: RX 1 byte(s): 3F
+I (7905) ble_nus: RX 1 byte(s): 3F
+I (7952) ble_nus: RX 1 byte(s): 3F
+I (7953) ble_nus: RX 1 byte(s): 3F
+I (7954) ble_nus: RX 1 byte(s): 3F
+I (7954) ble_nus: RX 1 byte(s): 3F
+I (7961) oc_ctrl: state -> OFF out=released (gen 9)
+I (7964) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (8488) ble_nus: RX 1 byte(s): 50
+I (8488) oc_ctrl: state -> PULSE out=asserted (gen 10)
+I (8489) ble_nus: RX 1 byte(s): 3F
+I (8490) ble_nus: RX 1 byte(s): 3F
+I (8491) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (8497) ble_nus: RX 1 byte(s): 3F
+I (8500) ble_nus: RX 1 byte(s): 3F
+I (8503) ble_nus: RX 1 byte(s): 3F
+I (8506) ble_nus: RX 1 byte(s): 3F
+I (8509) ble_nus: RX 1 byte(s): 3F
+I (8512) ble_nus: RX 1 byte(s): 3F
+I (8515) ble_nus: RX 1 byte(s): 3F
+I (8519) ble_nus: RX 1 byte(s): 3F
+I (8522) ble_nus: RX 1 byte(s): 3F
+I (8525) ble_nus: RX 1 byte(s): 3F
+I (8528) ble_nus: RX 1 byte(s): 3F
+I (8531) ble_nus: RX 1 byte(s): 3F
+I (8534) ble_nus: RX 1 byte(s): 3F
+I (8538) ble_nus: RX 1 byte(s): 3F
+I (8541) ble_nus: RX 1 byte(s): 3F
+I (8544) ble_nus: RX 1 byte(s): 3F
+I (8547) ble_nus: RX 1 byte(s): 3F
+I (8550) ble_nus: RX 1 byte(s): 3F
+I (8553) ble_nus: RX 1 byte(s): 3F
+I (8556) ble_nus: RX 1 byte(s): 3F
+I (8559) ble_nus: RX 1 byte(s): 3F
+I (8562) ble_nus: RX 1 byte(s): 3F
+I (8565) ble_nus: RX 1 byte(s): 3F
+I (8569) ble_nus: RX 1 byte(s): 3F
+I (8572) ble_nus: RX 1 byte(s): 3F
+I (8575) ble_nus: RX 1 byte(s): 3F
+I (8578) ble_nus: RX 1 byte(s): 3F
+I (8581) ble_nus: RX 1 byte(s): 3F
+I (8584) ble_nus: RX 1 byte(s): 3F
+I (8587) ble_nus: RX 1 byte(s): 3F
+I (8591) ble_nus: RX 1 byte(s): 3F
+I (8594) ble_nus: RX 1 byte(s): 3F
+I (8597) ble_nus: RX 1 byte(s): 3F
+I (8600) ble_nus: RX 1 byte(s): 3F
+I (8603) ble_nus: RX 1 byte(s): 3F
+I (8606) ble_nus: RX 1 byte(s): 3F
+I (8634) ble_nus: RX 1 byte(s): 3F
+I (8635) ble_nus: RX 1 byte(s): 3F
+I (8636) ble_nus: RX 1 byte(s): 3F
+I (8683) ble_nus: RX 1 byte(s): 3F
+I (8684) ble_nus: RX 1 byte(s): 3F
+I (8685) ble_nus: RX 1 byte(s): 3F
+I (8686) ble_nus: RX 1 byte(s): 3F
+I (8687) ble_nus: RX 1 byte(s): 3F
+I (8688) ble_nus: RX 1 byte(s): 3F
+I (8692) ble_nus: RX 1 byte(s): 3F
+I (8695) ble_nus: RX 1 byte(s): 3F
+I (8698) ble_nus: RX 1 byte(s): 3F
+I (8701) ble_nus: RX 1 byte(s): 3F
+I (8704) ble_nus: RX 1 byte(s): 3F
+I (8707) ble_nus: RX 1 byte(s): 3F
+I (8710) ble_nus: RX 1 byte(s): 3F
+I (8713) ble_nus: RX 1 byte(s): 3F
+I (8716) ble_nus: RX 1 byte(s): 3F
+I (8719) ble_nus: RX 1 byte(s): 3F
+I (8722) ble_nus: RX 1 byte(s): 3F
+I (8726) ble_nus: RX 1 byte(s): 3F
+I (8729) ble_nus: RX 1 byte(s): 3F
+I (8789) oc_ctrl: state -> OFF out=released (gen 11)
+I (8792) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (9317) ble_nus: RX 1 byte(s): 50
+I (9317) oc_ctrl: state -> PULSE out=asserted (gen 12)
+I (9318) ble_nus: RX 1 byte(s): 3F
+I (9319) ble_nus: RX 1 byte(s): 3F
+I (9320) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (9326) ble_nus: RX 1 byte(s): 3F
+I (9365) ble_nus: RX 1 byte(s): 3F
+I (9367) ble_nus: RX 1 byte(s): 3F
+I (9367) ble_nus: RX 1 byte(s): 3F
+I (9368) ble_nus: RX 1 byte(s): 3F
+I (9369) ble_nus: RX 1 byte(s): 3F
+I (9371) ble_nus: RX 1 byte(s): 3F
+I (9374) ble_nus: RX 1 byte(s): 3F
+I (9377) ble_nus: RX 1 byte(s): 3F
+I (9380) ble_nus: RX 1 byte(s): 3F
+I (9383) ble_nus: RX 1 byte(s): 3F
+I (9386) ble_nus: RX 1 byte(s): 3F
+I (9389) ble_nus: RX 1 byte(s): 3F
+I (9392) ble_nus: RX 1 byte(s): 3F
+I (9395) ble_nus: RX 1 byte(s): 3F
+I (9398) ble_nus: RX 1 byte(s): 3F
+I (9401) ble_nus: RX 1 byte(s): 3F
+I (9405) ble_nus: RX 1 byte(s): 3F
+I (9408) ble_nus: RX 1 byte(s): 3F
+I (9411) ble_nus: RX 1 byte(s): 3F
+I (9414) ble_nus: RX 1 byte(s): 3F
+I (9417) ble_nus: RX 1 byte(s): 3F
+I (9420) ble_nus: RX 1 byte(s): 3F
+I (9423) ble_nus: RX 1 byte(s): 3F
+I (9463) ble_nus: RX 1 byte(s): 3F
+I (9464) ble_nus: RX 1 byte(s): 3F
+I (9465) ble_nus: RX 1 byte(s): 3F
+I (9466) ble_nus: RX 1 byte(s): 3F
+I (9466) ble_nus: RX 1 byte(s): 3F
+I (9468) ble_nus: RX 1 byte(s): 3F
+I (9471) ble_nus: RX 1 byte(s): 3F
+I (9474) ble_nus: RX 1 byte(s): 3F
+I (9477) ble_nus: RX 1 byte(s): 3F
+I (9480) ble_nus: RX 1 byte(s): 3F
+I (9483) ble_nus: RX 1 byte(s): 3F
+I (9486) ble_nus: RX 1 byte(s): 3F
+I (9490) ble_nus: RX 1 byte(s): 3F
+I (9493) ble_nus: RX 1 byte(s): 3F
+I (9496) ble_nus: RX 1 byte(s): 3F
+I (9499) ble_nus: RX 1 byte(s): 3F
+I (9502) ble_nus: RX 1 byte(s): 3F
+I (9505) ble_nus: RX 1 byte(s): 3F
+I (9508) ble_nus: RX 1 byte(s): 3F
+I (9512) ble_nus: RX 1 byte(s): 3F
+I (9515) ble_nus: RX 1 byte(s): 3F
+I (9518) ble_nus: RX 1 byte(s): 3F
+I (9521) ble_nus: RX 1 byte(s): 3F
+I (9524) ble_nus: RX 1 byte(s): 3F
+I (9527) ble_nus: RX 1 byte(s): 3F
+I (9530) ble_nus: RX 1 byte(s): 3F
+I (9533) ble_nus: RX 1 byte(s): 3F
+I (9536) ble_nus: RX 1 byte(s): 3F
+I (9540) ble_nus: RX 1 byte(s): 3F
+I (9543) ble_nus: RX 1 byte(s): 3F
+I (9546) ble_nus: RX 1 byte(s): 3F
+I (9549) ble_nus: RX 1 byte(s): 3F
+I (9552) ble_nus: RX 1 byte(s): 3F
+I (9555) ble_nus: RX 1 byte(s): 3F
+I (9618) oc_ctrl: state -> OFF out=released (gen 13)
+I (9621) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (10097) ble_nus: RX 1 byte(s): 50
+I (10097) oc_ctrl: state -> PULSE out=asserted (gen 14)
+I (10100) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (10145) ble_nus: RX 1 byte(s): 3F
+I (10146) ble_nus: RX 1 byte(s): 3F
+I (10147) ble_nus: RX 1 byte(s): 3F
+I (10148) ble_nus: RX 1 byte(s): 3F
+I (10148) ble_nus: RX 1 byte(s): 3F
+I (10151) ble_nus: RX 1 byte(s): 3F
+I (10154) ble_nus: RX 1 byte(s): 3F
+I (10157) ble_nus: RX 1 byte(s): 3F
+I (10160) ble_nus: RX 1 byte(s): 3F
+I (10163) ble_nus: RX 1 byte(s): 3F
+I (10167) ble_nus: RX 1 byte(s): 3F
+I (10170) ble_nus: RX 1 byte(s): 3F
+I (10173) ble_nus: RX 1 byte(s): 3F
+I (10176) ble_nus: RX 1 byte(s): 3F
+I (10180) ble_nus: RX 1 byte(s): 3F
+I (10183) ble_nus: RX 1 byte(s): 3F
+I (10186) ble_nus: RX 1 byte(s): 3F
+I (10189) ble_nus: RX 1 byte(s): 3F
+I (10192) ble_nus: RX 1 byte(s): 3F
+I (10196) ble_nus: RX 1 byte(s): 3F
+I (10199) ble_nus: RX 1 byte(s): 3F
+I (10202) ble_nus: RX 1 byte(s): 3F
+I (10205) ble_nus: RX 1 byte(s): 3F
+I (10208) ble_nus: RX 1 byte(s): 3F
+I (10212) ble_nus: RX 1 byte(s): 3F
+I (10215) ble_nus: RX 1 byte(s): 3F
+I (10218) ble_nus: RX 1 byte(s): 3F
+I (10243) ble_nus: RX 1 byte(s): 3F
+I (10244) ble_nus: RX 1 byte(s): 3F
+I (10245) ble_nus: RX 1 byte(s): 3F
+I (10246) ble_nus: RX 1 byte(s): 3F
+I (10246) ble_nus: RX 1 byte(s): 3F
+I (10248) ble_nus: RX 1 byte(s): 3F
+I (10251) ble_nus: RX 1 byte(s): 3F
+I (10255) ble_nus: RX 1 byte(s): 3F
+I (10258) ble_nus: RX 1 byte(s): 3F
+I (10261) ble_nus: RX 1 byte(s): 3F
+I (10264) ble_nus: RX 1 byte(s): 3F
+I (10267) ble_nus: RX 1 byte(s): 3F
+I (10271) ble_nus: RX 1 byte(s): 3F
+I (10274) ble_nus: RX 1 byte(s): 3F
+I (10277) ble_nus: RX 1 byte(s): 3F
+I (10280) ble_nus: RX 1 byte(s): 3F
+I (10283) ble_nus: RX 1 byte(s): 3F
+I (10287) ble_nus: RX 1 byte(s): 3F
+I (10290) ble_nus: RX 1 byte(s): 3F
+I (10293) ble_nus: RX 1 byte(s): 3F
+I (10296) ble_nus: RX 1 byte(s): 3F
+I (10300) ble_nus: RX 1 byte(s): 3F
+I (10303) ble_nus: RX 1 byte(s): 3F
+I (10306) ble_nus: RX 1 byte(s): 3F
+I (10340) ble_nus: RX 1 byte(s): 3F
+I (10342) ble_nus: RX 1 byte(s): 3F
+I (10342) ble_nus: RX 1 byte(s): 3F
+I (10343) ble_nus: RX 1 byte(s): 3F
+I (10344) ble_nus: RX 1 byte(s): 3F
+I (10346) ble_nus: RX 1 byte(s): 3F
+I (10349) ble_nus: RX 1 byte(s): 3F
+I (10352) ble_nus: RX 1 byte(s): 3F
+I (10355) ble_nus: RX 1 byte(s): 3F
+I (10398) oc_ctrl: state -> OFF out=released (gen 15)
+I (10401) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (10925) ble_nus: RX 1 byte(s): 50
+I (10926) oc_ctrl: state -> PULSE out=asserted (gen 16)
+I (10927) ble_nus: RX 1 byte(s): 3F
+I (10927) ble_nus: RX 1 byte(s): 3F
+I (10929) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (10935) ble_nus: RX 1 byte(s): 3F
+I (10938) ble_nus: RX 1 byte(s): 3F
+I (10941) ble_nus: RX 1 byte(s): 3F
+I (10944) ble_nus: RX 1 byte(s): 3F
+I (10948) ble_nus: RX 1 byte(s): 3F
+I (10951) ble_nus: RX 1 byte(s): 3F
+I (10954) ble_nus: RX 1 byte(s): 3F
+I (10957) ble_nus: RX 1 byte(s): 3F
+I (10960) ble_nus: RX 1 byte(s): 3F
+I (10964) ble_nus: RX 1 byte(s): 3F
+I (10967) ble_nus: RX 1 byte(s): 3F
+I (10970) ble_nus: RX 1 byte(s): 3F
+I (10973) ble_nus: RX 1 byte(s): 3F
+I (10977) ble_nus: RX 1 byte(s): 3F
+I (10980) ble_nus: RX 1 byte(s): 3F
+I (10983) ble_nus: RX 1 byte(s): 3F
+I (10986) ble_nus: RX 1 byte(s): 3F
+I (10989) ble_nus: RX 1 byte(s): 3F
+I (10992) ble_nus: RX 1 byte(s): 3F
+I (10996) ble_nus: RX 1 byte(s): 3F
+I (10999) ble_nus: RX 1 byte(s): 3F
+I (11002) ble_nus: RX 1 byte(s): 3F
+I (11005) ble_nus: RX 1 byte(s): 3F
+I (11009) ble_nus: RX 1 byte(s): 3F
+I (11012) ble_nus: RX 1 byte(s): 3F
+I (11015) ble_nus: RX 1 byte(s): 3F
+I (11018) ble_nus: RX 1 byte(s): 3F
+I (11021) ble_nus: RX 1 byte(s): 3F
+I (11025) ble_nus: RX 1 byte(s): 3F
+I (11028) ble_nus: RX 1 byte(s): 3F
+I (11031) ble_nus: RX 1 byte(s): 3F
+I (11034) ble_nus: RX 1 byte(s): 3F
+I (11037) ble_nus: RX 1 byte(s): 3F
+I (11041) ble_nus: RX 1 byte(s): 3F
+I (11044) ble_nus: RX 1 byte(s): 3F
+I (11072) ble_nus: RX 1 byte(s): 3F
+I (11073) ble_nus: RX 1 byte(s): 3F
+I (11073) ble_nus: RX 1 byte(s): 3F
+I (11121) ble_nus: RX 1 byte(s): 3F
+I (11122) ble_nus: RX 1 byte(s): 3F
+I (11123) ble_nus: RX 1 byte(s): 3F
+I (11123) ble_nus: RX 1 byte(s): 3F
+I (11124) ble_nus: RX 1 byte(s): 3F
+I (11126) ble_nus: RX 1 byte(s): 3F
+I (11130) ble_nus: RX 1 byte(s): 3F
+I (11133) ble_nus: RX 1 byte(s): 3F
+I (11136) ble_nus: RX 1 byte(s): 3F
+I (11139) ble_nus: RX 1 byte(s): 3F
+I (11142) ble_nus: RX 1 byte(s): 3F
+I (11145) ble_nus: RX 1 byte(s): 3F
+I (11149) ble_nus: RX 1 byte(s): 3F
+I (11152) ble_nus: RX 1 byte(s): 3F
+I (11155) ble_nus: RX 1 byte(s): 3F
+I (11158) ble_nus: RX 1 byte(s): 3F
+I (11161) ble_nus: RX 1 byte(s): 3F
+I (11165) ble_nus: RX 1 byte(s): 3F
+I (11168) ble_nus: RX 1 byte(s): 3F
+I (11171) ble_nus: RX 1 byte(s): 3F
+I (11227) oc_ctrl: state -> OFF out=released (gen 17)
+I (11230) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (11705) ble_nus: RX 1 byte(s): 50
+I (11706) oc_ctrl: state -> PULSE out=asserted (gen 18)
+I (11707) ble_nus: RX 1 byte(s): 3F
+I (11708) ble_nus: RX 1 byte(s): 3F
+I (11709) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (11715) ble_nus: RX 1 byte(s): 3F
+I (11718) ble_nus: RX 1 byte(s): 3F
+I (11754) ble_nus: RX 1 byte(s): 3F
+I (11755) ble_nus: RX 1 byte(s): 3F
+I (11756) ble_nus: RX 1 byte(s): 3F
+I (11803) ble_nus: RX 1 byte(s): 3F
+I (11804) ble_nus: RX 1 byte(s): 3F
+I (11805) ble_nus: RX 1 byte(s): 3F
+I (11806) ble_nus: RX 1 byte(s): 3F
+I (11807) ble_nus: RX 1 byte(s): 3F
+I (11809) ble_nus: RX 1 byte(s): 3F
+I (11812) ble_nus: RX 1 byte(s): 3F
+I (11815) ble_nus: RX 1 byte(s): 3F
+I (11818) ble_nus: RX 1 byte(s): 3F
+I (11821) ble_nus: RX 1 byte(s): 3F
+I (11825) ble_nus: RX 1 byte(s): 3F
+I (11828) ble_nus: RX 1 byte(s): 3F
+I (11831) ble_nus: RX 1 byte(s): 3F
+I (11834) ble_nus: RX 1 byte(s): 3F
+I (11837) ble_nus: RX 1 byte(s): 3F
+I (11841) ble_nus: RX 1 byte(s): 3F
+I (11844) ble_nus: RX 1 byte(s): 3F
+I (11847) ble_nus: RX 1 byte(s): 3F
+I (11850) ble_nus: RX 1 byte(s): 3F
+I (11854) ble_nus: RX 1 byte(s): 3F
+I (11857) ble_nus: RX 1 byte(s): 3F
+I (11860) ble_nus: RX 1 byte(s): 3F
+I (11863) ble_nus: RX 1 byte(s): 3F
+I (11866) ble_nus: RX 1 byte(s): 3F
+I (11870) ble_nus: RX 1 byte(s): 3F
+I (11873) ble_nus: RX 1 byte(s): 3F
+I (11900) ble_nus: RX 1 byte(s): 3F
+I (11902) ble_nus: RX 1 byte(s): 3F
+I (11902) ble_nus: RX 1 byte(s): 3F
+I (11903) ble_nus: RX 1 byte(s): 3F
+I (11904) ble_nus: RX 1 byte(s): 3F
+I (11906) ble_nus: RX 1 byte(s): 3F
+I (11909) ble_nus: RX 1 byte(s): 3F
+I (11912) ble_nus: RX 1 byte(s): 3F
+I (11915) ble_nus: RX 1 byte(s): 3F
+I (11919) ble_nus: RX 1 byte(s): 3F
+I (11922) ble_nus: RX 1 byte(s): 3F
+I (11925) ble_nus: RX 1 byte(s): 3F
+I (11928) ble_nus: RX 1 byte(s): 3F
+I (11931) ble_nus: RX 1 byte(s): 3F
+I (11935) ble_nus: RX 1 byte(s): 3F
+I (11938) ble_nus: RX 1 byte(s): 3F
+I (11941) ble_nus: RX 1 byte(s): 3F
+I (11944) ble_nus: RX 1 byte(s): 3F
+I (11947) ble_nus: RX 1 byte(s): 3F
+I (11951) ble_nus: RX 1 byte(s): 3F
+I (11954) ble_nus: RX 1 byte(s): 3F
+I (11957) ble_nus: RX 1 byte(s): 3F
+I (11960) ble_nus: RX 1 byte(s): 3F
+I (11963) ble_nus: RX 1 byte(s): 3F
+I (11967) ble_nus: RX 1 byte(s): 3F
+I (11970) ble_nus: RX 1 byte(s): 3F
+I (11973) ble_nus: RX 1 byte(s): 3F
+I (12007) oc_ctrl: state -> OFF out=released (gen 19)
+I (12010) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (12534) ble_nus: RX 1 byte(s): 50
+I (12535) oc_ctrl: state -> PULSE out=asserted (gen 20)
+I (12536) ble_nus: RX 1 byte(s): 3F
+I (12536) ble_nus: RX 1 byte(s): 3F
+I (12538) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (12544) ble_nus: RX 1 byte(s): 3F
+I (12547) ble_nus: RX 1 byte(s): 3F
+I (12550) ble_nus: RX 1 byte(s): 3F
+I (12553) ble_nus: RX 1 byte(s): 3F
+I (12556) ble_nus: RX 1 byte(s): 3F
+I (12559) ble_nus: RX 1 byte(s): 3F
+I (12563) ble_nus: RX 1 byte(s): 3F
+I (12566) ble_nus: RX 1 byte(s): 3F
+I (12569) ble_nus: RX 1 byte(s): 3F
+I (12572) ble_nus: RX 1 byte(s): 3F
+I (12576) ble_nus: RX 1 byte(s): 3F
+I (12579) ble_nus: RX 1 byte(s): 3F
+I (12582) ble_nus: RX 1 byte(s): 3F
+I (12585) ble_nus: RX 1 byte(s): 3F
+I (12588) ble_nus: RX 1 byte(s): 3F
+I (12592) ble_nus: RX 1 byte(s): 3F
+I (12595) ble_nus: RX 1 byte(s): 3F
+I (12598) ble_nus: RX 1 byte(s): 3F
+I (12601) ble_nus: RX 1 byte(s): 3F
+I (12605) ble_nus: RX 1 byte(s): 3F
+I (12608) ble_nus: RX 1 byte(s): 3F
+I (12611) ble_nus: RX 1 byte(s): 3F
+I (12614) ble_nus: RX 1 byte(s): 3F
+I (12617) ble_nus: RX 1 byte(s): 3F
+I (12621) ble_nus: RX 1 byte(s): 3F
+I (12632) ble_nus: RX 1 byte(s): 3F
+I (12633) ble_nus: RX 1 byte(s): 3F
+I (12634) ble_nus: RX 1 byte(s): 3F
+I (12634) ble_nus: RX 1 byte(s): 3F
+I (12637) ble_nus: RX 1 byte(s): 3F
+I (12640) ble_nus: RX 1 byte(s): 3F
+I (12643) ble_nus: RX 1 byte(s): 3F
+I (12646) ble_nus: RX 1 byte(s): 3F
+I (12649) ble_nus: RX 1 byte(s): 3F
+I (12653) ble_nus: RX 1 byte(s): 3F
+I (12656) ble_nus: RX 1 byte(s): 3F
+I (12659) ble_nus: RX 1 byte(s): 3F
+I (12662) ble_nus: RX 1 byte(s): 3F
+I (12666) ble_nus: RX 1 byte(s): 3F
+I (12669) ble_nus: RX 1 byte(s): 3F
+I (12672) ble_nus: RX 1 byte(s): 3F
+I (12675) ble_nus: RX 1 byte(s): 3F
+I (12678) ble_nus: RX 1 byte(s): 3F
+I (12682) ble_nus: RX 1 byte(s): 3F
+I (12685) ble_nus: RX 1 byte(s): 3F
+I (12688) ble_nus: RX 1 byte(s): 3F
+I (12691) ble_nus: RX 1 byte(s): 3F
+I (12694) ble_nus: RX 1 byte(s): 3F
+I (12698) ble_nus: RX 1 byte(s): 3F
+I (12729) ble_nus: RX 1 byte(s): 3F
+I (12730) ble_nus: RX 1 byte(s): 3F
+I (12731) ble_nus: RX 1 byte(s): 3F
+I (12732) ble_nus: RX 1 byte(s): 3F
+I (12732) ble_nus: RX 1 byte(s): 3F
+I (12778) ble_nus: RX 1 byte(s): 3F
+I (12779) ble_nus: RX 1 byte(s): 3F
+I (12780) ble_nus: RX 1 byte(s): 3F
+I (12827) ble_nus: RX 1 byte(s): 3F
+I (12836) oc_ctrl: state -> OFF out=released (gen 21)
+I (12839) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (13314) ble_nus: RX 1 byte(s): 50
+I (13315) oc_ctrl: state -> PULSE out=asserted (gen 22)
+I (13315) ble_nus: RX 1 byte(s): 3F
+I (13316) ble_nus: RX 1 byte(s): 3F
+I (13318) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (13324) ble_nus: RX 1 byte(s): 3F
+I (13327) ble_nus: RX 1 byte(s): 3F
+I (13330) ble_nus: RX 1 byte(s): 3F
+I (13333) ble_nus: RX 1 byte(s): 3F
+I (13336) ble_nus: RX 1 byte(s): 3F
+I (13339) ble_nus: RX 1 byte(s): 3F
+I (13343) ble_nus: RX 1 byte(s): 3F
+I (13346) ble_nus: RX 1 byte(s): 3F
+I (13349) ble_nus: RX 1 byte(s): 3F
+I (13352) ble_nus: RX 1 byte(s): 3F
+I (13356) ble_nus: RX 1 byte(s): 3F
+I (13359) ble_nus: RX 1 byte(s): 3F
+I (13362) ble_nus: RX 1 byte(s): 3F
+I (13365) ble_nus: RX 1 byte(s): 3F
+I (13369) ble_nus: RX 1 byte(s): 3F
+I (13372) ble_nus: RX 1 byte(s): 3F
+I (13375) ble_nus: RX 1 byte(s): 3F
+I (13378) ble_nus: RX 1 byte(s): 3F
+I (13381) ble_nus: RX 1 byte(s): 3F
+I (13385) ble_nus: RX 1 byte(s): 3F
+I (13388) ble_nus: RX 1 byte(s): 3F
+I (13391) ble_nus: RX 1 byte(s): 3F
+I (13394) ble_nus: RX 1 byte(s): 3F
+I (13397) ble_nus: RX 1 byte(s): 3F
+I (13400) ble_nus: RX 1 byte(s): 3F
+I (13404) ble_nus: RX 1 byte(s): 3F
+I (13407) ble_nus: RX 1 byte(s): 3F
+I (13410) ble_nus: RX 1 byte(s): 3F
+I (13413) ble_nus: RX 1 byte(s): 3F
+I (13417) ble_nus: RX 1 byte(s): 3F
+I (13420) ble_nus: RX 1 byte(s): 3F
+I (13423) ble_nus: RX 1 byte(s): 3F
+I (13426) ble_nus: RX 1 byte(s): 3F
+I (13429) ble_nus: RX 1 byte(s): 3F
+I (13433) ble_nus: RX 1 byte(s): 3F
+I (13436) ble_nus: RX 1 byte(s): 3F
+I (13439) ble_nus: RX 1 byte(s): 3F
+I (13442) ble_nus: RX 1 byte(s): 3F
+I (13445) ble_nus: RX 1 byte(s): 3F
+I (13449) ble_nus: RX 1 byte(s): 3F
+I (13452) ble_nus: RX 1 byte(s): 3F
+I (13455) ble_nus: RX 1 byte(s): 3F
+I (13458) ble_nus: RX 1 byte(s): 3F
+I (13462) ble_nus: RX 1 byte(s): 3F
+I (13465) ble_nus: RX 1 byte(s): 3F
+I (13468) ble_nus: RX 1 byte(s): 3F
+I (13471) ble_nus: RX 1 byte(s): 3F
+I (13474) ble_nus: RX 1 byte(s): 3F
+I (13509) ble_nus: RX 1 byte(s): 3F
+I (13510) ble_nus: RX 1 byte(s): 3F
+I (13511) ble_nus: RX 1 byte(s): 3F
+I (13512) ble_nus: RX 1 byte(s): 3F
+I (13513) ble_nus: RX 1 byte(s): 3F
+I (13515) ble_nus: RX 1 byte(s): 3F
+I (13518) ble_nus: RX 1 byte(s): 3F
+I (13521) ble_nus: RX 1 byte(s): 3F
+I (13524) ble_nus: RX 1 byte(s): 3F
+I (13527) ble_nus: RX 1 byte(s): 3F
+I (13616) oc_ctrl: state -> OFF out=released (gen 23)
+I (13619) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (14143) ble_nus: RX 1 byte(s): 50
+I (14143) oc_ctrl: state -> PULSE out=asserted (gen 24)
+I (14144) ble_nus: RX 1 byte(s): 3F
+I (14145) ble_nus: RX 1 byte(s): 3F
+I (14147) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (14152) ble_nus: RX 1 byte(s): 3F
+I (14156) ble_nus: RX 1 byte(s): 3F
+I (14159) ble_nus: RX 1 byte(s): 3F
+I (14162) ble_nus: RX 1 byte(s): 3F
+I (14165) ble_nus: RX 1 byte(s): 3F
+I (14168) ble_nus: RX 1 byte(s): 3F
+I (14171) ble_nus: RX 1 byte(s): 3F
+I (14175) ble_nus: RX 1 byte(s): 3F
+I (14178) ble_nus: RX 1 byte(s): 3F
+I (14181) ble_nus: RX 1 byte(s): 3F
+I (14184) ble_nus: RX 1 byte(s): 3F
+I (14188) ble_nus: RX 1 byte(s): 3F
+I (14191) ble_nus: RX 1 byte(s): 3F
+I (14194) ble_nus: RX 1 byte(s): 3F
+I (14197) ble_nus: RX 1 byte(s): 3F
+I (14200) ble_nus: RX 1 byte(s): 3F
+I (14204) ble_nus: RX 1 byte(s): 3F
+I (14207) ble_nus: RX 1 byte(s): 3F
+I (14210) ble_nus: RX 1 byte(s): 3F
+I (14213) ble_nus: RX 1 byte(s): 3F
+I (14216) ble_nus: RX 1 byte(s): 3F
+I (14220) ble_nus: RX 1 byte(s): 3F
+I (14223) ble_nus: RX 1 byte(s): 3F
+I (14226) ble_nus: RX 1 byte(s): 3F
+I (14229) ble_nus: RX 1 byte(s): 3F
+I (14240) ble_nus: RX 1 byte(s): 3F
+I (14241) ble_nus: RX 1 byte(s): 3F
+I (14289) ble_nus: RX 1 byte(s): 3F
+I (14291) ble_nus: RX 1 byte(s): 3F
+I (14291) ble_nus: RX 1 byte(s): 3F
+I (14292) ble_nus: RX 1 byte(s): 3F
+I (14293) ble_nus: RX 1 byte(s): 3F
+I (14295) ble_nus: RX 1 byte(s): 3F
+I (14298) ble_nus: RX 1 byte(s): 3F
+I (14302) ble_nus: RX 1 byte(s): 3F
+I (14305) ble_nus: RX 1 byte(s): 3F
+I (14308) ble_nus: RX 1 byte(s): 3F
+I (14311) ble_nus: RX 1 byte(s): 3F
+I (14314) ble_nus: RX 1 byte(s): 3F
+I (14317) ble_nus: RX 1 byte(s): 3F
+I (14321) ble_nus: RX 1 byte(s): 3F
+I (14324) ble_nus: RX 1 byte(s): 3F
+I (14327) ble_nus: RX 1 byte(s): 3F
+I (14330) ble_nus: RX 1 byte(s): 3F
+I (14333) ble_nus: RX 1 byte(s): 3F
+I (14337) ble_nus: RX 1 byte(s): 3F
+I (14340) ble_nus: RX 1 byte(s): 3F
+I (14343) ble_nus: RX 1 byte(s): 3F
+I (14346) ble_nus: RX 1 byte(s): 3F
+I (14349) ble_nus: RX 1 byte(s): 3F
+I (14353) ble_nus: RX 1 byte(s): 3F
+I (14356) ble_nus: RX 1 byte(s): 3F
+I (14359) ble_nus: RX 1 byte(s): 3F
+I (14362) ble_nus: RX 1 byte(s): 3F
+I (14366) ble_nus: RX 1 byte(s): 3F
+I (14369) ble_nus: RX 1 byte(s): 3F
+I (14372) ble_nus: RX 1 byte(s): 3F
+I (14375) ble_nus: RX 1 byte(s): 3F
+I (14444) oc_ctrl: state -> OFF out=released (gen 25)
+I (14447) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (14923) ble_nus: RX 1 byte(s): 50
+I (14923) oc_ctrl: state -> PULSE out=asserted (gen 26)
+I (14924) ble_nus: RX 1 byte(s): 3F
+I (14925) ble_nus: RX 1 byte(s): 3F
+I (14927) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (14932) ble_nus: RX 1 byte(s): 3F
+I (14936) ble_nus: RX 1 byte(s): 3F
+I (14939) ble_nus: RX 1 byte(s): 3F
+I (14942) ble_nus: RX 1 byte(s): 3F
+I (14945) ble_nus: RX 1 byte(s): 3F
+I (14948) ble_nus: RX 1 byte(s): 3F
+I (14951) ble_nus: RX 1 byte(s): 3F
+I (14955) ble_nus: RX 1 byte(s): 3F
+I (14958) ble_nus: RX 1 byte(s): 3F
+I (14961) ble_nus: RX 1 byte(s): 3F
+I (14964) ble_nus: RX 1 byte(s): 3F
+I (14968) ble_nus: RX 1 byte(s): 3F
+I (14971) ble_nus: RX 1 byte(s): 3F
+I (14974) ble_nus: RX 1 byte(s): 3F
+I (14977) ble_nus: RX 1 byte(s): 3F
+I (14981) ble_nus: RX 1 byte(s): 3F
+I (14984) ble_nus: RX 1 byte(s): 3F
+I (14987) ble_nus: RX 1 byte(s): 3F
+I (14990) ble_nus: RX 1 byte(s): 3F
+I (14993) ble_nus: RX 1 byte(s): 3F
+I (14996) ble_nus: RX 1 byte(s): 3F
+I (15000) ble_nus: RX 1 byte(s): 3F
+I (15003) ble_nus: RX 1 byte(s): 3F
+I (15006) ble_nus: RX 1 byte(s): 3F
+I (15009) ble_nus: RX 1 byte(s): 3F
+I (15013) ble_nus: RX 1 byte(s): 3F
+I (15016) ble_nus: RX 1 byte(s): 3F
+I (15019) ble_nus: RX 1 byte(s): 3F
+I (15022) ble_nus: RX 1 byte(s): 3F
+I (15025) ble_nus: RX 1 byte(s): 3F
+I (15029) ble_nus: RX 1 byte(s): 3F
+I (15032) ble_nus: RX 1 byte(s): 3F
+I (15035) ble_nus: RX 1 byte(s): 3F
+I (15038) ble_nus: RX 1 byte(s): 3F
+I (15041) ble_nus: RX 1 byte(s): 3F
+I (15045) ble_nus: RX 1 byte(s): 3F
+I (15048) ble_nus: RX 1 byte(s): 3F
+I (15051) ble_nus: RX 1 byte(s): 3F
+I (15054) ble_nus: RX 1 byte(s): 3F
+I (15057) ble_nus: RX 1 byte(s): 3F
+I (15061) ble_nus: RX 1 byte(s): 3F
+I (15064) ble_nus: RX 1 byte(s): 3F
+I (15067) ble_nus: RX 1 byte(s): 3F
+I (15070) ble_nus: RX 1 byte(s): 3F
+I (15074) ble_nus: RX 1 byte(s): 3F
+I (15077) ble_nus: RX 1 byte(s): 3F
+I (15080) ble_nus: RX 1 byte(s): 3F
+I (15083) ble_nus: RX 1 byte(s): 3F
+I (15086) ble_nus: RX 1 byte(s): 3F
+I (15090) ble_nus: RX 1 byte(s): 3F
+I (15118) ble_nus: RX 1 byte(s): 3F
+I (15119) ble_nus: RX 1 byte(s): 3F
+I (15120) ble_nus: RX 1 byte(s): 3F
+I (15121) ble_nus: RX 1 byte(s): 3F
+I (15121) ble_nus: RX 1 byte(s): 3F
+I (15123) ble_nus: RX 1 byte(s): 3F
+I (15127) ble_nus: RX 1 byte(s): 3F
+I (15130) ble_nus: RX 1 byte(s): 3F
+I (15224) oc_ctrl: state -> OFF out=released (gen 27)
+I (15227) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (15752) ble_nus: RX 1 byte(s): 50
+I (15752) oc_ctrl: state -> PULSE out=asserted (gen 28)
+I (15753) ble_nus: RX 1 byte(s): 3F
+I (15754) ble_nus: RX 1 byte(s): 3F
+I (15756) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (15761) ble_nus: RX 1 byte(s): 3F
+I (15764) ble_nus: RX 1 byte(s): 3F
+I (15768) ble_nus: RX 1 byte(s): 3F
+I (15771) ble_nus: RX 1 byte(s): 3F
+I (15774) ble_nus: RX 1 byte(s): 3F
+I (15777) ble_nus: RX 1 byte(s): 3F
+I (15780) ble_nus: RX 1 byte(s): 3F
+I (15783) ble_nus: RX 1 byte(s): 3F
+I (15787) ble_nus: RX 1 byte(s): 3F
+I (15790) ble_nus: RX 1 byte(s): 3F
+I (15793) ble_nus: RX 1 byte(s): 3F
+I (15796) ble_nus: RX 1 byte(s): 3F
+I (15800) ble_nus: RX 1 byte(s): 3F
+I (15803) ble_nus: RX 1 byte(s): 3F
+I (15806) ble_nus: RX 1 byte(s): 3F
+I (15809) ble_nus: RX 1 byte(s): 3F
+I (15812) ble_nus: RX 1 byte(s): 3F
+I (15816) ble_nus: RX 1 byte(s): 3F
+I (15819) ble_nus: RX 1 byte(s): 3F
+I (15822) ble_nus: RX 1 byte(s): 3F
+I (15825) ble_nus: RX 1 byte(s): 3F
+I (15828) ble_nus: RX 1 byte(s): 3F
+I (15832) ble_nus: RX 1 byte(s): 3F
+I (15835) ble_nus: RX 1 byte(s): 3F
+I (15838) ble_nus: RX 1 byte(s): 3F
+I (15841) ble_nus: RX 1 byte(s): 3F
+I (15845) ble_nus: RX 1 byte(s): 3F
+I (15848) ble_nus: RX 1 byte(s): 3F
+I (15851) ble_nus: RX 1 byte(s): 3F
+I (15854) ble_nus: RX 1 byte(s): 3F
+I (15857) ble_nus: RX 1 byte(s): 3F
+I (15861) ble_nus: RX 1 byte(s): 3F
+I (15864) ble_nus: RX 1 byte(s): 3F
+I (15867) ble_nus: RX 1 byte(s): 3F
+I (15870) ble_nus: RX 1 byte(s): 3F
+I (15873) ble_nus: RX 1 byte(s): 3F
+I (15877) ble_nus: RX 1 byte(s): 3F
+I (15898) ble_nus: RX 1 byte(s): 3F
+I (15899) ble_nus: RX 1 byte(s): 3F
+I (15900) ble_nus: RX 1 byte(s): 3F
+I (15947) ble_nus: RX 1 byte(s): 3F
+I (15948) ble_nus: RX 1 byte(s): 3F
+I (15949) ble_nus: RX 1 byte(s): 3F
+I (15950) ble_nus: RX 1 byte(s): 3F
+I (15951) ble_nus: RX 1 byte(s): 3F
+I (15953) ble_nus: RX 1 byte(s): 3F
+I (15956) ble_nus: RX 1 byte(s): 3F
+I (15959) ble_nus: RX 1 byte(s): 3F
+I (15962) ble_nus: RX 1 byte(s): 3F
+I (15965) ble_nus: RX 1 byte(s): 3F
+I (15968) ble_nus: RX 1 byte(s): 3F
+I (15972) ble_nus: RX 1 byte(s): 3F
+I (15975) ble_nus: RX 1 byte(s): 3F
+I (15978) ble_nus: RX 1 byte(s): 3F
+I (15981) ble_nus: RX 1 byte(s): 3F
+I (15985) ble_nus: RX 1 byte(s): 3F
+I (15988) ble_nus: RX 1 byte(s): 3F
+I (15991) ble_nus: RX 1 byte(s): 3F
+I (16053) oc_ctrl: state -> OFF out=released (gen 29)
+I (16056) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (16580) ble_nus: RX 1 byte(s): 50
+I (16581) oc_ctrl: state -> PULSE out=asserted (gen 30)
+I (16582) ble_nus: RX 1 byte(s): 3F
+I (16582) ble_nus: RX 1 byte(s): 3F
+I (16584) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (16590) ble_nus: RX 1 byte(s): 3F
+I (16593) ble_nus: RX 1 byte(s): 3F
+I (16629) ble_nus: RX 1 byte(s): 3F
+I (16630) ble_nus: RX 1 byte(s): 3F
+I (16631) ble_nus: RX 1 byte(s): 3F
+I (16632) ble_nus: RX 1 byte(s): 3F
+I (16633) ble_nus: RX 1 byte(s): 3F
+I (16635) ble_nus: RX 1 byte(s): 3F
+I (16638) ble_nus: RX 1 byte(s): 3F
+I (16641) ble_nus: RX 1 byte(s): 3F
+I (16644) ble_nus: RX 1 byte(s): 3F
+I (16647) ble_nus: RX 1 byte(s): 3F
+I (16651) ble_nus: RX 1 byte(s): 3F
+I (16654) ble_nus: RX 1 byte(s): 3F
+I (16657) ble_nus: RX 1 byte(s): 3F
+I (16660) ble_nus: RX 1 byte(s): 3F
+I (16663) ble_nus: RX 1 byte(s): 3F
+I (16667) ble_nus: RX 1 byte(s): 3F
+I (16670) ble_nus: RX 1 byte(s): 3F
+I (16673) ble_nus: RX 1 byte(s): 3F
+I (16676) ble_nus: RX 1 byte(s): 3F
+I (16680) ble_nus: RX 1 byte(s): 3F
+I (16683) ble_nus: RX 1 byte(s): 3F
+I (16686) ble_nus: RX 1 byte(s): 3F
+I (16689) ble_nus: RX 1 byte(s): 3F
+I (16692) ble_nus: RX 1 byte(s): 3F
+I (16696) ble_nus: RX 1 byte(s): 3F
+I (16699) ble_nus: RX 1 byte(s): 3F
+I (16702) ble_nus: RX 1 byte(s): 3F
+I (16705) ble_nus: RX 1 byte(s): 3F
+I (16708) ble_nus: RX 1 byte(s): 3F
+I (16712) ble_nus: RX 1 byte(s): 3F
+I (16715) ble_nus: RX 1 byte(s): 3F
+I (16718) ble_nus: RX 1 byte(s): 3F
+I (16721) ble_nus: RX 1 byte(s): 3F
+I (16724) ble_nus: RX 1 byte(s): 3F
+I (16728) ble_nus: RX 1 byte(s): 3F
+I (16731) ble_nus: RX 1 byte(s): 3F
+I (16734) ble_nus: RX 1 byte(s): 3F
+I (16737) ble_nus: RX 1 byte(s): 3F
+I (16740) ble_nus: RX 1 byte(s): 3F
+I (16744) ble_nus: RX 1 byte(s): 3F
+I (16747) ble_nus: RX 1 byte(s): 3F
+I (16750) ble_nus: RX 1 byte(s): 3F
+I (16753) ble_nus: RX 1 byte(s): 3F
+I (16757) ble_nus: RX 1 byte(s): 3F
+I (16760) ble_nus: RX 1 byte(s): 3F
+I (16763) ble_nus: RX 1 byte(s): 3F
+I (16766) ble_nus: RX 1 byte(s): 3F
+I (16769) ble_nus: RX 1 byte(s): 3F
+I (16773) ble_nus: RX 1 byte(s): 3F
+I (16776) ble_nus: RX 1 byte(s): 3F
+I (16779) ble_nus: RX 1 byte(s): 3F
+I (16782) ble_nus: RX 1 byte(s): 3F
+I (16785) ble_nus: RX 1 byte(s): 3F
+I (16789) ble_nus: RX 1 byte(s): 3F
+I (16792) ble_nus: RX 1 byte(s): 3F
+I (16795) ble_nus: RX 1 byte(s): 3F
+I (16882) oc_ctrl: state -> OFF out=released (gen 31)
+I (16885) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (17361) ble_nus: RX 1 byte(s): 50
+I (17361) oc_ctrl: state -> PULSE out=asserted (gen 32)
+I (17362) ble_nus: RX 1 byte(s): 3F
+I (17363) ble_nus: RX 1 byte(s): 3F
+I (17364) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (17370) ble_nus: RX 1 byte(s): 3F
+I (17373) ble_nus: RX 1 byte(s): 3F
+I (17376) ble_nus: RX 1 byte(s): 3F
+I (17379) ble_nus: RX 1 byte(s): 3F
+I (17383) ble_nus: RX 1 byte(s): 3F
+I (17386) ble_nus: RX 1 byte(s): 3F
+I (17389) ble_nus: RX 1 byte(s): 3F
+I (17392) ble_nus: RX 1 byte(s): 3F
+I (17395) ble_nus: RX 1 byte(s): 3F
+I (17399) ble_nus: RX 1 byte(s): 3F
+I (17402) ble_nus: RX 1 byte(s): 3F
+I (17405) ble_nus: RX 1 byte(s): 3F
+I (17408) ble_nus: RX 1 byte(s): 3F
+I (17412) ble_nus: RX 1 byte(s): 3F
+I (17415) ble_nus: RX 1 byte(s): 3F
+I (17418) ble_nus: RX 1 byte(s): 3F
+I (17421) ble_nus: RX 1 byte(s): 3F
+I (17424) ble_nus: RX 1 byte(s): 3F
+I (17428) ble_nus: RX 1 byte(s): 3F
+I (17431) ble_nus: RX 1 byte(s): 3F
+I (17434) ble_nus: RX 1 byte(s): 3F
+I (17437) ble_nus: RX 1 byte(s): 3F
+I (17440) ble_nus: RX 1 byte(s): 3F
+I (17444) ble_nus: RX 1 byte(s): 3F
+I (17447) ble_nus: RX 1 byte(s): 3F
+I (17450) ble_nus: RX 1 byte(s): 3F
+I (17453) ble_nus: RX 1 byte(s): 3F
+I (17457) ble_nus: RX 1 byte(s): 3F
+I (17460) ble_nus: RX 1 byte(s): 3F
+I (17463) ble_nus: RX 1 byte(s): 3F
+I (17466) ble_nus: RX 1 byte(s): 3F
+I (17469) ble_nus: RX 1 byte(s): 3F
+I (17473) ble_nus: RX 1 byte(s): 3F
+I (17476) ble_nus: RX 1 byte(s): 3F
+I (17479) ble_nus: RX 1 byte(s): 3F
+I (17482) ble_nus: RX 1 byte(s): 3F
+I (17485) ble_nus: RX 1 byte(s): 3F
+I (17489) ble_nus: RX 1 byte(s): 3F
+I (17492) ble_nus: RX 1 byte(s): 3F
+I (17495) ble_nus: RX 1 byte(s): 3F
+I (17498) ble_nus: RX 1 byte(s): 3F
+I (17501) ble_nus: RX 1 byte(s): 3F
+I (17505) ble_nus: RX 1 byte(s): 3F
+I (17508) ble_nus: RX 1 byte(s): 3F
+I (17511) ble_nus: RX 1 byte(s): 3F
+I (17514) ble_nus: RX 1 byte(s): 3F
+I (17517) ble_nus: RX 1 byte(s): 3F
+I (17521) ble_nus: RX 1 byte(s): 3F
+I (17524) ble_nus: RX 1 byte(s): 3F
+I (17527) ble_nus: RX 1 byte(s): 3F
+I (17530) ble_nus: RX 1 byte(s): 3F
+I (17534) ble_nus: RX 1 byte(s): 3F
+I (17537) ble_nus: RX 1 byte(s): 3F
+I (17540) ble_nus: RX 1 byte(s): 3F
+I (17543) ble_nus: RX 1 byte(s): 3F
+I (17546) ble_nus: RX 1 byte(s): 3F
+I (17550) ble_nus: RX 1 byte(s): 3F
+I (17553) ble_nus: RX 1 byte(s): 3F
+I (17662) oc_ctrl: state -> OFF out=released (gen 33)
+I (17665) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (18189) ble_nus: RX 1 byte(s): 50
+I (18190) oc_ctrl: state -> PULSE out=asserted (gen 34)
+I (18191) ble_nus: RX 1 byte(s): 3F
+I (18191) ble_nus: RX 1 byte(s): 3F
+I (18193) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (18199) ble_nus: RX 1 byte(s): 3F
+I (18202) ble_nus: RX 1 byte(s): 3F
+I (18205) ble_nus: RX 1 byte(s): 3F
+I (18208) ble_nus: RX 1 byte(s): 3F
+I (18211) ble_nus: RX 1 byte(s): 3F
+I (18214) ble_nus: RX 1 byte(s): 3F
+I (18218) ble_nus: RX 1 byte(s): 3F
+I (18221) ble_nus: RX 1 byte(s): 3F
+I (18224) ble_nus: RX 1 byte(s): 3F
+I (18227) ble_nus: RX 1 byte(s): 3F
+I (18231) ble_nus: RX 1 byte(s): 3F
+I (18234) ble_nus: RX 1 byte(s): 3F
+I (18237) ble_nus: RX 1 byte(s): 3F
+I (18240) ble_nus: RX 1 byte(s): 3F
+I (18244) ble_nus: RX 1 byte(s): 3F
+I (18247) ble_nus: RX 1 byte(s): 3F
+I (18250) ble_nus: RX 1 byte(s): 3F
+I (18253) ble_nus: RX 1 byte(s): 3F
+I (18256) ble_nus: RX 1 byte(s): 3F
+I (18259) ble_nus: RX 1 byte(s): 3F
+I (18263) ble_nus: RX 1 byte(s): 3F
+I (18266) ble_nus: RX 1 byte(s): 3F
+I (18269) ble_nus: RX 1 byte(s): 3F
+I (18272) ble_nus: RX 1 byte(s): 3F
+I (18276) ble_nus: RX 1 byte(s): 3F
+I (18279) ble_nus: RX 1 byte(s): 3F
+I (18282) ble_nus: RX 1 byte(s): 3F
+I (18285) ble_nus: RX 1 byte(s): 3F
+I (18289) ble_nus: RX 1 byte(s): 3F
+I (18292) ble_nus: RX 1 byte(s): 3F
+I (18295) ble_nus: RX 1 byte(s): 3F
+I (18298) ble_nus: RX 1 byte(s): 3F
+I (18301) ble_nus: RX 1 byte(s): 3F
+I (18304) ble_nus: RX 1 byte(s): 3F
+I (18308) ble_nus: RX 1 byte(s): 3F
+I (18311) ble_nus: RX 1 byte(s): 3F
+I (18335) ble_nus: RX 1 byte(s): 3F
+I (18337) ble_nus: RX 1 byte(s): 3F
+I (18337) ble_nus: RX 1 byte(s): 3F
+I (18384) ble_nus: RX 1 byte(s): 3F
+I (18386) ble_nus: RX 1 byte(s): 3F
+I (18386) ble_nus: RX 1 byte(s): 3F
+I (18387) ble_nus: RX 1 byte(s): 3F
+I (18388) ble_nus: RX 1 byte(s): 3F
+I (18391) ble_nus: RX 1 byte(s): 3F
+I (18394) ble_nus: RX 1 byte(s): 3F
+I (18396) ble_nus: RX 1 byte(s): 3F
+I (18400) ble_nus: RX 1 byte(s): 3F
+I (18403) ble_nus: RX 1 byte(s): 3F
+I (18406) ble_nus: RX 1 byte(s): 3F
+I (18409) ble_nus: RX 1 byte(s): 3F
+I (18412) ble_nus: RX 1 byte(s): 3F
+I (18416) ble_nus: RX 1 byte(s): 3F
+I (18419) ble_nus: RX 1 byte(s): 3F
+I (18422) ble_nus: RX 1 byte(s): 3F
+I (18425) ble_nus: RX 1 byte(s): 3F
+I (18428) ble_nus: RX 1 byte(s): 3F
+I (18432) ble_nus: RX 1 byte(s): 3F
+I (18491) oc_ctrl: state -> OFF out=released (gen 35)
+I (18494) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (18969) ble_nus: RX 1 byte(s): 50
+I (18970) oc_ctrl: state -> PULSE out=asserted (gen 36)
+I (18971) ble_nus: RX 1 byte(s): 3F
+I (18971) ble_nus: RX 1 byte(s): 3F
+I (18973) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (18979) ble_nus: RX 1 byte(s): 3F
+I (18982) ble_nus: RX 1 byte(s): 3F
+I (18985) ble_nus: RX 1 byte(s): 3F
+I (19018) ble_nus: RX 1 byte(s): 3F
+I (19019) ble_nus: RX 1 byte(s): 3F
+I (19020) ble_nus: RX 1 byte(s): 3F
+I (19021) ble_nus: RX 1 byte(s): 3F
+I (19021) ble_nus: RX 1 byte(s): 3F
+I (19023) ble_nus: RX 1 byte(s): 3F
+I (19027) ble_nus: RX 1 byte(s): 3F
+I (19030) ble_nus: RX 1 byte(s): 3F
+I (19033) ble_nus: RX 1 byte(s): 3F
+I (19036) ble_nus: RX 1 byte(s): 3F
+I (19039) ble_nus: RX 1 byte(s): 3F
+I (19042) ble_nus: RX 1 byte(s): 3F
+I (19046) ble_nus: RX 1 byte(s): 3F
+I (19049) ble_nus: RX 1 byte(s): 3F
+I (19052) ble_nus: RX 1 byte(s): 3F
+I (19055) ble_nus: RX 1 byte(s): 3F
+I (19059) ble_nus: RX 1 byte(s): 3F
+I (19062) ble_nus: RX 1 byte(s): 3F
+I (19065) ble_nus: RX 1 byte(s): 3F
+I (19068) ble_nus: RX 1 byte(s): 3F
+I (19071) ble_nus: RX 1 byte(s): 3F
+I (19075) ble_nus: RX 1 byte(s): 3F
+I (19078) ble_nus: RX 1 byte(s): 3F
+I (19081) ble_nus: RX 1 byte(s): 3F
+I (19084) ble_nus: RX 1 byte(s): 3F
+I (19087) ble_nus: RX 1 byte(s): 3F
+I (19164) ble_nus: RX 1 byte(s): 3F
+I (19165) ble_nus: RX 1 byte(s): 3F
+I (19166) ble_nus: RX 1 byte(s): 3F
+I (19167) ble_nus: RX 1 byte(s): 3F
+I (19168) ble_nus: RX 1 byte(s): 3F
+I (19170) ble_nus: RX 1 byte(s): 3F
+I (19173) ble_nus: RX 1 byte(s): 3F
+I (19176) ble_nus: RX 1 byte(s): 3F
+I (19179) ble_nus: RX 1 byte(s): 3F
+I (19182) ble_nus: RX 1 byte(s): 3F
+I (19186) ble_nus: RX 1 byte(s): 3F
+I (19189) ble_nus: RX 1 byte(s): 3F
+I (19192) ble_nus: RX 1 byte(s): 3F
+I (19195) ble_nus: RX 1 byte(s): 3F
+I (19198) ble_nus: RX 1 byte(s): 3F
+I (19202) ble_nus: RX 1 byte(s): 3F
+I (19205) ble_nus: RX 1 byte(s): 3F
+I (19208) ble_nus: RX 1 byte(s): 3F
+I (19211) ble_nus: RX 1 byte(s): 3F
+I (19215) ble_nus: RX 1 byte(s): 3F
+I (19218) ble_nus: RX 1 byte(s): 3F
+I (19221) ble_nus: RX 1 byte(s): 3F
+I (19224) ble_nus: RX 1 byte(s): 3F
+I (19227) ble_nus: RX 1 byte(s): 3F
+I (19231) ble_nus: RX 1 byte(s): 3F
+I (19234) ble_nus: RX 1 byte(s): 3F
+I (19237) ble_nus: RX 1 byte(s): 3F
+I (19240) ble_nus: RX 1 byte(s): 3F
+I (19243) ble_nus: RX 1 byte(s): 3F
+I (19271) oc_ctrl: state -> OFF out=released (gen 37)
+W (19271) ble_nus: reply deferred (buffers busy)
+I (19274) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (19311) ble_nus: deferred reply sent
+I (19798) ble_nus: RX 1 byte(s): 50
+I (19799) oc_ctrl: state -> PULSE out=asserted (gen 38)
+I (19799) ble_nus: RX 1 byte(s): 3F
+I (19800) ble_nus: RX 1 byte(s): 3F
+I (19802) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (19807) ble_nus: RX 1 byte(s): 3F
+I (19811) ble_nus: RX 1 byte(s): 3F
+I (19814) ble_nus: RX 1 byte(s): 3F
+I (19817) ble_nus: RX 1 byte(s): 3F
+I (19820) ble_nus: RX 1 byte(s): 3F
+I (19823) ble_nus: RX 1 byte(s): 3F
+I (19827) ble_nus: RX 1 byte(s): 3F
+I (19830) ble_nus: RX 1 byte(s): 3F
+I (19833) ble_nus: RX 1 byte(s): 3F
+I (19836) ble_nus: RX 1 byte(s): 3F
+I (19839) ble_nus: RX 1 byte(s): 3F
+I (19843) ble_nus: RX 1 byte(s): 3F
+I (19846) ble_nus: RX 1 byte(s): 3F
+I (19849) ble_nus: RX 1 byte(s): 3F
+I (19852) ble_nus: RX 1 byte(s): 3F
+I (19855) ble_nus: RX 1 byte(s): 3F
+I (19859) ble_nus: RX 1 byte(s): 3F
+I (19862) ble_nus: RX 1 byte(s): 3F
+I (19865) ble_nus: RX 1 byte(s): 3F
+I (19868) ble_nus: RX 1 byte(s): 3F
+I (19871) ble_nus: RX 1 byte(s): 3F
+I (19875) ble_nus: RX 1 byte(s): 3F
+I (19878) ble_nus: RX 1 byte(s): 3F
+I (19881) ble_nus: RX 1 byte(s): 3F
+I (19884) ble_nus: RX 1 byte(s): 3F
+I (19895) ble_nus: RX 1 byte(s): 3F
+I (19897) ble_nus: RX 1 byte(s): 3F
+I (19897) ble_nus: RX 1 byte(s): 3F
+I (19898) ble_nus: RX 1 byte(s): 3F
+I (19901) ble_nus: RX 1 byte(s): 3F
+I (19904) ble_nus: RX 1 byte(s): 3F
+I (19907) ble_nus: RX 1 byte(s): 3F
+I (19910) ble_nus: RX 1 byte(s): 3F
+I (19913) ble_nus: RX 1 byte(s): 3F
+I (19916) ble_nus: RX 1 byte(s): 3F
+I (19920) ble_nus: RX 1 byte(s): 3F
+I (19923) ble_nus: RX 1 byte(s): 3F
+I (19926) ble_nus: RX 1 byte(s): 3F
+I (19929) ble_nus: RX 1 byte(s): 3F
+I (19933) ble_nus: RX 1 byte(s): 3F
+I (19936) ble_nus: RX 1 byte(s): 3F
+I (19939) ble_nus: RX 1 byte(s): 3F
+I (19942) ble_nus: RX 1 byte(s): 3F
+I (19946) ble_nus: RX 1 byte(s): 3F
+I (19949) ble_nus: RX 1 byte(s): 3F
+I (19952) ble_nus: RX 1 byte(s): 3F
+I (19955) ble_nus: RX 1 byte(s): 3F
+I (19958) ble_nus: RX 1 byte(s): 3F
+I (19961) ble_nus: RX 1 byte(s): 3F
+I (19965) ble_nus: RX 1 byte(s): 3F
+I (19968) ble_nus: RX 1 byte(s): 3F
+I (19971) ble_nus: RX 1 byte(s): 3F
+I (19974) ble_nus: RX 1 byte(s): 3F
+I (19977) ble_nus: RX 1 byte(s): 3F
+I (19981) ble_nus: RX 1 byte(s): 3F
+I (19984) ble_nus: RX 1 byte(s): 3F
+I (19987) ble_nus: RX 1 byte(s): 3F
+I (19990) ble_nus: RX 1 byte(s): 3F
+I (20099) oc_ctrl: state -> OFF out=released (gen 39)
+I (20102) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (20578) ble_nus: RX 1 byte(s): 50
+I (20579) oc_ctrl: state -> PULSE out=asserted (gen 40)
+I (20579) ble_nus: RX 1 byte(s): 3F
+I (20580) ble_nus: RX 1 byte(s): 3F
+I (20582) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (20587) ble_nus: RX 1 byte(s): 3F
+I (20591) ble_nus: RX 1 byte(s): 3F
+I (20594) ble_nus: RX 1 byte(s): 3F
+I (20597) ble_nus: RX 1 byte(s): 3F
+I (20600) ble_nus: RX 1 byte(s): 3F
+I (20603) ble_nus: RX 1 byte(s): 3F
+I (20607) ble_nus: RX 1 byte(s): 3F
+I (20610) ble_nus: RX 1 byte(s): 3F
+I (20613) ble_nus: RX 1 byte(s): 3F
+I (20616) ble_nus: RX 1 byte(s): 3F
+I (20619) ble_nus: RX 1 byte(s): 3F
+I (20623) ble_nus: RX 1 byte(s): 3F
+I (20626) ble_nus: RX 1 byte(s): 3F
+I (20629) ble_nus: RX 1 byte(s): 3F
+I (20632) ble_nus: RX 1 byte(s): 3F
+I (20635) ble_nus: RX 1 byte(s): 3F
+I (20639) ble_nus: RX 1 byte(s): 3F
+I (20642) ble_nus: RX 1 byte(s): 3F
+I (20645) ble_nus: RX 1 byte(s): 3F
+I (20648) ble_nus: RX 1 byte(s): 3F
+I (20652) ble_nus: RX 1 byte(s): 3F
+I (20655) ble_nus: RX 1 byte(s): 3F
+I (20658) ble_nus: RX 1 byte(s): 3F
+I (20661) ble_nus: RX 1 byte(s): 3F
+I (20664) ble_nus: RX 1 byte(s): 3F
+I (20675) ble_nus: RX 1 byte(s): 3F
+I (20677) ble_nus: RX 1 byte(s): 3F
+I (20677) ble_nus: RX 1 byte(s): 3F
+I (20678) ble_nus: RX 1 byte(s): 3F
+I (20681) ble_nus: RX 1 byte(s): 3F
+I (20684) ble_nus: RX 1 byte(s): 3F
+I (20687) ble_nus: RX 1 byte(s): 3F
+I (20690) ble_nus: RX 1 byte(s): 3F
+I (20693) ble_nus: RX 1 byte(s): 3F
+I (20697) ble_nus: RX 1 byte(s): 3F
+I (20700) ble_nus: RX 1 byte(s): 3F
+I (20703) ble_nus: RX 1 byte(s): 3F
+I (20706) ble_nus: RX 1 byte(s): 3F
+I (20724) ble_nus: RX 1 byte(s): 3F
+I (20725) ble_nus: RX 1 byte(s): 3F
+I (20726) ble_nus: RX 1 byte(s): 3F
+I (20727) ble_nus: RX 1 byte(s): 3F
+I (20773) ble_nus: RX 1 byte(s): 3F
+I (20774) ble_nus: RX 1 byte(s): 3F
+I (20775) ble_nus: RX 1 byte(s): 3F
+I (20822) ble_nus: RX 1 byte(s): 3F
+I (20823) ble_nus: RX 1 byte(s): 3F
+I (20824) ble_nus: RX 1 byte(s): 3F
+I (20825) ble_nus: RX 1 byte(s): 3F
+I (20826) ble_nus: RX 1 byte(s): 3F
+I (20828) ble_nus: RX 1 byte(s): 3F
+I (20831) ble_nus: RX 1 byte(s): 3F
+I (20834) ble_nus: RX 1 byte(s): 3F
+I (20837) ble_nus: RX 1 byte(s): 3F
+I (20840) ble_nus: RX 1 byte(s): 3F
+I (20844) ble_nus: RX 1 byte(s): 3F
+I (20847) ble_nus: RX 1 byte(s): 3F
+I (20850) ble_nus: RX 1 byte(s): 3F
+I (20879) oc_ctrl: state -> OFF out=released (gen 41)
+I (20882) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (21407) ble_nus: RX 1 byte(s): 50
+I (21407) oc_ctrl: state -> PULSE out=asserted (gen 42)
+I (21408) ble_nus: RX 1 byte(s): 3F
+I (21409) ble_nus: RX 1 byte(s): 3F
+I (21411) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (21416) ble_nus: RX 1 byte(s): 3F
+I (21419) ble_nus: RX 1 byte(s): 3F
+I (21455) ble_nus: RX 1 byte(s): 3F
+I (21457) ble_nus: RX 1 byte(s): 3F
+I (21457) ble_nus: RX 1 byte(s): 3F
+I (21504) ble_nus: RX 1 byte(s): 3F
+I (21506) ble_nus: RX 1 byte(s): 3F
+I (21506) ble_nus: RX 1 byte(s): 3F
+I (21553) ble_nus: RX 1 byte(s): 3F
+I (21602) ble_nus: RX 1 byte(s): 3F
+I (21603) ble_nus: RX 1 byte(s): 3F
+I (21604) ble_nus: RX 1 byte(s): 3F
+I (21605) ble_nus: RX 1 byte(s): 3F
+I (21606) ble_nus: RX 1 byte(s): 3F
+I (21608) ble_nus: RX 1 byte(s): 3F
+I (21611) ble_nus: RX 1 byte(s): 3F
+I (21614) ble_nus: RX 1 byte(s): 3F
+I (21617) ble_nus: RX 1 byte(s): 3F
+I (21620) ble_nus: RX 1 byte(s): 3F
+I (21623) ble_nus: RX 1 byte(s): 3F
+I (21627) ble_nus: RX 1 byte(s): 3F
+I (21630) ble_nus: RX 1 byte(s): 3F
+I (21633) ble_nus: RX 1 byte(s): 3F
+I (21636) ble_nus: RX 1 byte(s): 3F
+I (21640) ble_nus: RX 1 byte(s): 3F
+I (21643) ble_nus: RX 1 byte(s): 3F
+I (21646) ble_nus: RX 1 byte(s): 3F
+I (21649) ble_nus: RX 1 byte(s): 3F
+I (21653) ble_nus: RX 1 byte(s): 3F
+I (21656) ble_nus: RX 1 byte(s): 3F
+I (21659) ble_nus: RX 1 byte(s): 3F
+I (21662) ble_nus: RX 1 byte(s): 3F
+I (21665) ble_nus: RX 1 byte(s): 3F
+I (21669) ble_nus: RX 1 byte(s): 3F
+I (21672) ble_nus: RX 1 byte(s): 3F
+I (21675) ble_nus: RX 1 byte(s): 3F
+I (21678) ble_nus: RX 1 byte(s): 3F
+I (21681) ble_nus: RX 1 byte(s): 3F
+I (21684) ble_nus: RX 1 byte(s): 3F
+I (21688) ble_nus: RX 1 byte(s): 3F
+I (21691) ble_nus: RX 1 byte(s): 3F
+I (21694) ble_nus: RX 1 byte(s): 3F
+I (21697) ble_nus: RX 1 byte(s): 3F
+I (21701) ble_nus: RX 1 byte(s): 3F
+I (21704) ble_nus: RX 1 byte(s): 3F
+I (21707) ble_nus: RX 1 byte(s): 3F
+I (21708) oc_ctrl: state -> OFF out=released (gen 43)
+I (21715) ble_nus: RX 1 byte(s): 3F
+I (21718) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (21723) ble_nus: RX 1 byte(s): 3F
+I (21727) ble_nus: RX 1 byte(s): 3F
+I (21730) ble_nus: RX 1 byte(s): 3F
+I (21733) ble_nus: RX 1 byte(s): 3F
+I (21736) ble_nus: RX 1 byte(s): 3F
+I (21739) ble_nus: RX 1 byte(s): 3F
+I (21743) ble_nus: RX 1 byte(s): 3F
+I (21746) ble_nus: RX 1 byte(s): 3F
+I (21749) ble_nus: RX 1 byte(s): 3F
+I (21752) ble_nus: RX 1 byte(s): 3F
+I (21755) ble_nus: RX 1 byte(s): 3F
+I (22187) ble_nus: RX 1 byte(s): 50
+I (22187) oc_ctrl: state -> PULSE out=asserted (gen 44)
+I (22190) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (22236) ble_nus: RX 1 byte(s): 3F
+I (22237) ble_nus: RX 1 byte(s): 3F
+I (22237) ble_nus: RX 1 byte(s): 3F
+I (22238) ble_nus: RX 1 byte(s): 3F
+I (22239) ble_nus: RX 1 byte(s): 3F
+I (22241) ble_nus: RX 1 byte(s): 3F
+I (22244) ble_nus: RX 1 byte(s): 3F
+I (22247) ble_nus: RX 1 byte(s): 3F
+I (22250) ble_nus: RX 1 byte(s): 3F
+I (22254) ble_nus: RX 1 byte(s): 3F
+I (22257) ble_nus: RX 1 byte(s): 3F
+I (22260) ble_nus: RX 1 byte(s): 3F
+I (22263) ble_nus: RX 1 byte(s): 3F
+I (22266) ble_nus: RX 1 byte(s): 3F
+I (22270) ble_nus: RX 1 byte(s): 3F
+I (22273) ble_nus: RX 1 byte(s): 3F
+I (22276) ble_nus: RX 1 byte(s): 3F
+I (22279) ble_nus: RX 1 byte(s): 3F
+I (22282) ble_nus: RX 1 byte(s): 3F
+I (22286) ble_nus: RX 1 byte(s): 3F
+I (22289) ble_nus: RX 1 byte(s): 3F
+I (22292) ble_nus: RX 1 byte(s): 3F
+I (22295) ble_nus: RX 1 byte(s): 3F
+I (22299) ble_nus: RX 1 byte(s): 3F
+I (22302) ble_nus: RX 1 byte(s): 3F
+I (22305) ble_nus: RX 1 byte(s): 3F
+I (22308) ble_nus: RX 1 byte(s): 3F
+I (22333) ble_nus: RX 1 byte(s): 3F
+I (22382) ble_nus: RX 1 byte(s): 3F
+I (22383) ble_nus: RX 1 byte(s): 3F
+I (22384) ble_nus: RX 1 byte(s): 3F
+I (22384) ble_nus: RX 1 byte(s): 3F
+I (22385) ble_nus: RX 1 byte(s): 3F
+I (22388) ble_nus: RX 1 byte(s): 3F
+I (22391) ble_nus: RX 1 byte(s): 3F
+I (22394) ble_nus: RX 1 byte(s): 3F
+I (22397) ble_nus: RX 1 byte(s): 3F
+I (22400) ble_nus: RX 1 byte(s): 3F
+I (22403) ble_nus: RX 1 byte(s): 3F
+I (22407) ble_nus: RX 1 byte(s): 3F
+I (22410) ble_nus: RX 1 byte(s): 3F
+I (22413) ble_nus: RX 1 byte(s): 3F
+I (22416) ble_nus: RX 1 byte(s): 3F
+I (22419) ble_nus: RX 1 byte(s): 3F
+I (22423) ble_nus: RX 1 byte(s): 3F
+I (22426) ble_nus: RX 1 byte(s): 3F
+I (22429) ble_nus: RX 1 byte(s): 3F
+I (22433) ble_nus: RX 1 byte(s): 3F
+I (22436) ble_nus: RX 1 byte(s): 3F
+I (22439) ble_nus: RX 1 byte(s): 3F
+I (22442) ble_nus: RX 1 byte(s): 3F
+I (22445) ble_nus: RX 1 byte(s): 3F
+I (22448) ble_nus: RX 1 byte(s): 3F
+I (22452) ble_nus: RX 1 byte(s): 3F
+I (22455) ble_nus: RX 1 byte(s): 3F
+I (22458) ble_nus: RX 1 byte(s): 3F
+I (22461) ble_nus: RX 1 byte(s): 3F
+I (22464) ble_nus: RX 1 byte(s): 3F
+I (22479) ble_nus: RX 1 byte(s): 3F
+I (22480) ble_nus: RX 1 byte(s): 3F
+I (22488) oc_ctrl: state -> OFF out=released (gen 45)
+I (22491) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (23015) ble_nus: RX 1 byte(s): 50
+I (23016) oc_ctrl: state -> PULSE out=asserted (gen 46)
+I (23019) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (23064) ble_nus: RX 1 byte(s): 3F
+I (23065) ble_nus: RX 1 byte(s): 3F
+I (23066) ble_nus: RX 1 byte(s): 3F
+I (23066) ble_nus: RX 1 byte(s): 3F
+I (23067) ble_nus: RX 1 byte(s): 3F
+I (23070) ble_nus: RX 1 byte(s): 3F
+I (23073) ble_nus: RX 1 byte(s): 3F
+I (23076) ble_nus: RX 1 byte(s): 3F
+I (23079) ble_nus: RX 1 byte(s): 3F
+I (23082) ble_nus: RX 1 byte(s): 3F
+I (23086) ble_nus: RX 1 byte(s): 3F
+I (23089) ble_nus: RX 1 byte(s): 3F
+I (23092) ble_nus: RX 1 byte(s): 3F
+I (23095) ble_nus: RX 1 byte(s): 3F
+I (23098) ble_nus: RX 1 byte(s): 3F
+I (23102) ble_nus: RX 1 byte(s): 3F
+I (23105) ble_nus: RX 1 byte(s): 3F
+I (23108) ble_nus: RX 1 byte(s): 3F
+I (23111) ble_nus: RX 1 byte(s): 3F
+I (23114) ble_nus: RX 1 byte(s): 3F
+I (23118) ble_nus: RX 1 byte(s): 3F
+I (23121) ble_nus: RX 1 byte(s): 3F
+I (23124) ble_nus: RX 1 byte(s): 3F
+I (23127) ble_nus: RX 1 byte(s): 3F
+I (23130) ble_nus: RX 1 byte(s): 3F
+I (23134) ble_nus: RX 1 byte(s): 3F
+I (23163) ble_nus: RX 1 byte(s): 3F
+I (23164) ble_nus: RX 1 byte(s): 3F
+I (23164) ble_nus: RX 1 byte(s): 3F
+I (23211) ble_nus: RX 1 byte(s): 3F
+I (23212) ble_nus: RX 1 byte(s): 3F
+I (23213) ble_nus: RX 1 byte(s): 3F
+I (23214) ble_nus: RX 1 byte(s): 3F
+I (23214) ble_nus: RX 1 byte(s): 3F
+I (23217) ble_nus: RX 1 byte(s): 3F
+I (23220) ble_nus: RX 1 byte(s): 3F
+I (23223) ble_nus: RX 1 byte(s): 3F
+I (23226) ble_nus: RX 1 byte(s): 3F
+I (23229) ble_nus: RX 1 byte(s): 3F
+I (23232) ble_nus: RX 1 byte(s): 3F
+I (23235) ble_nus: RX 1 byte(s): 3F
+I (23239) ble_nus: RX 1 byte(s): 3F
+I (23242) ble_nus: RX 1 byte(s): 3F
+I (23245) ble_nus: RX 1 byte(s): 3F
+I (23248) ble_nus: RX 1 byte(s): 3F
+I (23252) ble_nus: RX 1 byte(s): 3F
+I (23255) ble_nus: RX 1 byte(s): 3F
+I (23258) ble_nus: RX 1 byte(s): 3F
+I (23261) ble_nus: RX 1 byte(s): 3F
+I (23264) ble_nus: RX 1 byte(s): 3F
+I (23268) ble_nus: RX 1 byte(s): 3F
+I (23271) ble_nus: RX 1 byte(s): 3F
+I (23274) ble_nus: RX 1 byte(s): 3F
+I (23277) ble_nus: RX 1 byte(s): 3F
+I (23280) ble_nus: RX 1 byte(s): 3F
+I (23284) ble_nus: RX 1 byte(s): 3F
+I (23287) ble_nus: RX 1 byte(s): 3F
+I (23290) ble_nus: RX 1 byte(s): 3F
+I (23293) ble_nus: RX 1 byte(s): 3F
+I (23296) ble_nus: RX 1 byte(s): 3F
+I (23317) oc_ctrl: state -> OFF out=released (gen 47)
+I (23320) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (23844) ble_nus: RX 1 byte(s): 50
+I (23845) oc_ctrl: state -> PULSE out=asserted (gen 48)
+I (23848) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (23893) ble_nus: RX 1 byte(s): 3F
+I (23894) ble_nus: RX 1 byte(s): 3F
+I (23895) ble_nus: RX 1 byte(s): 3F
+I (23942) ble_nus: RX 1 byte(s): 3F
+I (23943) ble_nus: RX 1 byte(s): 3F
+I (23991) ble_nus: RX 1 byte(s): 3F
+I (24039) ble_nus: RX 1 byte(s): 3F
+I (24088) ble_nus: RX 1 byte(s): 3F
+I (24137) ble_nus: RX 1 byte(s): 3F
+I (24138) ble_nus: RX 1 byte(s): 3F
+I (24139) ble_nus: RX 1 byte(s): 3F
+I (24140) ble_nus: RX 1 byte(s): 3F
+I (24140) ble_nus: RX 1 byte(s): 3F
+I (24143) ble_nus: RX 1 byte(s): 3F
+I (24146) oc_ctrl: state -> OFF out=released (gen 49)
+I (24151) ble_nus: RX 1 byte(s): 3F
+I (24153) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (24159) ble_nus: RX 1 byte(s): 3F
+I (24162) ble_nus: RX 1 byte(s): 3F
+I (24165) ble_nus: RX 1 byte(s): 3F
+I (24168) ble_nus: RX 1 byte(s): 3F
+I (24172) ble_nus: RX 1 byte(s): 3F
+I (24175) ble_nus: RX 1 byte(s): 3F
+I (24178) ble_nus: RX 1 byte(s): 3F
+I (24181) ble_nus: RX 1 byte(s): 3F
+I (24184) ble_nus: RX 1 byte(s): 3F
+I (24188) ble_nus: RX 1 byte(s): 3F
+I (24191) ble_nus: RX 1 byte(s): 3F
+I (24194) ble_nus: RX 1 byte(s): 3F
+I (24197) ble_nus: RX 1 byte(s): 3F
+I (24200) ble_nus: RX 1 byte(s): 3F
+I (24204) ble_nus: RX 1 byte(s): 3F
+I (24207) ble_nus: RX 1 byte(s): 3F
+I (24210) ble_nus: RX 1 byte(s): 3F
+I (24213) ble_nus: RX 1 byte(s): 3F
+I (24217) ble_nus: RX 1 byte(s): 3F
+I (24220) ble_nus: RX 1 byte(s): 3F
+I (24223) ble_nus: RX 1 byte(s): 3F
+I (24226) ble_nus: RX 1 byte(s): 3F
+I (24229) ble_nus: RX 1 byte(s): 3F
+I (24233) ble_nus: RX 1 byte(s): 3F
+I (24236) ble_nus: RX 1 byte(s): 3F
+I (24239) ble_nus: RX 1 byte(s): 3F
+I (24242) ble_nus: RX 1 byte(s): 3F
+I (24246) ble_nus: RX 1 byte(s): 3F
+I (24249) ble_nus: RX 1 byte(s): 3F
+I (24252) ble_nus: RX 1 byte(s): 3F
+I (24255) ble_nus: RX 1 byte(s): 3F
+I (24258) ble_nus: RX 1 byte(s): 3F
+I (24261) ble_nus: RX 1 byte(s): 3F
+I (24265) ble_nus: RX 1 byte(s): 3F
+I (24268) ble_nus: RX 1 byte(s): 3F
+I (24271) ble_nus: RX 1 byte(s): 3F
+I (24274) ble_nus: RX 1 byte(s): 3F
+I (24278) ble_nus: RX 1 byte(s): 3F
+I (24281) ble_nus: RX 1 byte(s): 3F
+I (24284) ble_nus: RX 1 byte(s): 3F
+I (24287) ble_nus: RX 1 byte(s): 3F
+I (24290) ble_nus: RX 1 byte(s): 3F
+I (24294) ble_nus: RX 1 byte(s): 3F
+I (24297) ble_nus: RX 1 byte(s): 3F
+I (24300) ble_nus: RX 1 byte(s): 3F
+I (24624) ble_nus: RX 1 byte(s): 50
+I (24625) oc_ctrl: state -> PULSE out=asserted (gen 50)
+I (24626) ble_nus: RX 1 byte(s): 3F
+I (24626) ble_nus: RX 1 byte(s): 3F
+I (24628) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (24634) ble_nus: RX 1 byte(s): 3F
+I (24637) ble_nus: RX 1 byte(s): 3F
+I (24640) ble_nus: RX 1 byte(s): 3F
+I (24643) ble_nus: RX 1 byte(s): 3F
+I (24646) ble_nus: RX 1 byte(s): 3F
+I (24650) ble_nus: RX 1 byte(s): 3F
+I (24653) ble_nus: RX 1 byte(s): 3F
+I (24656) ble_nus: RX 1 byte(s): 3F
+I (24659) ble_nus: RX 1 byte(s): 3F
+I (24662) ble_nus: RX 1 byte(s): 3F
+I (24666) ble_nus: RX 1 byte(s): 3F
+I (24669) ble_nus: RX 1 byte(s): 3F
+I (24672) ble_nus: RX 1 byte(s): 3F
+I (24675) ble_nus: RX 1 byte(s): 3F
+I (24679) ble_nus: RX 1 byte(s): 3F
+I (24682) ble_nus: RX 1 byte(s): 3F
+I (24685) ble_nus: RX 1 byte(s): 3F
+I (24688) ble_nus: RX 1 byte(s): 3F
+I (24691) ble_nus: RX 1 byte(s): 3F
+I (24695) ble_nus: RX 1 byte(s): 3F
+I (24698) ble_nus: RX 1 byte(s): 3F
+I (24701) ble_nus: RX 1 byte(s): 3F
+I (24722) ble_nus: RX 1 byte(s): 3F
+I (24723) ble_nus: RX 1 byte(s): 3F
+I (24724) ble_nus: RX 1 byte(s): 3F
+I (24724) ble_nus: RX 1 byte(s): 3F
+I (24725) ble_nus: RX 1 byte(s): 3F
+I (24727) ble_nus: RX 1 byte(s): 3F
+I (24731) ble_nus: RX 1 byte(s): 3F
+I (24734) ble_nus: RX 1 byte(s): 3F
+I (24737) ble_nus: RX 1 byte(s): 3F
+I (24740) ble_nus: RX 1 byte(s): 3F
+I (24743) ble_nus: RX 1 byte(s): 3F
+I (24746) ble_nus: RX 1 byte(s): 3F
+I (24750) ble_nus: RX 1 byte(s): 3F
+I (24753) ble_nus: RX 1 byte(s): 3F
+I (24756) ble_nus: RX 1 byte(s): 3F
+I (24759) ble_nus: RX 1 byte(s): 3F
+I (24762) ble_nus: RX 1 byte(s): 3F
+I (24766) ble_nus: RX 1 byte(s): 3F
+I (24769) ble_nus: RX 1 byte(s): 3F
+I (24772) ble_nus: RX 1 byte(s): 3F
+I (24776) ble_nus: RX 1 byte(s): 3F
+I (24779) ble_nus: RX 1 byte(s): 3F
+I (24782) ble_nus: RX 1 byte(s): 3F
+I (24785) ble_nus: RX 1 byte(s): 3F
+I (24788) ble_nus: RX 1 byte(s): 3F
+I (24791) ble_nus: RX 1 byte(s): 3F
+I (24794) ble_nus: RX 1 byte(s): 3F
+I (24798) ble_nus: RX 1 byte(s): 3F
+I (24801) ble_nus: RX 1 byte(s): 3F
+I (24804) ble_nus: RX 1 byte(s): 3F
+I (24807) ble_nus: RX 1 byte(s): 3F
+I (24811) ble_nus: RX 1 byte(s): 3F
+I (24814) ble_nus: RX 1 byte(s): 3F
+I (24817) ble_nus: RX 1 byte(s): 3F
+I (24820) ble_nus: RX 1 byte(s): 3F
+I (24823) ble_nus: RX 1 byte(s): 3F
+I (24926) oc_ctrl: state -> OFF out=released (gen 51)
+I (24929) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (26428) ble_nus: RX 1 byte(s): 3F
+I (28817) ble_nus: TX notify disabled
+I (28818) oc_ctrl: session 1 ended: release
+I (28818) oc_ctrl: state -> OFF out=released (gen 52)
+I (28818) ble_nus: disconnected reason=0x213
+I (28821) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (28829) ble_nus: advertising as "C3-OC-Control"
+I (42662) oc_ctrl: session 2 started in OFF
+I (42662) ble_nus: connected conn=1 session=2
+I (42711) ble_nus: MTU 256
+I (43296) ble_nus: TX notify enabled
+I (43686) ble_nus: RX 1 byte(s): 31
+I (43686) oc_ctrl: state -> ON out=asserted (gen 53)
+I (43689) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (45831) ble_nus: TX notify disabled
+I (45831) oc_ctrl: session 2 ended: release
+I (45832) oc_ctrl: state -> OFF out=released (gen 54)
+I (45832) ble_nus: disconnected reason=0x213
+I (45835) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (45843) ble_nus: advertising as "C3-OC-Control"
+I (52607) oc_ctrl: session 3 started in OFF
+I (52607) ble_nus: connected conn=1 session=3
+I (52656) ble_nus: MTU 256
+I (53241) ble_nus: TX notify enabled
+I (53631) ble_nus: RX 1 byte(s): 31
+I (53631) oc_ctrl: state -> ON out=asserted (gen 55)
+I (53634) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (54021) ble_nus: RX 1 byte(s): 3F
+I (54022) ble_nus: RX 1 byte(s): 3F
+I (54022) ble_nus: RX 1 byte(s): 3F
+I (54023) ble_nus: RX 1 byte(s): 3F
+I (54024) ble_nus: RX 1 byte(s): 3F
+I (54026) ble_nus: RX 1 byte(s): 3F
+I (54030) ble_nus: RX 1 byte(s): 3F
+I (54033) ble_nus: RX 1 byte(s): 3F
+I (54036) ble_nus: RX 1 byte(s): 3F
+I (54039) ble_nus: RX 1 byte(s): 3F
+I (54042) ble_nus: RX 1 byte(s): 3F
+I (54045) ble_nus: RX 1 byte(s): 3F
+I (54049) ble_nus: RX 1 byte(s): 3F
+I (54052) ble_nus: RX 1 byte(s): 3F
+I (54055) ble_nus: RX 1 byte(s): 3F
+I (54058) ble_nus: RX 1 byte(s): 3F
+I (54061) ble_nus: RX 1 byte(s): 3F
+I (54065) ble_nus: RX 1 byte(s): 3F
+I (54068) ble_nus: RX 1 byte(s): 3F
+I (54071) ble_nus: RX 1 byte(s): 3F
+I (54074) ble_nus: RX 1 byte(s): 3F
+I (54078) ble_nus: RX 1 byte(s): 3F
+I (54081) ble_nus: RX 1 byte(s): 3F
+I (54084) ble_nus: RX 1 byte(s): 3F
+I (54087) ble_nus: RX 1 byte(s): 3F
+I (54090) ble_nus: RX 1 byte(s): 3F
+I (54094) ble_nus: RX 1 byte(s): 3F
+I (54097) ble_nus: RX 1 byte(s): 3F
+I (54120) ble_nus: RX 1 byte(s): 3F
+I (54121) ble_nus: RX 1 byte(s): 3F
+I (54121) ble_nus: RX 1 byte(s): 3F
+I (54167) ble_nus: RX 1 byte(s): 3F
+I (54168) ble_nus: RX 1 byte(s): 3F
+I (54169) ble_nus: RX 1 byte(s): 3F
+I (54169) ble_nus: RX 1 byte(s): 3F
+I (54216) ble_nus: RX 1 byte(s): 3F
+I (54217) ble_nus: RX 1 byte(s): 3F
+I (54218) ble_nus: RX 1 byte(s): 3F
+I (54265) ble_nus: RX 1 byte(s): 3F
+I (54266) ble_nus: RX 1 byte(s): 3F
+I (54267) ble_nus: RX 1 byte(s): 3F
+I (54268) ble_nus: RX 1 byte(s): 3F
+I (54268) ble_nus: RX 1 byte(s): 3F
+I (54270) ble_nus: RX 1 byte(s): 3F
+I (54274) ble_nus: RX 1 byte(s): 3F
+I (54277) ble_nus: RX 1 byte(s): 3F
+I (54280) ble_nus: RX 1 byte(s): 3F
+I (54283) ble_nus: RX 1 byte(s): 3F
+I (54286) ble_nus: RX 1 byte(s): 3F
+I (54289) ble_nus: RX 1 byte(s): 3F
+I (54293) ble_nus: RX 1 byte(s): 3F
+I (54296) ble_nus: RX 1 byte(s): 3F
+I (54299) ble_nus: RX 1 byte(s): 3F
+I (54302) ble_nus: RX 1 byte(s): 3F
+I (54306) ble_nus: RX 1 byte(s): 3F
+I (54309) ble_nus: RX 1 byte(s): 3F
+I (54312) ble_nus: RX 1 byte(s): 3F
+I (54315) ble_nus: RX 1 byte(s): 3F
+I (54318) ble_nus: RX 1 byte(s): 3F
+I (54322) ble_nus: RX 1 byte(s): 3F
+I (55825) ble_nus: TX notify disabled
+I (55825) oc_ctrl: session 3 ended: release
+I (55825) oc_ctrl: state -> OFF out=released (gen 56)
+I (55826) ble_nus: disconnected reason=0x213
+I (55829) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (55837) ble_nus: advertising as "C3-OC-Control"

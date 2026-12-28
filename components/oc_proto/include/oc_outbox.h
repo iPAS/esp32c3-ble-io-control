@@ -1,16 +1,17 @@
 /*
- * oc_outbox: holds replies that must reach the central when a send fails.
+ * oc_outbox: bounded FIFO of replies waiting for the BLE sender task.
  *
  * Pure C, no ESP-IDF dependencies, so it is unit-tested on the host.
- * Not thread-safe: the caller serialises access.
+ * Not thread-safe: the caller serialises access.  Pushing never waits, so
+ * the output owner cannot be held up by a stuck link.
  *
- * A finished run's result or a fault is kept word for word (one slot, the
- * newest wins).  A missed state change is replaced by the state current
- * when sending works again.  Non-essential replies are dropped.
+ * When full, status and progress replies make way first, then the oldest
+ * state change (a later one replaces it), then the oldest result.
  */
 #pragma once
 
 #include <stdbool.h>
+#include <stdint.h>
 
 #include "oc_proto.h"
 
@@ -18,29 +19,27 @@
 extern "C" {
 #endif
 
-typedef struct {
-    bool has_result;
-    oc_msg_t result;
-    bool state_due;
-} oc_outbox_t;
+#define OC_OUTBOX_LEN 16
 
-/* Try to send one reply; false if it could not be queued. */
-typedef bool (*oc_outbox_send_t)(void *ctx, const oc_msg_t *msg,
-                                 bool essential);
+typedef struct {
+    oc_msg_t msg;
+    uint32_t session;
+    bool essential; /* must reach the central: retry until sent */
+} oc_outbox_item_t;
+
+typedef struct {
+    oc_outbox_item_t item[OC_OUTBOX_LEN]; /* oldest first */
+    uint8_t len;
+} oc_outbox_t;
 
 /* Forget everything (new or lost session). */
 void oc_outbox_clear(oc_outbox_t *o);
 
-bool oc_outbox_pending(const oc_outbox_t *o);
+/* Append a reply.  False if a reply had to be dropped to stay in bounds. */
+bool oc_outbox_push(oc_outbox_t *o, const oc_outbox_item_t *item);
 
-/* Retry what is pending: result first, then `state` (an OUT=... reply).
- * Returns true if nothing is left. */
-bool oc_outbox_flush(oc_outbox_t *o, oc_reply_t state, oc_outbox_send_t send,
-                     void *ctx);
-
-/* Send `msg` after anything pending; keep it if essential and not sent. */
-void oc_outbox_submit(oc_outbox_t *o, const oc_msg_t *msg, bool essential,
-                      oc_reply_t state, oc_outbox_send_t send, void *ctx);
+/* Remove the oldest reply into *item; false if empty. */
+bool oc_outbox_take(oc_outbox_t *o, oc_outbox_item_t *item);
 
 #ifdef __cplusplus
 }

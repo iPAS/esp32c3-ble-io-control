@@ -1,151 +1,143 @@
-/* Replies that must survive a period without free BLE buffers. */
+/* Replies waiting for the BLE sender: order, limits and what is dropped. */
 #include <string.h>
 
 #include "oc_outbox.h"
 #include "test_util.h"
 
-typedef struct {
-    int free;       /* sends that will still succeed */
-    char log[256];  /* what the central received     */
-} link_t;
-
-static link_t lk;
 static oc_outbox_t box;
 
-static bool fake_send(void *ctx, const oc_msg_t *msg, bool essential)
+static bool push(oc_reply_t kind, int32_t n, bool essential)
 {
-    link_t *l = ctx;
-    (void)essential;
-    if (l->free <= 0) {
-        return false;
-    }
-    l->free--;
-    char text[24];
-    oc_proto_format(msg, text, sizeof text);
-    text[strcspn(text, "\r")] = '|';
-    text[strcspn(text, "\n")] = '\0';
-    strncat(l->log, text, sizeof l->log - strlen(l->log) - 1);
-    return true;
-}
-
-static void setup(int free)
-{
-    memset(&lk, 0, sizeof lk);
-    lk.free = free;
-    oc_outbox_clear(&box);
-}
-
-static void submit(oc_reply_t kind, int32_t n, int32_t mv, bool essential,
-                   oc_reply_t state)
-{
-    const oc_msg_t m = {.kind = kind, .n = n, .mv = mv, .thr = 1250};
-    oc_outbox_submit(&box, &m, essential, state, fake_send, &lk);
-}
-
-static bool flush(oc_reply_t state)
-{
-    return oc_outbox_flush(&box, state, fake_send, &lk);
-}
-
-#define CHECK_LOG(want) CHECK(strcmp(lk.log, (want)) == 0)
-
-static void test_sent_directly_when_buffers_free(void)
-{
-    setup(9);
-    submit(OC_REPLY_RUN_DONE, 4, 1302, true, OC_REPLY_OUT_OFF);
-    CHECK_LOG("DONE N=4 1302mV|");
-    CHECK(!oc_outbox_pending(&box));
-}
-
-static void test_missed_result_is_delivered_unchanged(void)
-{
-    static const struct { oc_reply_t kind; const char *text; } r[] = {
-        {OC_REPLY_RUN_DONE, "DONE N=4 1302mV|"},
-        {OC_REPLY_RUN_WRAP, "WRAP N=4 1302mV|"},
-        {OC_REPLY_RUN_LIMIT, "LIMIT N=4 1302mV|"},
-        {OC_REPLY_RUN_TIME, "TIME N=4 1302mV|"},
-        {OC_REPLY_ERR_ADC, "ERR=ADC|"},
-        {OC_REPLY_ERR_IO, "ERR=IO|"},
+    const oc_outbox_item_t it = {
+        .msg = {.kind = kind, .n = n, .mv = 1302, .thr = 1250},
+        .session = 7,
+        .essential = essential,
     };
-    for (size_t i = 0; i < sizeof r / sizeof r[0]; i++) {
-        setup(0);
-        submit(r[i].kind, 4, 1302, true, OC_REPLY_OUT_OFF);
-        CHECK(oc_outbox_pending(&box));
-        CHECK(!flush(OC_REPLY_OUT_OFF)); /* still no buffers: keep it */
-        lk.free = 9;
-        CHECK(flush(OC_REPLY_OUT_OFF));
-        CHECK_LOG(r[i].text);
-        CHECK(flush(OC_REPLY_OUT_OFF));  /* delivered once only */
-        CHECK_LOG(r[i].text);
+    return oc_outbox_push(&box, &it);
+}
+
+/* Take the next reply and compare kind and press count. */
+static bool next_is(oc_reply_t kind, int32_t n)
+{
+    oc_outbox_item_t it = {0};
+    return oc_outbox_take(&box, &it) && it.msg.kind == kind && it.msg.n == n;
+}
+
+static bool empty(void)
+{
+    oc_outbox_item_t it;
+    return !oc_outbox_take(&box, &it);
+}
+
+static void setup(void)
+{
+    memset(&box, 0, sizeof box);
+}
+
+static void test_replies_come_out_in_order_and_complete(void)
+{
+    setup();
+    CHECK(push(OC_REPLY_RUN_DONE, 4, true));
+    CHECK(push(OC_REPLY_OUT_ON, 0, true));
+    CHECK(push(OC_REPLY_THR, 0, false));
+    oc_outbox_item_t it = {0};
+    CHECK(oc_outbox_take(&box, &it));
+    CHECK_EQ(it.msg.kind, OC_REPLY_RUN_DONE);
+    CHECK_EQ(it.msg.n, 4);
+    CHECK_EQ(it.msg.mv, 1302);
+    CHECK_EQ(it.msg.thr, 1250);
+    CHECK_EQ(it.session, 7);
+    CHECK(it.essential);
+    CHECK(next_is(OC_REPLY_OUT_ON, 0));
+    CHECK(oc_outbox_take(&box, &it));
+    CHECK(!it.essential);
+    CHECK(empty());
+}
+
+static void test_several_results_are_all_kept(void)
+{
+    setup();
+    for (int i = 0; i < 3; i++) {
+        CHECK(push(OC_REPLY_RUN_DONE, i, true));
+    }
+    for (int i = 0; i < 3; i++) {
+        CHECK(next_is(OC_REPLY_RUN_DONE, i));
     }
 }
 
-static void test_missed_state_is_sent_as_current_state(void)
+static void test_full_drops_new_status_reply(void)
 {
-    setup(0);
-    submit(OC_REPLY_OUT_PULSE, 0, 0, true, OC_REPLY_OUT_PULSE);
-    lk.free = 9;
-    CHECK(flush(OC_REPLY_OUT_OFF));
-    CHECK_LOG("OUT=OFF|");
+    setup();
+    for (int i = 0; i < OC_OUTBOX_LEN; i++) {
+        CHECK(push(OC_REPLY_OUT_OFF, i, false));
+    }
+    CHECK(!push(OC_REPLY_OUT_OFF, 99, false));
+    for (int i = 0; i < OC_OUTBOX_LEN; i++) {
+        CHECK(next_is(OC_REPLY_OUT_OFF, i));
+    }
+    CHECK(empty());
 }
 
-static void test_non_essential_is_dropped(void)
+static void test_full_result_evicts_oldest_status_reply(void)
 {
-    setup(0);
-    submit(OC_REPLY_RUN_STEP, 2, 950, false, OC_REPLY_OUT_RUN);
-    CHECK(!oc_outbox_pending(&box));
+    setup();
+    CHECK(push(OC_REPLY_OUT_ON, 1, true));
+    for (int i = 1; i < OC_OUTBOX_LEN; i++) {
+        push(OC_REPLY_RUN_STEP, i, false);
+    }
+    CHECK(!push(OC_REPLY_RUN_DONE, 50, true));
+    CHECK(next_is(OC_REPLY_OUT_ON, 1));
+    for (int i = 2; i < OC_OUTBOX_LEN; i++) {
+        CHECK(next_is(OC_REPLY_RUN_STEP, i));
+    }
+    CHECK(next_is(OC_REPLY_RUN_DONE, 50));
+    CHECK(empty());
 }
 
-static void test_missed_result_survives_later_state_change(void)
+static void test_full_evicts_old_state_before_result(void)
 {
-    setup(0);
-    submit(OC_REPLY_RUN_DONE, 4, 1302, true, OC_REPLY_OUT_OFF);
-    submit(OC_REPLY_OUT_ON, 0, 0, true, OC_REPLY_OUT_ON);
-    lk.free = 1; /* room for one: the result goes first */
-    CHECK(!flush(OC_REPLY_OUT_ON));
-    lk.free = 9;
-    CHECK(flush(OC_REPLY_OUT_ON));
-    CHECK_LOG("DONE N=4 1302mV|OUT=ON|");
+    setup();
+    CHECK(push(OC_REPLY_RUN_WRAP, 1, true));
+    for (int i = 1; i < OC_OUTBOX_LEN; i++) {
+        push(OC_REPLY_OUT_PULSE, i, true);
+    }
+    CHECK(!push(OC_REPLY_OUT_OFF, 60, true));
+    CHECK(next_is(OC_REPLY_RUN_WRAP, 1));
+    for (int i = 2; i < OC_OUTBOX_LEN; i++) {
+        CHECK(next_is(OC_REPLY_OUT_PULSE, i));
+    }
+    CHECK(next_is(OC_REPLY_OUT_OFF, 60)); /* the latest state survives */
 }
 
-static void test_missed_result_precedes_next_reply(void)
+static void test_full_of_results_keeps_newest(void)
 {
-    setup(0);
-    submit(OC_REPLY_RUN_DONE, 4, 1302, true, OC_REPLY_OUT_OFF);
-    lk.free = 9;
-    submit(OC_REPLY_OUT_ON, 0, 0, true, OC_REPLY_OUT_ON);
-    CHECK_LOG("DONE N=4 1302mV|OUT=ON|");
-}
-
-static void test_new_state_reply_supersedes_missed_state(void)
-{
-    setup(0);
-    submit(OC_REPLY_OUT_PULSE, 0, 0, true, OC_REPLY_OUT_PULSE);
-    lk.free = 9;
-    submit(OC_REPLY_OUT_ON, 0, 0, true, OC_REPLY_OUT_ON);
-    CHECK_LOG("OUT=ON|"); /* not twice */
-    CHECK(!oc_outbox_pending(&box));
+    setup();
+    for (int i = 0; i < OC_OUTBOX_LEN; i++) {
+        push(OC_REPLY_RUN_DONE, i, true);
+    }
+    CHECK(!push(OC_REPLY_RUN_DONE, 70, true));
+    for (int i = 1; i < OC_OUTBOX_LEN; i++) {
+        CHECK(next_is(OC_REPLY_RUN_DONE, i));
+    }
+    CHECK(next_is(OC_REPLY_RUN_DONE, 70));
 }
 
 static void test_clear_forgets_old_session(void)
 {
-    setup(0);
-    submit(OC_REPLY_RUN_DONE, 4, 1302, true, OC_REPLY_OUT_OFF);
+    setup();
+    CHECK(push(OC_REPLY_RUN_DONE, 4, true));
     oc_outbox_clear(&box);
-    lk.free = 9;
-    CHECK(flush(OC_REPLY_OUT_OFF));
-    CHECK_LOG("");
+    CHECK(empty());
 }
 
 int main(void)
 {
-    RUN(test_sent_directly_when_buffers_free);
-    RUN(test_missed_result_is_delivered_unchanged);
-    RUN(test_missed_state_is_sent_as_current_state);
-    RUN(test_non_essential_is_dropped);
-    RUN(test_missed_result_survives_later_state_change);
-    RUN(test_missed_result_precedes_next_reply);
-    RUN(test_new_state_reply_supersedes_missed_state);
+    RUN(test_replies_come_out_in_order_and_complete);
+    RUN(test_several_results_are_all_kept);
+    RUN(test_full_drops_new_status_reply);
+    RUN(test_full_result_evicts_oldest_status_reply);
+    RUN(test_full_evicts_old_state_before_result);
+    RUN(test_full_of_results_keeps_newest);
     RUN(test_clear_forgets_old_session);
     TEST_EXIT();
 }

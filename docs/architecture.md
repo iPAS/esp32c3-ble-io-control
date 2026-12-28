@@ -10,7 +10,8 @@ flowchart TD
     Task --> Core["oc_ctrl_core<br/>state machine + deadline"]
     Core --> Pin["IO04 · sink / release"]
     Core --> Led["D4 · commanded state"]
-    Task -->|"reply (essential flag)"| BLE
+    Task -->|"reply (essential flag)"| Out["oc_outbox<br/>nus_tx task"]
+    Out --> BLE
 ```
 
 ## Components
@@ -77,10 +78,17 @@ a second `P` (see development_status.md).
 ## Notifications under load
 
 NimBLE has a small mbuf pool (12 blocks by default).
-Query and error replies leave 4 blocks spare.
-An essential reply that still cannot be queued waits in `oc_outbox` and is
-retried every 20 ms until it is sent or the link drops.
-Run results and faults are kept word for word (the newest one);
-a missed state change is sent as the state current at that moment.
+When the controller is also out of buffers, a send can block for 2 s
+inside NimBLE.
+Therefore only the low-priority `nus_tx` task sends.
+`oc_ctrl` and the BLE callbacks put replies in `oc_outbox` (16 entries,
+pure C) and never wait, so a stuck link cannot delay the release of IO04.
+
+Query and error replies leave 4 blocks spare and are dropped if they cannot
+be sent.
+State changes, run results and faults are retried in order every 20 ms
+until sent or the link drops.
+If the outbox is full, status replies are dropped first, then the oldest
+state change, then the oldest result.
 `BLE_GAP_EVENT_NOTIFY_TX` cannot trigger the retry: NimBLE raises it when a
 send is attempted, not when its buffer is free again.
