@@ -29,7 +29,7 @@ ln -sf "$(command -v python3.12)" sdk/pybin/python
 git clone --depth 1 --branch v6.1.1 --recurse-submodules \
     --shallow-submodules https://github.com/espressif/esp-idf.git sdk/esp-idf
 cd sdk/esp-idf
-PATH="$PWD/../pybin:$PATH" IDF_TOOLS_PATH="$PWD/../.espressif" \
+PATH="$PWD/../pybin:$PATH" IDF_TOOLS_PATH="$PWD/../espressif" \
     ./install.sh esp32c3
 cd ../..
 source scripts/env.sh

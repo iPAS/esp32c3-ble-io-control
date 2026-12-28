@@ -8,7 +8,7 @@ Start with [docs/HANDOFF.md](docs/HANDOFF.md).
 
 - Always `source scripts/env.sh` first.
   It activates the in-project ESP-IDF v6.1.1 (`sdk/esp-idf`) and tools
-  (`sdk/.espressif`) and pins Python 3.12 via `sdk/pybin`.
+  (`sdk/espressif`) and pins Python 3.12 via `sdk/pybin`.
 - Never use sudo, apt, Homebrew installs or global pip.
   Python tools for tests live in `venv/` (not `.venv`).
 - Do not commit `sdk/`, `build*/`, `sdkconfig`, `backups/`, `venv/` or

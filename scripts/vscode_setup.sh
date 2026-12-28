@@ -14,7 +14,7 @@ cat > .vscode/settings.json <<JSON
   "idf.port": "${PORT:-}",
   "idf.flashType": "UART",
   "C_Cpp.default.compileCommands": "\${workspaceFolder}/build/compile_commands.json",
-  "files.exclude": { "sdk/.espressif": true }
+  "files.exclude": { "sdk/espressif": true }
 }
 JSON
 echo "Wrote .vscode/settings.json (PORT=${PORT:-unset})"

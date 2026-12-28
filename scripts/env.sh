@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 # Source this file:  source scripts/env.sh
-# Activates the in-project ESP-IDF (sdk/esp-idf) and tools (sdk/.espressif)
+# Activates the in-project ESP-IDF (sdk/esp-idf) and tools (sdk/espressif)
 # without changing the caller's shell options.
 
 if [ -n "${BASH_SOURCE[0]:-}" ]; then
@@ -16,7 +16,7 @@ unset _oc_env_src
 export OC_PROJECT_DIR
 
 export IDF_PATH="$OC_PROJECT_DIR/sdk/esp-idf"
-export IDF_TOOLS_PATH="$OC_PROJECT_DIR/sdk/.espressif"
+export IDF_TOOLS_PATH="$OC_PROJECT_DIR/sdk/espressif"
 export PIP_CACHE_DIR="$OC_PROJECT_DIR/sdk/.cache/pip"
 export IDF_COMPONENT_CACHE_PATH="$OC_PROJECT_DIR/sdk/.cache/components"
 # ESP-IDF v6.1 is pinned to Python 3.12 via a shim in sdk/pybin.
