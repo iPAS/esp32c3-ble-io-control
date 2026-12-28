@@ -18,7 +18,11 @@ add_executable(test_parser test_parser.c ${ROOT}/components/oc_proto/oc_proto.c)
 add_executable(test_ctrl test_ctrl.c
                ${ROOT}/components/oc_ctrl/oc_ctrl_core.c
                ${ROOT}/components/oc_proto/oc_proto.c)
+add_executable(test_outbox test_outbox.c
+               ${ROOT}/components/oc_proto/oc_outbox.c
+               ${ROOT}/components/oc_proto/oc_proto.c)
 
 enable_testing()
 add_test(NAME parser COMMAND test_parser)
 add_test(NAME ctrl COMMAND test_ctrl)
+add_test(NAME outbox COMMAND test_outbox)

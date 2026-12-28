@@ -78,5 +78,9 @@ a second `P` (see development_status.md).
 
 NimBLE has a small mbuf pool (12 blocks by default).
 Query and error replies leave 4 blocks spare.
-If a state-change reply still cannot be queued, the current state is
-re-sent after the next completed notification (`BLE_GAP_EVENT_NOTIFY_TX`).
+An essential reply that still cannot be queued waits in `oc_outbox` and is
+retried every 20 ms until it is sent or the link drops.
+Run results and faults are kept word for word (the newest one);
+a missed state change is sent as the state current at that moment.
+`BLE_GAP_EVENT_NOTIFY_TX` cannot trigger the retry: NimBLE raises it when a
+send is attempted, not when its buffer is free again.

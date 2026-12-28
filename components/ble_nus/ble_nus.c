@@ -13,11 +13,13 @@
 #include "board_io.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
 #include "host/ble_hs.h"
 #include "host/util/util.h"
 #include "nimble/nimble_port.h"
 #include "nimble/nimble_port_freertos.h"
 #include "oc_ctrl_task.h"
+#include "oc_outbox.h"
 #include "services/gap/ble_svc_gap.h"
 
 static const char *TAG = "ble_nus";
@@ -48,11 +50,15 @@ static uint32_t s_session;       /* 0 = none */
 static uint32_t s_session_seq;
 static bool s_subscribed;
 
-/* Set when an essential (state-change) notification could not be sent;
- * the current state is re-sent after the next completed notification. */
-static volatile bool s_resend_state;
+/* Essential replies that could not be sent yet, retried every RETRY_MS.
+ * s_tx_mutex guards the outbox and keeps replies in order; never take it
+ * while holding s_lock. */
+#define RETRY_MS 20
+static oc_outbox_t s_outbox;
+static SemaphoreHandle_t s_tx_mutex;
+static struct ble_npl_callout s_retry;
 
-/* Keep this many msys mbufs for state-change notifications. */
+/* Keep this many msys mbufs for essential notifications. */
 #define NOTIFY_RESERVE 4
 
 static uint16_t s_tx_handle;
@@ -101,39 +107,69 @@ static bool live_conn(uint32_t session, uint16_t *conn)
     return ok;
 }
 
-void ble_nus_send_reply(const oc_msg_t *msg, uint32_t session, bool essential)
+static bool send_msg(void *ctx, const oc_msg_t *msg, bool essential)
 {
-    uint16_t conn;
     char text[24];
     oc_proto_format(msg, text, sizeof text);
-    if (!live_conn(session, &conn)) {
-        ESP_LOGD(TAG, "reply %s not sent (session %u not live/subscribed)",
-                 text, (unsigned)session);
-        return;
-    }
-    if (!notify_text(conn, text, essential) && essential) {
-        ESP_LOGW(TAG, "state notify deferred (buffers busy)");
-        s_resend_state = true;
+    return notify_text(*(const uint16_t *)ctx, text, essential);
+}
+
+static void schedule_retry(void)
+{
+    if (ble_npl_callout_reset(&s_retry, pdMS_TO_TICKS(RETRY_MS)) != 0) {
+        ESP_LOGE(TAG, "reply retry timer failed");
     }
 }
 
-/* After a notification completes a buffer is free again. */
-static void resend_state_if_pending(void)
+void ble_nus_send_reply(const oc_msg_t *msg, uint32_t session, bool essential)
 {
     uint16_t conn;
+    xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
+    if (!live_conn(session, &conn)) {
+        ESP_LOGD(TAG, "reply kind=%d not sent (session %u not live/subscribed)",
+                 msg->kind, (unsigned)session);
+    } else {
+        oc_outbox_submit(&s_outbox, msg, essential,
+                         oc_ctrl_state_reply(oc_ctrl_current_state()),
+                         send_msg, &conn);
+        if (oc_outbox_pending(&s_outbox)) {
+            ESP_LOGW(TAG, "reply deferred (buffers busy)");
+            schedule_retry();
+        }
+    }
+    xSemaphoreGive(s_tx_mutex);
+}
+
+/* NimBLE host task.  BLE_GAP_EVENT_NOTIFY_TX cannot drive this: it fires
+ * when a send is attempted, not when its buffer is free again. */
+static void retry_cb(struct ble_npl_event *ev)
+{
+    (void)ev;
+    uint16_t conn;
+    xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
     portENTER_CRITICAL(&s_lock);
     bool ok = s_session != 0 && s_subscribed;
     conn = s_conn;
     portEXIT_CRITICAL(&s_lock);
-    if (!s_resend_state || !ok) {
-        return;
+    if (!ok) {
+        oc_outbox_clear(&s_outbox); /* nobody is listening any more */
+    } else if (oc_outbox_pending(&s_outbox)) {
+        if (oc_outbox_flush(&s_outbox,
+                            oc_ctrl_state_reply(oc_ctrl_current_state()),
+                            send_msg, &conn)) {
+            ESP_LOGI(TAG, "deferred reply sent");
+        } else {
+            schedule_retry();
+        }
     }
-    s_resend_state = false;
-    if (!notify_text(conn, current_state_text(), true)) {
-        s_resend_state = true;
-    } else {
-        ESP_LOGI(TAG, "deferred state notify sent");
-    }
+    xSemaphoreGive(s_tx_mutex);
+}
+
+static void outbox_reset(void)
+{
+    xSemaphoreTake(s_tx_mutex, portMAX_DELAY);
+    oc_outbox_clear(&s_outbox);
+    xSemaphoreGive(s_tx_mutex);
 }
 
 /* ---- GATT ---------------------------------------------------------- */
@@ -246,8 +282,8 @@ static void link_up(uint16_t conn)
     s_conn = conn;
     s_session = session = s_session_seq;
     s_subscribed = false;
-    s_resend_state = false;
     portEXIT_CRITICAL(&s_lock);
+    outbox_reset();
 
     oc_ctrl_set_link(session);
     if (board_io_led_link(true) != ESP_OK) {
@@ -265,6 +301,7 @@ static void link_down(int reason)
     portEXIT_CRITICAL(&s_lock);
 
     oc_ctrl_set_link(0); /* priority release path */
+    outbox_reset();
     if (board_io_led_link(false) != ESP_OK) {
         ESP_LOGW(TAG, "D5 off failed");
     }
@@ -308,10 +345,6 @@ static int gap_event(struct ble_gap_event *ev, void *arg)
             ESP_LOGI(TAG, "TX notify %s",
                      ev->subscribe.cur_notify ? "enabled" : "disabled");
         }
-        return 0;
-
-    case BLE_GAP_EVENT_NOTIFY_TX:
-        resend_state_if_pending();
         return 0;
 
     case BLE_GAP_EVENT_MTU:
@@ -408,11 +441,17 @@ static void host_task(void *param)
 
 esp_err_t ble_nus_start(const char *device_name)
 {
+    s_tx_mutex = xSemaphoreCreateMutex();
+    if (!s_tx_mutex) {
+        return ESP_ERR_NO_MEM;
+    }
     esp_err_t err = nimble_port_init();
     if (err != ESP_OK) {
         ESP_LOGE(TAG, "nimble_port_init: %s", esp_err_to_name(err));
         return err;
     }
+
+    ble_npl_callout_init(&s_retry, nimble_port_get_dflt_eventq(), retry_cb, NULL);
 
     ble_hs_cfg.reset_cb = on_reset;
     ble_hs_cfg.sync_cb = on_sync;

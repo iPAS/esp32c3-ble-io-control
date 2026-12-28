@@ -72,8 +72,8 @@ settings: text mode, exact characters, line ending.
 ## Replies missing under heavy traffic
 
 Status replies are skipped when NimBLE buffers run low.
-State changes are always delivered, if necessary as a deferred current
-state.
+Run results and faults are retried until sent.
+State changes are too, if necessary as the then-current state.
 Read TX for the authoritative state.
 
 ## `phy_init: failed to load RF calibration data` on first boot
