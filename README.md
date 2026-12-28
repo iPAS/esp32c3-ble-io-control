@@ -69,3 +69,8 @@ test/host/            host unit tests (parser, state machine, load model)
 test/ble/             BLE acceptance test run from a computer
 sdk/                  ESP-IDF + tools (untracked; see docs/setup.md)
 ```
+
+## License
+
+[MIT](LICENSE).
+ESP-IDF is not included; it has its own license.
