@@ -74,8 +74,18 @@ or if any configured pin is 9, 11 or 14–21.
 > Example: 10 kΩ over 4.7 kΩ to GND gives ratio 147/47.
 > Keep the pin's top level below ~2.5 V for accuracy.
 
-GPIO0, 1 and 3 are the best choices.
-GPIO2 is a boot strapping pin.
+Only GPIO0 to GPIO5 reach the ADC; this is fixed in the chip.
+
+| Pin | Board pin | ADC | Use as level input |
+|---|---|---|---|
+| IO03 | 20 | ADC1 | Default, best choice |
+| IO00 | 2 | ADC1 | Good alternative |
+| IO01 | 3 | ADC1 | Good alternative |
+| IO02 | 19 | ADC1 | Avoid: boot strapping pin |
+| IO04 | 28 | ADC1 | Taken by the button output |
+| IO05 | 27 | ADC2 | Not supported by this firmware (ADC1 only) |
+| IO08 | 29 | None | Not possible |
+
 A 100 nF capacitor from the ADC pin to GND reduces noise.
 
 ## Output circuits
