@@ -38,8 +38,8 @@ Design: [architecture.md](architecture.md).
 | Repository | Git, no remote, branch `master`; tree clean before this file |
 | Host tests | PASS: parser 284 checks, controller 1696 checks (ASan/UBSan) |
 | Build matrix | PASS: native, external, ledonly, selftest, encrypted, 0 warnings; 3 must-fail pin configs rejected |
-| Firmware **on the board** | Commit `366a5bd` (`3` command). **The ADC run (`T`/`A`/`R`, `cd3c629`) is built but not flashed.** |
-| BLE tests on the board | PASS 52/52 with `366a5bd`; `T`/`A`/`R` checks written, never run |
+| Firmware **on the board** | Commit `2027c5d` (`3` command). **The ADC run (`T`/`A`/`R`, `6ad5a0c`) is built but not flashed.** |
+| BLE tests on the board | PASS 52/52 with `2027c5d`; `T`/`A`/`R` checks written, never run |
 | Phone (CircuitMagic) | PASS: connect, `1`/`0`/`?`, `P`, `3`, disconnect during ON |
 | Real target device | PASS: `P` turns it on (user report) |
 | Electrical / scope | NOT TESTED: IO04 voltage, glitches at power-up/reset/flash |
@@ -190,7 +190,7 @@ The Mac's local `CONFIG_ESPTOOLPY_NO_STUB=y` was never part of
 
 ## 7. Next steps, in order
 
-1. **Flash the current firmware** (`cd3c629` or later) as in section 6.
+1. **Flash the current firmware** (`6ad5a0c` or later) as in section 6.
 2. **Run the BLE acceptance test** from Linux (BlueZ):
    `venv/bin/python test/ble/ble_acceptance.py --port "$PORT"`.
    Expect all checks to pass, including the new `T`, `A` and `R` checks.

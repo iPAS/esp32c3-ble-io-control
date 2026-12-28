@@ -55,7 +55,7 @@ CONFIG_OC_SECURITY_OPEN=y
 The boot log confirms `SPI Mode: DIO` and `SPI Flash Size: 4MB`
 (`docs/evidence/boot_log_native.txt`).
 
-## Build sizes (commit 6e232b7)
+## Build sizes (commit c4d4c21)
 
 | Variant | .bin bytes | Warnings |
 |---|---|---|
@@ -88,7 +88,7 @@ Free heap after start: 219 348 B.
 | P then OFF releases immediately | PASS | BLE test |
 | P then P releases 300 ms after 2nd P | PASS | 301 ms device-side |
 | Query during pulse reports PULSE, no extension | PASS | BLE test |
-| 60-write flood: pulse expires, state reply delivered | PASS | after fix 36e73d8 (failed before it) |
+| 60-write flood: pulse expires, state reply delivered | PASS | after fix 3f29ce4 (failed before it) |
 | Disconnect during ON / PULSE releases (firmware) | PASS | serial: `ended: release`, `state -> OFF` |
 | Reconnect starts OFF | PASS | TX read after reconnect |
 | Soak: 20 cycles, 1020 checks, ~5 min | PASS | `evidence/ble_soak_*`; heap 219 348 → 219 332 B, min 219 036 B |
@@ -97,18 +97,18 @@ Free heap after start: 219 348 B.
 | D4/D5 physical LED behaviour | NOT TESTED | needs a person watching |
 | IO04 voltage released / sinking (10 kΩ pull-up) | NOT TESTED | needs a meter |
 | Scope: power-up, reset, flashing, disconnect glitches | NOT TESTED | needs a scope |
-| Android CircuitMagic Terminal: connect, subscribe, `1`/`0`/`?` | PASS | `evidence/android_session2.log`: single bytes 31/30/3F, no line ending (after fix 4ca7837) |
+| Android CircuitMagic Terminal: connect, subscribe, `1`/`0`/`?` | PASS | `evidence/android_session2.log`: single bytes 31/30/3F, no line ending (after fix 8714a73) |
 | Android: PULSE | PASS | `evidence/android_session2.log`: 6 pulses, 301–302 ms device-side |
 | Android: disconnect while OFF releases and re-advertises | PASS | 02:46:52 `session 1 ended: release`, advertising |
 | Android: disconnect during ON | PASS | 02:50:16 clean app disconnect: ON → OFF within 1 ms, re-advertised (firmware log; IO04 not measured) |
 | Real device: `P` momentary press turns target device on | PASS | user report 2026-12-24 (IO04 wired to device) |
 | `3` burst timing (BLE from Mac, firmware edges) | PASS | `evidence/ble_burst3_results.txt`: 301/300/300/300/300 ms, 52/52 |
-| Firmware on the board | INFO | `aa48c1e` plus the `nus_tx` change (reports `aa48c1e-dirty`), flashed 2026-12-29 |
+| Firmware on the board | INFO | `dc5eca8` plus the `nus_tx` change (reports `dc5eca8-dirty`), flashed 2026-12-29 |
 | Linux (Ubuntu 24.04): host tests | PASS | `ctest` 2026-12-29: parser 284, controller 1719, outbox 110 checks |
 | Linux: build matrix | PASS | `build_matrix.sh` 2026-12-29: 5 variants, 0 warnings; 3 pin conflicts rejected |
-| Linux: flash with plain `idf.py flash` | PASS | commit `4fade3e`, hashes verified; the macOS workaround was not needed |
+| Linux: flash with plain `idf.py flash` | PASS | commit `203ea87`, hashes verified; the macOS workaround was not needed |
 | Linux: BLE acceptance incl. `T` / `A` / `R` | PASS | `evidence/ble_linux_results.txt`: 67/67, GPIO3 floating |
-| Run result deferred and delivered when BLE buffers are full | PASS | `evidence/ble_linux_stress30.log`, commit `4fade3e`; the 16-entry FIFO that replaced that code is host-tested, no deferral seen on the board since |
+| Run result deferred and delivered when BLE buffers are full | PASS | `evidence/ble_linux_stress30.log`, commit `203ea87`; the 16-entry FIFO that replaced that code is host-tested, no deferral seen on the board since |
 | Run result kept when a command arrives as the run ends | NOT TESTED on hardware | host test only (`test_ctrl.c`) |
 | Flood of 60 unacknowledged writes per burst | PASS | `evidence/ble_flood_after_fix_results.txt`: 3/3; failed before the `nus_tx` task |
 | Linux: BLE acceptance with the `nus_tx` task | PASS | `evidence/ble_linux_tx_task_results.txt`: 67/67 after 2 connection retries |
@@ -129,7 +129,7 @@ With 60 back-to-back unacknowledged writes per burst, the controller ran
 out of ACL buffers and each notification waited for the 2000 ms
 `NIMBLE_VHCI_TIMEOUT_MS` in `esp_nimble_hci.c`.
 Notifications were sent from the `oc_ctrl` task, so it could not release
-IO04: with commit `4fade3e` a 300 ms press lasted 2017 ms
+IO04: with commit `203ea87` a 300 ms press lasted 2017 ms
 (`evidence/ble_flood_before_fix.log`).
 Now only the `nus_tx` task sends (architecture.md).
 Under the same flood, 25 of 25 presses lasted 300-301 ms.
@@ -146,7 +146,7 @@ NimBLE's GATT service exposed Client Supported Features (0x2B29) as
 read/write, so commands went there.
 The firmware never saw them, and the third write failed with Android
 GATT error 19 (ATT 0x13).
-Commit 4ca7837 drops that service; NUS RX is now the only writable
+Commit 8714a73 drops that service; NUS RX is now the only writable
 characteristic.
 A phone that bonded with the board's previous firmware should forget the
 pairing once (troubleshooting.md).
