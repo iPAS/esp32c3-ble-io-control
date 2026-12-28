@@ -2,6 +2,8 @@
 
 ## Proposed
 
+- [ ] Send notifications outside the `oc_ctrl` task: a BLE flood blocks it
+    for 2 s per send, so IO04 could be released late
 - [ ] Phone: Remote buttons and LED identity (D4/D5) confirmation
 - [ ] Decide OC_MAX_ON_MS and PULSE-while-ON behaviour
 - [ ] Electrical bench: 10 kΩ pull-up, meter/scope on IO04, LED identity
@@ -13,14 +15,14 @@
 
 ## Doing
 
-- [~] ADC run (`T`, `A`, `R`): built, host-tested; flash + BLE +
+- [~] ADC run (`T`, `A`, `R`): flashed, BLE 67/67 on Linux (2026-12-29);
     real-device test pending (2026-12-24)
 
 
 ## Done
 
 - [x] Fix lost run results: `oc_outbox` with timed retry, and results
-    ending as a command arrives; host-tested, board test pending
+    ending as a command arrives; host-tested, deferral seen on board
     (2026-12-29)
 - [x] Linux: ESP-IDF v6.1.1 via `sdk/` links, `venv/`, build matrix and
     host tests pass (2026-12-29)

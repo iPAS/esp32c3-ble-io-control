@@ -1,0 +1,627 @@
+I (26) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (26) boot: compile time Dec 29 2026 00:50:55
+I (26) boot: chip revision: v0.4
+I (26) boot.esp32c3: SPI Speed      : 80MHz
+I (30) boot.esp32c3: SPI Mode       : DIO
+I (33) boot.esp32c3: SPI Flash Size : 4MB
+I (37) boot: Partition Table:
+I (40) boot: ## Label            Usage          Type ST Offset   Length
+I (46) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (53) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (59) boot:  2 factory          factory app      00 00 00010000 00100000
+I (66) esp_image: segment 0: paddr=00010020 vaddr=3c060020 size=12724h ( 75556) map
+I (85) esp_image: segment 1: paddr=0002274c vaddr=3fc92600 size=02834h ( 10292) load
+I (88) esp_image: segment 2: paddr=00024f88 vaddr=40380000 size=0b090h ( 45200) load
+I (98) esp_image: segment 3: paddr=00030020 vaddr=42000020 size=55d90h (351632) map
+I (155) esp_image: segment 4: paddr=00085db8 vaddr=4038b090 size=074f4h ( 29940) load
+I (161) esp_image: segment 5: paddr=0008d2b4 vaddr=50000000 size=00024h (    36) load
+I (167) boot: Loaded app from partition at offset 0x10000
+I (175) cpu_start: Unicore app
+I (184) cpu_start: GPIO 20 and 21 are used as console UART I/O pins
+I (184) cpu_start: Pro cpu start user code
+I (184) cpu_start: cpu freq: 160000000 Hz
+I (186) app_init: Application information:
+I (190) app_init: Project name:     esp32c3_ble_oc_controller
+I (195) app_init: App version:      4fade3e
+I (199) app_init: Compile time:     Dec 29 2026 00:50:58
+I (204) app_init: ELF file SHA256:  99ef91ada...
+I (208) app_init: ESP-IDF:          v6.1.1
+I (212) efuse_init: Min chip rev:     v0.3
+I (216) efuse_init: Max chip rev:     v1.99
+I (220) efuse_init: Chip rev:         v0.4
+I (224) heap_init: Initializing. RAM available for dynamic allocation:
+I (230) heap_init: At 3FC96480 len 00029B80 (166 KiB): RAM
+I (235) heap_init: At 3FCC0000 len 0001C710 (113 KiB): Retention RAM
+I (241) heap_init: At 3FCDC710 len 00002950 (10 KiB): Retention RAM
+I (247) heap_init: At 50000024 len 00001FC4 (7 KiB): RTCRAM
+I (254) spi_flash: detected chip: generic
+I (256) spi_flash: flash io: dio
+I (260) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (266) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (272) coexist: coex firmware version: eec362d
+I (277) coexist: coexist rom version 9387209
+I (281) main_task: Started on CPU0
+I (303) main_task: Calling app_main()
+I (303) app: esp32c3_ble_oc_controller 4fade3e (IDF v6.1.1)
+I (303) board_io: output GPIO4: native open-drain (ON=sink LOW, OFF=released); D4=GPIO12 D5=GPIO13
+I (309) board_io: ADC GPIO3, scale 1/1, 16 samples
+I (321) oc_ctrl: pulse=300 ms gap=300 ms max_on=0 ms queue=8
+I (321) oc_ctrl: run: thr=1000 mV settle=1000 ms max=20 presses timeout=60000 ms drop=100 mV
+I (327) BLE_INIT: BT controller compile version [51d9dfd]
+I (332) BLE_INIT: Using main XTAL as clock source
+I (337) BLE_INIT: Feature Config, ADV:1, BLE_50:1, DTM:1, SCAN:1, CCA:0, SMP:1, CONNECT:1
+I (345) BLE_INIT: Bluetooth MAC: 02:00:00:00:00:22
+I (350) phy_init: phy_version 1235,8bd8c6fc,Apr 13 2026,18:46:20
+I (400) ble_nus: address 02:00:00:00:00:22
+I (402) ble_nus: advertising as "C3-OC-Control"
+I (402) ble_nus: security: OPEN - isolated bench use only
+I (402) app: heap free=218124 min=218124
+I (759) oc_ctrl: session 1 started in OFF
+I (760) ble_nus: connected conn=1 session=1
+I (808) ble_nus: MTU 256
+I (2173) ble_nus: TX notify enabled
+I (2563) ble_nus: RX 1 byte(s): 3F
+I (2758) ble_nus: RX 1 byte(s): 31
+I (2758) oc_ctrl: state -> ON out=asserted (gen 2)
+I (2762) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (3051) ble_nus: RX 1 byte(s): 30
+I (3051) oc_ctrl: state -> OFF out=released (gen 3)
+I (3054) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (3246) ble_nus: RX 2 byte(s): 31 0D
+I (3246) oc_ctrl: state -> ON out=asserted (gen 4)
+I (3249) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (3441) ble_nus: RX 2 byte(s): 30 0A
+I (3441) oc_ctrl: state -> OFF out=released (gen 5)
+I (3444) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (3636) ble_nus: RX 3 byte(s): 3F 0D 0A
+I (3831) ble_nus: RX 3 byte(s): 31 0D 0A
+I (3831) oc_ctrl: state -> ON out=asserted (gen 6)
+I (3834) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (4026) ble_nus: RX 1 byte(s): 30
+I (4026) oc_ctrl: state -> OFF out=released (gen 7)
+I (4029) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (4221) ble_nus: RX 1 byte(s): 31
+I (4221) oc_ctrl: state -> ON out=asserted (gen 8)
+I (4224) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (4416) ble_nus: RX 1 byte(s): 30
+I (4416) oc_ctrl: state -> OFF out=released (gen 9)
+I (4419) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (4611) ble_nus: RX 1 byte(s): 31
+I (4611) oc_ctrl: state -> ON out=asserted (gen 10)
+I (4614) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (4708) ble_nus: RX 1 byte(s): 00
+W (4708) ble_nus: rejected write (parse=3)
+I (4903) ble_nus: RX 1 byte(s): 01
+W (4903) ble_nus: rejected write (parse=3)
+I (5098) ble_nus: RX 1 byte(s): 58
+W (5098) ble_nus: rejected write (parse=3)
+I (5293) ble_nus: RX 2 byte(s): 31 30
+W (5293) ble_nus: rejected write (parse=3)
+I (5488) ble_nus: RX 2 byte(s): 30 31
+W (5488) ble_nus: rejected write (parse=3)
+I (5683) ble_nus: RX 1 byte(s): 70
+W (5683) ble_nus: rejected write (parse=3)
+I (5878) ble_nus: RX 3 byte(s): 31 0A 0D
+W (5878) ble_nus: rejected write (parse=3)
+I (6073) ble_nus: RX 4 byte(s): 31 0D 0A 30
+W (6073) ble_nus: rejected write (parse=2)
+I (6268) ble_nus: RX 20 byte(s): 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 31 ...
+W (6269) ble_nus: rejected write (parse=2)
+I (6463) ble_nus: RX 2 byte(s): FF FE
+W (6463) ble_nus: rejected write (parse=3)
+I (6755) ble_nus: RX 0 byte(s):
+W (6756) ble_nus: rejected write (parse=1)
+I (7438) ble_nus: RX 1 byte(s): 30
+I (7438) oc_ctrl: state -> OFF out=released (gen 11)
+I (7442) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (7633) ble_nus: RX 1 byte(s): 50
+I (7633) oc_ctrl: state -> PULSE out=asserted (gen 12)
+I (7637) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (7934) oc_ctrl: state -> OFF out=released (gen 13)
+I (7937) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (8317) ble_nus: RX 1 byte(s): 50
+I (8317) oc_ctrl: state -> PULSE out=asserted (gen 14)
+I (8320) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (8511) ble_nus: RX 1 byte(s): 31
+I (8511) oc_ctrl: state -> ON out=asserted (gen 15)
+I (8514) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (9388) ble_nus: RX 1 byte(s): 30
+I (9389) oc_ctrl: state -> OFF out=released (gen 16)
+I (9392) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (9486) ble_nus: RX 1 byte(s): 50
+I (9486) oc_ctrl: state -> PULSE out=asserted (gen 17)
+I (9489) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (9632) ble_nus: RX 1 byte(s): 30
+I (9632) oc_ctrl: state -> OFF out=released (gen 18)
+I (9635) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (10314) ble_nus: RX 1 byte(s): 50
+I (10315) oc_ctrl: state -> PULSE out=asserted (gen 19)
+I (10318) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (10607) ble_nus: RX 1 byte(s): 50
+I (10607) oc_ctrl: state -> PULSE out=asserted (gen 20)
+I (10610) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (10908) oc_ctrl: state -> OFF out=released (gen 21)
+I (10911) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (11192) ble_nus: RX 1 byte(s): 50
+I (11192) oc_ctrl: state -> PULSE out=asserted (gen 22)
+I (11195) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (11436) ble_nus: RX 1 byte(s): 3F
+I (11493) oc_ctrl: state -> OFF out=released (gen 23)
+I (11496) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (11582) ble_nus: RX 1 byte(s): 33
+I (11582) oc_ctrl: state -> PULSE out=asserted (gen 24)
+I (11585) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (11883) oc_ctrl: state -> PULSE out=released (gen 25)
+I (11886) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (12183) oc_ctrl: state -> PULSE out=asserted (gen 26)
+I (12186) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (12483) oc_ctrl: state -> PULSE out=released (gen 27)
+I (12486) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (12783) oc_ctrl: state -> PULSE out=asserted (gen 28)
+I (12786) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (13083) oc_ctrl: state -> OFF out=released (gen 29)
+I (13086) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (13337) ble_nus: RX 1 byte(s): 54
+I (13337) oc_ctrl: THR=1000
+I (13435) ble_nus: RX 5 byte(s): 54 31 32 35 30
+I (13436) oc_ctrl: THR=1250
+I (13629) ble_nus: RX 1 byte(s): 54
+I (13630) oc_ctrl: THR=1250
+I (13824) ble_nus: RX 2 byte(s): 54 30
+W (13825) ble_nus: rejected write (parse=3)
+I (14019) ble_nus: RX 6 byte(s): 54 36 30 30 30 31
+W (14020) ble_nus: rejected write (parse=3)
+I (14214) ble_nus: RX 4 byte(s): 54 31 32 61
+W (14215) ble_nus: rejected write (parse=3)
+I (14409) ble_nus: RX 3 byte(s): 54 2D 35
+W (14410) ble_nus: rejected write (parse=3)
+I (14604) ble_nus: RX 4 byte(s): 74 31 30 30
+W (14605) ble_nus: rejected write (parse=3)
+I (14799) ble_nus: RX 4 byte(s): 54 31 2E 32
+W (14800) ble_nus: rejected write (parse=3)
+I (14994) ble_nus: RX 1 byte(s): 54
+I (14995) oc_ctrl: THR=1250
+I (15189) ble_nus: RX 1 byte(s): 41
+I (15191) oc_ctrl: ADC=481
+I (15287) ble_nus: RX 6 byte(s): 54 36 30 30 30 30
+I (15289) oc_ctrl: THR=60000
+I (15482) ble_nus: RX 1 byte(s): 52
+I (15484) oc_ctrl: state -> RUN out=asserted (gen 30)
+I (15484) oc_ctrl: RUN 487/60000mV
+I (15487) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (15783) oc_ctrl: state -> RUN out=released (gen 31)
+I (15786) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (16784) oc_ctrl: state -> RUN out=asserted (gen 32)
+I (16784) oc_ctrl: STEP N=1 472mV
+I (16787) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (17083) oc_ctrl: state -> RUN out=released (gen 33)
+I (17086) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (18084) oc_ctrl: state -> RUN out=asserted (gen 34)
+I (18084) oc_ctrl: STEP N=2 457mV
+I (18087) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (18383) oc_ctrl: state -> RUN out=released (gen 35)
+I (18386) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (19384) oc_ctrl: state -> RUN out=asserted (gen 36)
+I (19384) oc_ctrl: STEP N=3 476mV
+I (19387) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (19683) oc_ctrl: state -> RUN out=released (gen 37)
+I (19686) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (20684) oc_ctrl: state -> RUN out=asserted (gen 38)
+I (20684) oc_ctrl: STEP N=4 480mV
+I (20687) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (20983) oc_ctrl: state -> RUN out=released (gen 39)
+I (20986) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (21984) oc_ctrl: state -> RUN out=asserted (gen 40)
+I (21984) oc_ctrl: STEP N=5 485mV
+I (21987) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (22283) oc_ctrl: state -> RUN out=released (gen 41)
+I (22286) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (23284) oc_ctrl: state -> RUN out=asserted (gen 42)
+I (23284) oc_ctrl: STEP N=6 490mV
+I (23287) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (23583) oc_ctrl: state -> RUN out=released (gen 43)
+I (23586) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (24584) oc_ctrl: state -> RUN out=asserted (gen 44)
+I (24584) oc_ctrl: STEP N=7 487mV
+I (24587) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (24883) oc_ctrl: state -> RUN out=released (gen 45)
+I (24886) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (25884) oc_ctrl: state -> RUN out=asserted (gen 46)
+I (25884) oc_ctrl: STEP N=8 484mV
+I (25887) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (26183) oc_ctrl: state -> RUN out=released (gen 47)
+I (26186) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (27184) oc_ctrl: state -> RUN out=asserted (gen 48)
+I (27184) oc_ctrl: STEP N=9 499mV
+I (27187) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (27483) oc_ctrl: state -> RUN out=released (gen 49)
+I (27486) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (28484) oc_ctrl: state -> RUN out=asserted (gen 50)
+I (28484) oc_ctrl: STEP N=10 461mV
+I (28487) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (28783) oc_ctrl: state -> RUN out=released (gen 51)
+I (28786) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (29784) oc_ctrl: state -> RUN out=asserted (gen 52)
+I (29784) oc_ctrl: STEP N=11 477mV
+I (29787) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (30083) oc_ctrl: state -> RUN out=released (gen 53)
+I (30086) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (31084) oc_ctrl: state -> RUN out=asserted (gen 54)
+I (31084) oc_ctrl: STEP N=12 506mV
+I (31087) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (31383) oc_ctrl: state -> RUN out=released (gen 55)
+I (31386) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (32384) oc_ctrl: state -> RUN out=asserted (gen 56)
+I (32384) oc_ctrl: STEP N=13 534mV
+I (32387) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (32683) oc_ctrl: state -> RUN out=released (gen 57)
+I (32686) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (33684) oc_ctrl: state -> RUN out=asserted (gen 58)
+I (33684) oc_ctrl: STEP N=14 554mV
+I (33687) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (33983) oc_ctrl: state -> RUN out=released (gen 59)
+I (33986) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (34984) oc_ctrl: state -> RUN out=asserted (gen 60)
+I (34984) oc_ctrl: STEP N=15 568mV
+I (34987) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (35283) oc_ctrl: state -> RUN out=released (gen 61)
+I (35286) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (36284) oc_ctrl: state -> RUN out=asserted (gen 62)
+I (36284) oc_ctrl: STEP N=16 563mV
+I (36287) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (36583) oc_ctrl: state -> RUN out=released (gen 63)
+I (36586) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (37584) oc_ctrl: state -> RUN out=asserted (gen 64)
+I (37584) oc_ctrl: STEP N=17 556mV
+I (37587) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (37883) oc_ctrl: state -> RUN out=released (gen 65)
+I (37886) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (38884) oc_ctrl: state -> RUN out=asserted (gen 66)
+I (38884) oc_ctrl: STEP N=18 548mV
+I (38887) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (39183) oc_ctrl: state -> RUN out=released (gen 67)
+I (39186) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (40184) oc_ctrl: state -> RUN out=asserted (gen 68)
+I (40184) oc_ctrl: STEP N=19 536mV
+I (40187) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (40483) oc_ctrl: state -> RUN out=released (gen 69)
+I (40486) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (41484) oc_ctrl: state -> OFF out=released (gen 70)
+I (41484) oc_ctrl: LIMIT N=20 522mV
+I (41487) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (41710) ble_nus: RX 1 byte(s): 52
+I (41711) oc_ctrl: state -> RUN out=asserted (gen 71)
+I (41711) oc_ctrl: RUN 473/60000mV
+I (41714) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (41905) ble_nus: RX 1 byte(s): 3F
+I (41905) oc_ctrl: OUT=RUN
+I (42011) oc_ctrl: state -> RUN out=released (gen 72)
+I (42014) oc_ctrl: readback GPIO4 level=0 (commanded RUN)
+I (42295) ble_nus: RX 1 byte(s): 30
+I (42295) oc_ctrl: state -> OFF out=released (gen 73)
+I (42298) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (42977) ble_nus: RX 5 byte(s): 54 31 30 30 30
+I (42979) oc_ctrl: THR=1000
+I (43172) ble_nus: RX 1 byte(s): 50
+I (43173) oc_ctrl: state -> PULSE out=asserted (gen 74)
+I (43176) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (43270) ble_nus: RX 1 byte(s): 3F
+I (43272) ble_nus: RX 1 byte(s): 3F
+I (43273) ble_nus: RX 1 byte(s): 3F
+I (43275) ble_nus: RX 1 byte(s): 3F
+I (43277) ble_nus: RX 1 byte(s): 3F
+I (43278) ble_nus: RX 1 byte(s): 3F
+I (43280) ble_nus: RX 1 byte(s): 3F
+I (43283) ble_nus: RX 1 byte(s): 3F
+I (43286) ble_nus: RX 1 byte(s): 3F
+I (43289) ble_nus: RX 1 byte(s): 3F
+ACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckACL buf alloc failed 5 times
+Free ACL mbufs: 34
+ACL buf alloc failed 10 times
+Free ACL mbufs: 34
+ACL buf alloc failed 15 times
+Free ACL mbufs: 34
+ACL buf alloc failed 20 times
+Free ACL mbufs: 34
+ACL buf alloc failed 25 times
+Free ACL mbufs: 34
+MBUF alloc stuckI (44046) oc_ctrl: state -> OFF out=released (gen 75)
+I (44047) ble_nus: RX 1 byte(s): 3F
+I (44048) ble_nus: RX 1 byte(s): 3F
+I (44049) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (44053) ble_nus: RX 1 byte(s): 3F
+I (44056) ble_nus: RX 1 byte(s): 3F
+I (44059) ble_nus: RX 1 byte(s): 3F
+I (44062) ble_nus: RX 1 byte(s): 3F
+I (44065) ble_nus: RX 1 byte(s): 3F
+I (44069) ble_nus: RX 1 byte(s): 3F
+I (44072) ble_nus: RX 1 byte(s): 3F
+I (44075) ble_nus: RX 1 byte(s): 3F
+I (44078) ble_nus: RX 1 byte(s): 3F
+I (44081) ble_nus: RX 1 byte(s): 3F
+I (44084) ble_nus: RX 1 byte(s): 3F
+I (44088) ble_nus: RX 1 byte(s): 3F
+I (44091) ble_nus: RX 1 byte(s): 3F
+I (44094) ble_nus: RX 1 byte(s): 3F
+I (44097) ble_nus: RX 1 byte(s): 3F
+I (44101) ble_nus: RX 1 byte(s): 3F
+I (44104) ble_nus: RX 1 byte(s): 3F
+I (44107) ble_nus: RX 1 byte(s): 3F
+I (44110) ble_nus: RX 1 byte(s): 3F
+I (44113) ble_nus: RX 1 byte(s): 3F
+I (44117) ble_nus: RX 1 byte(s): 3F
+I (44120) ble_nus: RX 1 byte(s): 3F
+I (44343) ble_nus: RX 1 byte(s): 31
+I (44343) oc_ctrl: state -> ON out=asserted (gen 76)
+I (44347) oc_ctrl: readback GPIO4 level=0 (commanded ON)
+I (48291) ble_nus: TX notify disabled
+I (48292) oc_ctrl: session 1 ended: release
+I (48292) oc_ctrl: state -> OFF out=released (gen 77)
+I (48292) ble_nus: disconnected reason=0x213
+I (48295) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (48303) ble_nus: advertising as "C3-OC-Control"
+I (53263) oc_ctrl: session 2 started in OFF
+I (53264) ble_nus: connected conn=1 session=2
+I (53313) ble_nus: MTU 256
+I (53995) ble_nus: TX notify enabled
+I (54287) ble_nus: RX 1 byte(s): 50
+I (54288) oc_ctrl: state -> PULSE out=asserted (gen 78)
+I (54291) oc_ctrl: readback GPIO4 level=0 (commanded PULSE)
+I (54589) oc_ctrl: state -> OFF out=released (gen 79)
+I (54592) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (56335) ble_nus: TX notify disabled
+I (56335) oc_ctrl: session 2 ended: release
+I (56336) oc_ctrl: state -> OFF out=released (gen 80)
+I (56336) ble_nus: disconnected reason=0x213
+I (56339) oc_ctrl: readback GPIO4 level=0 (commanded OFF)
+I (56347) ble_nus: advertising as "C3-OC-Control"
