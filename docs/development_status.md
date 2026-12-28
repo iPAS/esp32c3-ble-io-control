@@ -112,7 +112,7 @@ Free heap after start: 219 348 B.
 | Run result kept when a command arrives as the run ends | NOT TESTED on hardware | host test only (`test_ctrl.c`) |
 | Flood of 60 unacknowledged writes per burst | PASS | `evidence/ble_flood_after_fix_results.txt`: 3/3; failed before the `nus_tx` task |
 | Linux: BLE acceptance with the `nus_tx` task | PASS | `evidence/ble_linux_tx_task_results.txt`: 67/67 after 2 connection retries |
-| `R` on the real device (ADC wired) | NOT TESTED | target level range unknown; GPIO3 not wired |
+| `R` on the real device (ADC wired) | NOT TESTED | on hold 2026-12-29: ADC input needs protection; GPIO3 not wired |
 | `3` from the app | PASS | user report 2026-12-24 ("all things done correctly"); no serial log |
 | Android: all app buttons, `nus_tx` firmware | PASS | user report 2026-12-29; no serial log, button list not recorded |
 | Android: D4/D5 seen by user | NOT TESTED | user reported "worked"; LED identity not recorded |
@@ -158,7 +158,7 @@ pairing once (troubleshooting.md).
    Run the manual table in testing.md, then update the NOT TESTED rows.
 2. Flash the self-test build and confirm LED identity (D4 right of USB-C,
    D5 left).
-3. Find the target's level range, then wire GPIO3 and test `R` on it.
+3. On hold: `R` on the real device, until the ADC input has protection.
 4. Before field use: authorization and enrollment (protocol.md), and
    choose `OC_MAX_ON_MS`.
 5. Optional: find why ≥1 KB serial writes fail (direct port, cable, WCH

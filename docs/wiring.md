@@ -62,6 +62,14 @@ or if any configured pin is 9, 11 or 14–21.
 
 ## Level input (ADC) for `R`
 
+> [!WARNING]
+> **On hold since 2026-12-29: leave IO03 unconnected.**
+> The input needs over-voltage protection, and no extra circuit is wanted
+> for now.
+> The firmware still accepts `R`: with IO03 open it presses the button
+> repeatedly, up to 20 times.
+> Do not send `R` while a target is connected.
+
 | Function | Pin | Notes |
 |---|---|---|
 | Level input | GPIO3 (default, `OC_ADC_GPIO`) | ADC1, 12 dB attenuation, ~0–2500 mV usable |
@@ -71,7 +79,6 @@ or if any configured pin is 9, 11 or 14–21.
 > Never let the ADC pin go above **3.3 V** or below 0 V.
 > For a higher level use a resistor divider and set `OC_ADC_SCALE_NUM` /
 > `OC_ADC_SCALE_DEN` so readings are in the target's millivolts.
-> Example: 10 kΩ over 4.7 kΩ to GND gives ratio 147/47.
 > Keep the pin's top level below ~2.5 V for accuracy.
 
 Only GPIO0 to GPIO5 reach the ADC; this is fixed in the chip.
@@ -87,6 +94,35 @@ Only GPIO0 to GPIO5 reach the ADC; this is fixed in the chip.
 | IO08 | 29 | None | Not possible |
 
 A 100 nF capacitor from the ADC pin to GND reduces noise.
+
+### Input range
+
+| Voltage at the pin | Result |
+|---|---|
+| 0 to 2.5 V | Accurate, error within ±35 mV |
+| 2.5 to 3.3 V | Safe, but inaccurate; readings stop rising |
+| Above 3.3 V or below 0 V | **Can damage the chip** |
+
+The firmware uses the widest of the four ranges in the
+[ESP32-C3 datasheet](https://documentation.espressif.com/esp32-c3_datasheet_en.pdf):
+0 dB to 0.75 V, 2.5 dB to 1.05 V, 6 dB to 1.3 V and **12 dB to 2.5 V**.
+
+### Divider for higher voltages
+
+R1 goes from the target to the ADC pin, R2 from the ADC pin to GND.
+
+| Target maximum | R1 | R2 | `OC_ADC_SCALE_NUM/DEN` |
+|---|---|---|---|
+| 2.5 V | none | none | 1/1 |
+| 5 V | 10 kΩ | 10 kΩ | 2/1 |
+| 7.5 V | 10 kΩ | 4.7 kΩ | 147/47, needs a wider Kconfig range (now 1-100) |
+| 12 V | 39 kΩ | 10 kΩ | 49/10 |
+| 24 V | 91 kΩ | 10 kΩ | 101/10, needs a wider Kconfig range |
+
+A divider only scales the voltage.
+It is not full protection against spikes, a wrong connection or a missing
+ground.
+Set the `T` threshold below the highest voltage that can be measured.
 
 ## Output circuits
 

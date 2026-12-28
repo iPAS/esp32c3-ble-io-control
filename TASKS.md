@@ -2,6 +2,9 @@
 
 ## Proposed
 
+- [ ] ADC run on the real device (`T`, `A`, `R`): tentative, on hold
+    2026-12-29; the input needs protection and no extra circuit is wanted.
+    Firmware done, BLE 67/67 on Linux (started 2026-12-24)
 - [ ] Linux: scans and connects to the board sometimes fail while it is
     advertising; suspect the computer radio, not proven
 - [ ] Phone: LED identity (D4/D5) confirmation
@@ -15,9 +18,7 @@
 
 ## Doing
 
-- [~] ADC run (`T`, `A`, `R`): flashed, BLE 67/67 on Linux (2026-12-29);
-    real-device test pending (2026-12-24)
-
+(none)
 
 ## Done
 
