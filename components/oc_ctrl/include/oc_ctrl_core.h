@@ -42,6 +42,7 @@ typedef struct {
     uint32_t gap_us;     /* release time between presses of a burst     */
     uint32_t max_on_us;  /* 0 = unlimited; otherwise caps ON and PULSE  */
     /* Run ('R'): press, settle, measure, repeat. */
+    bool run_enabled;        /* false: 'R' is rejected as unknown      */
     uint32_t settle_us;      /* wait after each press before measuring */
     uint32_t run_timeout_us; /* give up after this long                */
     uint16_t run_max_presses;

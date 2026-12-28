@@ -73,6 +73,7 @@ static void setup(uint32_t max_on_ms)
         .pulse_us = PULSE_MS * 1000,
         .gap_us = GAP_MS * 1000,
         .max_on_us = max_on_ms * 1000,
+        .run_enabled = true,
         .settle_us = SETTLE_MS * 1000,
         .run_timeout_us = 60000 * 1000,
         .run_max_presses = 5,
@@ -466,6 +467,22 @@ static void test_run_result_kept_when_command_arrives_at_the_end(void)
     }
 }
 
+static void test_run_disabled_is_rejected_without_effect(void)
+{
+    static const int32_t v[] = {400, 600};
+    setup(0);
+    ctrl.cfg.run_enabled = false;
+    script(v, 2);
+    int writes = hw.output_writes;
+    CHECK_EQ(cmd(OC_CMD_RUN, 0), OC_REPLY_ERR_UNKNOWN);
+    CHECK_EQ(ctrl.state, OC_STATE_OFF);
+    CHECK_EQ(hw.output_writes, writes); /* never pressed */
+    CHECK_EQ(cmd(OC_CMD_ON, 1), OC_REPLY_OUT_ON);
+    CHECK_EQ(cmd(OC_CMD_RUN, 2), OC_REPLY_ERR_UNKNOWN);
+    CHECK_EQ(ctrl.state, OC_STATE_ON);  /* and ON is not disturbed */
+    CHECK(hw.output);
+}
+
 static void test_pulse_end_is_not_reported_as_result(void)
 {
     setup(0);
@@ -746,6 +763,7 @@ int main(void)
     RUN(test_burst_late_service_resyncs);
     RUN(test_run_reaches_threshold);
     RUN(test_run_result_kept_when_command_arrives_at_the_end);
+    RUN(test_run_disabled_is_rejected_without_effect);
     RUN(test_pulse_end_is_not_reported_as_result);
     RUN(test_run_already_above_threshold);
     RUN(test_run_stops_on_wrap);

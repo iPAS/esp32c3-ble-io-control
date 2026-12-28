@@ -165,13 +165,13 @@ async def connected(tries=4):
         await client.disconnect()
 
 
-async def run(port, logfile, repeat=1):
+async def run(port, logfile, repeat=1, with_run=False):
     slog = SerialLog(port) if port else None
     try:
         for i in range(repeat):
             if repeat > 1:
                 print(f"--- cycle {i + 1}/{repeat}", flush=True)
-            await suite(slog)
+            await suite(slog, with_run)
     except Exception as e:  # noqa: BLE001
         record("suite completed", False, repr(e))
     if slog:
@@ -183,7 +183,7 @@ async def run(port, logfile, repeat=1):
     return 1 if failed else 0
 
 
-async def suite(slog):
+async def suite(slog, with_run=False):
     # ---- Session 1: protocol ------------------------------------------
     async with connected() as client:
         record("advertises name", True, f"{client.name} {client.address}")
@@ -369,39 +369,44 @@ async def suite(slog):
         m_adc = re.fullmatch(r"ADC=(\d+)\r\n", got[0] if got else "")
         record("A reports a reading", m_adc is not None, str(got))
 
-        # Unreachable threshold: the run must end on its own (LIMIT/WRAP/
-        # TIME) with the output released; replies stay <= 20 bytes.
-        await expect(b"T60000", ["THR=60000\r\n"], "T60000")
-        c.clear()
-        t0 = time.monotonic()
-        await c.send(b"R")
-        final = None
-        end = t0 + 120
-        while time.monotonic() < end and final is None:
-            await asyncio.sleep(0.5)
-            for _, t in c.notes:
-                if re.match(r"(DONE|WRAP|LIMIT|TIME) N=\d+ \d+mV\r\n", t):
-                    final = t
-        texts = [t for _, t in c.notes]
-        record("R runs and ends with a final reply",
-               final is not None and texts[0].startswith("RUN ") and
-               await c.read_state() == "OUT=OFF\r\n" and
-               all(len(t) <= 20 for t in texts),
-               f"{texts[0] if texts else None} ... {final!r} "
-               f"{len(texts)} msgs in {time.monotonic() - t0:.1f} s")
+        if with_run:
+            # Unreachable threshold: the run must end on its own (LIMIT/WRAP/
+            # TIME) with the output released; replies stay <= 20 bytes.
+            await expect(b"T60000", ["THR=60000\r\n"], "T60000")
+            c.clear()
+            t0 = time.monotonic()
+            await c.send(b"R")
+            final = None
+            end = t0 + 120
+            while time.monotonic() < end and final is None:
+                await asyncio.sleep(0.5)
+                for _, t in c.notes:
+                    if re.match(r"(DONE|WRAP|LIMIT|TIME) N=\d+ \d+mV\r\n", t):
+                        final = t
+            texts = [t for _, t in c.notes]
+            record("R runs and ends with a final reply",
+                   final is not None and texts[0].startswith("RUN ") and
+                   await c.read_state() == "OUT=OFF\r\n" and
+                   all(len(t) <= 20 for t in texts),
+                   f"{texts[0] if texts else None} ... {final!r} "
+                   f"{len(texts)} msgs in {time.monotonic() - t0:.1f} s")
 
-        c.clear()
-        await c.send(b"R")
-        await c.wait_notes(1)
-        await asyncio.sleep(0.1)
-        await c.send(b"?")
-        await asyncio.sleep(0.3)
-        await c.send(b"0")
-        await asyncio.sleep(0.5)
-        texts = [t for _, t in c.notes]
-        record("? during run reports RUN; 0 cancels it",
-               "OUT=RUN\r\n" in texts and "OUT=OFF\r\n" in texts and
-               await c.read_state() == "OUT=OFF\r\n", str(texts))
+            c.clear()
+            await c.send(b"R")
+            await c.wait_notes(1)
+            await asyncio.sleep(0.1)
+            await c.send(b"?")
+            await asyncio.sleep(0.3)
+            await c.send(b"0")
+            await asyncio.sleep(0.5)
+            texts = [t for _, t in c.notes]
+            record("? during run reports RUN; 0 cancels it",
+                   "OUT=RUN\r\n" in texts and "OUT=OFF\r\n" in texts and
+                   await c.read_state() == "OUT=OFF\r\n", str(texts))
+        else:
+            await expect(b"R", ["ERR=UNKNOWN\r\n"], "R rejected when disabled")
+            record("R when disabled leaves the output OFF",
+                   await c.read_state() == "OUT=OFF\r\n")
         await expect(f"T{old_thr}".encode(), [f"THR={old_thr}\r\n"],
                      "restore threshold")
 
@@ -456,5 +461,7 @@ if __name__ == "__main__":
     ap.add_argument("--log", default="docs/evidence/ble_acceptance_serial.log")
     ap.add_argument("--repeat", type=int, default=1,
                     help="run the suite N times on one serial session (soak)")
+    ap.add_argument("--run", action="store_true",
+                    help="firmware has OC_RUN_ENABLE: test R itself")
     a = ap.parse_args()
-    sys.exit(asyncio.run(run(a.port, a.log, a.repeat)))
+    sys.exit(asyncio.run(run(a.port, a.log, a.repeat, a.run)))

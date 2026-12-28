@@ -35,6 +35,9 @@ One ASCII command per complete write, optionally followed by CR, LF or CRLF.
 
 ### Run (`R`)
 
+Off by default; `R` then answers `ERR=UNKNOWN` and changes nothing.
+Set `OC_RUN_ENABLE` only when the ADC input is wired (wiring.md).
+
 ```mermaid
 flowchart TD
     R["R"] --> M0["measure"]

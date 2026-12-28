@@ -32,6 +32,7 @@ typedef struct {
     uint32_t pulse_ms;
     uint32_t pulse_gap_ms; /* release between presses of a burst */
     uint32_t max_on_ms;   /* 0 = unlimited */
+    bool run_enabled;     /* accept 'R' */
     uint32_t settle_ms;   /* run: wait after a press before measuring */
     uint32_t run_timeout_ms;
     uint32_t run_max_presses;

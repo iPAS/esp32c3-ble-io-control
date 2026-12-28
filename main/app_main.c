@@ -82,6 +82,9 @@ void app_main(void)
     const oc_ctrl_task_config_t ctrl_cfg = {
         .pulse_ms = CONFIG_OC_PULSE_MS,
         .pulse_gap_ms = CONFIG_OC_PULSE_GAP_MS,
+#if CONFIG_OC_RUN_ENABLE
+        .run_enabled = true,
+#endif
         .settle_ms = CONFIG_OC_RUN_SETTLE_MS,
         .run_timeout_ms = CONFIG_OC_RUN_TIMEOUT_MS,
         .run_max_presses = CONFIG_OC_RUN_MAX_PRESSES,

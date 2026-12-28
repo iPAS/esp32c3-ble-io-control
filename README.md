@@ -8,7 +8,7 @@ The board sinks or releases **IO04**.
 - **ON** (`1`) sinks IO04 continuously, **OFF** (`0`) releases it.
 - **PULSE** (`P`) sinks for 300 ms, like a momentary button press.
 - **PULSE ×3** (`3`) gives three presses, **STATUS** (`?`) reports the state.
-- **RUN** (`R`) presses until the level on GPIO3 reaches the threshold
+- **RUN** (`R`, off by default: `OC_RUN_ENABLE`) presses until the level on GPIO3 reaches the threshold
   (`T<mV>`, saved), stopping if the level wraps down; **ADC** (`A`) reads it.
 - **D4** (GPIO12) shows the commanded state, **D5** (GPIO13) the BLE link.
 - Disconnect always releases the output; reconnect starts in OFF.

@@ -66,9 +66,9 @@ or if any configured pin is 9, 11 or 14–21.
 > **On hold since 2026-12-29: leave IO03 unconnected.**
 > The input needs over-voltage protection, and no extra circuit is wanted
 > for now.
-> The firmware still accepts `R`: with IO03 open it presses the button
-> repeatedly, up to 20 times.
-> Do not send `R` while a target is connected.
+> `R` is therefore disabled by default (`OC_RUN_ENABLE`).
+> If enabled with IO03 open, it presses the button repeatedly, up to
+> `OC_RUN_MAX_PRESSES` (20) times.
 
 | Function | Pin | Notes |
 |---|---|---|

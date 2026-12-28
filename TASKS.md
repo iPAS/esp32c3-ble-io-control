@@ -9,7 +9,8 @@
     advertising; suspect the computer radio, not proven
 - [ ] Phone: LED identity (D4/D5) confirmation
 - [ ] NEXT, user to decide: ON time limit `OC_MAX_ON_MS` (10 s suggested,
-    now unlimited) and whether to disable `R` while the ADC is on hold
+    now unlimited)
+- [ ] Flash and BLE-test the build with `R` disabled
 - [ ] Decide PULSE-while-ON behaviour (now ends in OFF)
 - [ ] Electrical bench: 10 kΩ pull-up, meter/scope on IO04, LED identity
 - [ ] LED self-test build on hardware
@@ -24,6 +25,8 @@
 
 ## Done
 
+- [x] `R` disabled by default (`OC_RUN_ENABLE`), host-tested (2026-12-29)
+- [x] MIT license; device IDs masked for publication (2026-12-29)
 - [x] Phone: all app buttons work with the new firmware, user report
     (2026-12-29)
 - [x] Send notifications from their own task: a BLE flood held a 300 ms

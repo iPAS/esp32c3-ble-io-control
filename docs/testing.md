@@ -55,6 +55,8 @@ venv/bin/python test/ble/ble_acceptance.py --port "$PORT" --repeat 20 \
     --log docs/evidence/ble_soak_serial.log      # soak
 ```
 
+Add `--run` if the firmware was built with `OC_RUN_ENABLE`.
+
 67 checks: discovery and properties, TX read, every command and line
 ending, both write types, invalid input with notifications and ATT errors,
 device-side pulse width, P→ON, P→OFF, P→P, query during a pulse, a

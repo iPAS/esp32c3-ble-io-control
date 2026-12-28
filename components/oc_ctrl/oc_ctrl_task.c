@@ -257,6 +257,7 @@ esp_err_t oc_ctrl_task_start(const oc_ctrl_task_config_t *cfg)
         .pulse_us = cfg->pulse_ms * 1000u,
         .gap_us = cfg->pulse_gap_ms * 1000u,
         .max_on_us = cfg->max_on_ms * 1000u,
+        .run_enabled = cfg->run_enabled,
         .settle_us = cfg->settle_ms * 1000u,
         .run_timeout_us = cfg->run_timeout_ms * 1000u,
         .run_max_presses = (uint16_t)cfg->run_max_presses,
@@ -279,6 +280,7 @@ esp_err_t oc_ctrl_task_start(const oc_ctrl_task_config_t *cfg)
     ESP_LOGI(TAG, "pulse=%u ms gap=%u ms max_on=%u ms queue=%u",
              (unsigned)cfg->pulse_ms, (unsigned)cfg->pulse_gap_ms,
              (unsigned)cfg->max_on_ms, (unsigned)cfg->queue_len);
+    ESP_LOGI(TAG, "run: %s", cfg->run_enabled ? "enabled" : "disabled");
     ESP_LOGI(TAG, "run: thr=%ld mV settle=%u ms max=%u presses "
              "timeout=%u ms drop=%ld mV", (long)core.threshold_mv,
              (unsigned)cfg->settle_ms, (unsigned)cfg->run_max_presses,

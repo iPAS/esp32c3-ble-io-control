@@ -61,6 +61,15 @@ menu "OC Controller (BLE open-drain)"
 
     menu "ADC run ('R': press until level >= threshold)"
 
+        config OC_RUN_ENABLE
+            bool "Accept the 'R' command"
+            default n
+            help
+                'R' presses the button until the ADC level reaches the
+                threshold.  Enable it only with the ADC input wired: with
+                an open input it presses up to OC_RUN_MAX_PRESSES times.
+                When disabled, 'R' answers ERR=UNKNOWN.
+
         config OC_ADC_GPIO
             int "ADC input GPIO (ADC1: 0-3; GPIO2 is a strapping pin)"
             range 0 3

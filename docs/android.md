@@ -30,7 +30,7 @@ CR, LF or CRLF.
 | PULSE ×3 | `3` | `OUT=PULSE`, then `OUT=OFF` (~1.5 s) | blinks 3 times |
 | STATUS | `?` | current state | unchanged |
 | LEVEL | `A` | `ADC=873` | unchanged |
-| RUN | `R` | `RUN …`, `STEP …`, then `DONE`/`WRAP`/`LIMIT`/`TIME` | blinks per press |
+| RUN (only with `OC_RUN_ENABLE`) | `R` | `RUN …`, `STEP …`, then `DONE`/`WRAP`/`LIMIT`/`TIME` | blinks per press |
 
 Set the threshold once in the Terminal, for example `T1250`.
 The board keeps it across power cycles.

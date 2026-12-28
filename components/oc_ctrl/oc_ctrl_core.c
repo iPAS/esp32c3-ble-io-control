@@ -171,6 +171,9 @@ oc_reply_t oc_ctrl_command(oc_ctrl_t *c, const oc_command_t *cmd,
     }
 
     case OC_CMD_RUN: {
+        if (!c->cfg.run_enabled) {
+            return OC_REPLY_ERR_UNKNOWN;
+        }
         /* Cancel whatever runs now; the output must start released. */
         if (c->state != OC_STATE_OFF || c->output_asserted) {
             r = transition(c, OC_STATE_OFF);
