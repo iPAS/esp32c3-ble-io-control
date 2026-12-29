@@ -21,12 +21,12 @@
 
 ## Doing
 
-- [~] README: real-use example, a battery-powered fan switched on/off
-    remotely, with a picture and its wiring diagram; drafted, waiting
-    for the regulator voltage and the user's review (started 2026-12-29)
+(none)
 
 ## Done
 
+- [x] README: why it was made, and the fire helmet example with picture and
+    wiring diagram (2026-12-29)
 - [x] `R` disabled by default (`OC_RUN_ENABLE`), host-tested (2026-12-29)
 - [x] MIT license; device IDs masked for publication (2026-12-29)
 - [x] Phone: all app buttons work with the new firmware, user report

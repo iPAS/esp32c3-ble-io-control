@@ -67,7 +67,11 @@ The board and its connector are not drawn accurately; use the table below.*
 | Black, GND | GND, pin 25, and the regulator's GND | Battery negative |
 | Red, Vcc | Regulator output, to the matching power pin * | Battery positive, to the regulator input |
 
-\* A 5 V regulator goes to a `5V` pin, a 3.3 V regulator to a `3.3V` pin.
+\* The board accepts either supply, so use one of them:
+
+- **5 V regulator** (used in this build): to a `5V` pin, 16 or 31.
+- **3.3 V regulator**: to a `3.3V` pin, 13, 18 or 26.
+
 Never connect the battery straight to the `3.3V` pin.
 The drawing leaves the regulator out.
 
