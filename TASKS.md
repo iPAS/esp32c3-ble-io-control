@@ -22,8 +22,8 @@
 ## Doing
 
 - [~] README: real-use example, a battery-powered fan switched on/off
-    remotely, with a photo and its wiring diagram; waiting for the photo
-    and the wiring actually used (started 2026-12-29)
+    remotely, with a picture and its wiring diagram; drafted, waiting
+    for the regulator voltage and the user's review (started 2026-12-29)
 
 ## Done
 

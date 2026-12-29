@@ -1,5 +1,13 @@
 # esp32c3_ble_oc_controller
 
+**I made this for my kid's stage performance.**
+The costume is a "fire helmet": a battery-powered fan on a safety helmet
+blows a red cloth upwards so that it looks like a flame.
+This project lets someone off stage switch the fan on and off from a phone.
+See [the fire helmet](#example-the-fire-helmet) for the picture and wiring.
+
+## What it does
+
 BLE-controlled open-drain output for the LuatOS CORE ESP32-C3 board.
 An Android phone running CircuitMagic BLE Controller sends one-character
 commands over the Nordic UART Service.
@@ -28,6 +36,49 @@ flowchart LR
     C3 --> D4["D4 command"]
     C3 --> D5["D5 link"]
 ```
+
+## Example: the fire helmet
+
+The phone switches the battery-powered fan by "pressing" its button through
+the board.
+The board runs from the fan's battery, through a voltage regulator.
+
+<img src="docs/fire-helmet-fan.jpg" width="420"
+     alt="Drawing of an orange safety helmet with a small fan on top blowing a red cloth upwards; control, GND and Vcc wires run from the fan to an ESP32-C3 board">
+
+*AI-generated illustration, not a photo.
+The board and its connector are not drawn accurately; use the table below.*
+
+```text
+   Phone                ESP32-C3 board                                     Battery-powered fan
+ ┌─────────┐   BLE    ┌──────────────────┐                               ┌───────────────────┐
+ │ Circuit │ ───────► │  IO04   (pin 28) ├─ green ───────────────────────┤ control (button)  │
+ │ Magic   │          │  GND    (pin 25) ├─ black ───────┬───────────────┤ GND (battery −)   │
+ └─────────┘          │                  │        ┌──────┴──────┐        │                   │
+                      │                  │        │     GND     │        │                   │
+                      │                  │        │  regulator  │        │                   │
+                      │  5V or 3.3V *    ├────────┤ OUT      IN ├─ red ──┤ Vcc (battery +)   │
+                      └──────────────────┘        └─────────────┘        └───────────────────┘
+```
+
+| Wire | Board side | Fan side |
+|---|---|---|
+| Green, control | IO04, pin 28 | Button line; the board pulls it to GND to "press" |
+| Black, GND | GND, pin 25, and the regulator's GND | Battery negative |
+| Red, Vcc | Regulator output, to the matching power pin * | Battery positive, to the regulator input |
+
+\* A 5 V regulator goes to a `5V` pin, a 3.3 V regulator to a `3.3V` pin.
+Never connect the battery straight to the `3.3V` pin.
+The drawing leaves the regulator out.
+
+In the app, `P` is one short press, and `1` / `0` hold and release the
+button.
+
+> [!CAUTION]
+> Measure the fan's button line first, with the button released.
+> IO04 takes **3.3 V at most**; a higher voltage can damage the chip.
+> Go by the pin names printed on the board: see
+> [docs/wiring.md](docs/wiring.md#header-pins).
 
 ## Quick start (macOS or Linux)
 
