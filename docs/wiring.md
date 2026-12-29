@@ -23,24 +23,24 @@ the back.
 
 ```text
                       antenna
-                 ┌───────────────┐
-      GND    1 ──┤               ├── 17  GND
-     IO00    2 ──┤               ├── 18  3.3V
-     IO01    3 ──┤               ├── 19  IO02
-     IO12    4 ──┤               ├── 20  IO03  ◄── level input (ADC)
-     IO18    5 ──┤               ├── 21  IO10
-     IO19    6 ──┤               ├── 22  IO06
-      GND    7 ──┤               ├── 23  IO07
-      RX0    8 ──┤               ├── 24  IO11
-      TX0    9 ──┤               ├── 25  GND   ◄── target ground
-     IO13   10 ──┤               ├── 26  3.3V
-       NC   11 ──┤ [RST]  [BOOT] ├── 27  IO05
- RESET/EN   12 ──┤               ├── 28  IO04  ◄── button output
-     3.3V   13 ──┤               ├── 29  IO08
-      GND   14 ──┤               ├── 30  IO09 (BOOT)
-      PWB   15 ──┤               ├── 31  5V
-       5V   16 ──┤  D5     D4    ├── 32  GND
-                 └────┤USB-C├────┘
+                 +---------------+
+      GND    1 --|               |-- 17  GND
+     IO00    2 --|               |-- 18  3.3V
+     IO01    3 --|               |-- 19  IO02
+     IO12    4 --|               |-- 20  IO03  <-- level input (ADC)
+     IO18    5 --|               |-- 21  IO10
+     IO19    6 --|               |-- 22  IO06
+      GND    7 --|               |-- 23  IO07
+      RX0    8 --|               |-- 24  IO11
+      TX0    9 --|               |-- 25  GND   <-- target ground
+     IO13   10 --|               |-- 26  3.3V
+       NC   11 --| [RST]  [BOOT] |-- 27  IO05
+ RESET/EN   12 --|               |-- 28  IO04  <-- button output
+     3.3V   13 --|               |-- 29  IO08
+      GND   14 --|               |-- 30  IO09 (BOOT)
+      PWB   15 --|               |-- 31  5V
+       5V   16 --|  D5     D4    |-- 32  GND
+                 +----|USB-C|----+
 ```
 
 | Board pin | Connects to | Limit |

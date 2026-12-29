@@ -49,17 +49,8 @@ The board runs from the fan's battery, through a voltage regulator.
 *AI-generated illustration, not a photo.
 The board and its connector are not drawn accurately; use the table below.*
 
-```text
-   Phone                ESP32-C3 board                                     Battery-powered fan
- ┌─────────┐   BLE    ┌──────────────────┐                               ┌───────────────────┐
- │ Circuit │ ───────► │  IO04   (pin 28) ├─ green ───────────────────────┤ control (button)  │
- │ Magic   │          │  GND    (pin 25) ├─ black ───────┬───────────────┤ GND (battery −)   │
- └─────────┘          │                  │        ┌──────┴──────┐        │                   │
-                      │                  │        │     GND     │        │                   │
-                      │                  │        │  regulator  │        │                   │
-                      │  5V or 3.3V *    ├────────┤ OUT      IN ├─ red ──┤ Vcc (battery +)   │
-                      └──────────────────┘        └─────────────┘        └───────────────────┘
-```
+<img src="docs/fire-helmet-wiring.svg" width="800"
+     alt="Wiring diagram: phone to ESP32-C3 board over BLE; green wire from IO04 to the fan's button line; black wire from GND to the battery negative and the regulator's GND; red wire from the battery positive to the regulator input; regulator output to the board's 5V or 3.3V pin">
 
 | Wire | Board side | Fan side |
 |---|---|---|
@@ -73,7 +64,7 @@ The board and its connector are not drawn accurately; use the table below.*
 - **3.3 V regulator**: to a `3.3V` pin, 13, 18 or 26.
 
 Never connect the battery straight to the `3.3V` pin.
-The drawing leaves the regulator out.
+The helmet drawing leaves the regulator out.
 
 In the app, `P` is one short press, and `1` / `0` hold and release the
 button.
